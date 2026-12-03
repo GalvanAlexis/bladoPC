@@ -40,13 +40,13 @@ Reescribir por completo el contenido y la experiencia de las secciones del Home 
 - [MODIFY] `src/components/home/ContactSection.tsx`
 
 ## Tareas
-- [ ] Consultar `modern-web-guidance` para acordeones nativos (`<details>`/`<summary>`) accesibles en FAQ y lectura fluida en 9:16.
-- [ ] Reescribir `HeroSection.tsx` con jerarquía instantánea, sin video ni estilos inline masivos.
-- [ ] Reescribir `ServicesSection.tsx` con lectura directa (sin información crítica escondida tras clics) y guía en 3 pasos.
-- [ ] Reescribir `AboutSection.tsx` con formación real en Ciencia de Datos e IA y manifiesto sobre el futuro de Argentina y la humanidad.
-- [ ] Refactorizar `SkillsSection.tsx` sin `potency` ni porcentajes subjetivos.
-- [ ] Actualizar `faq-data.ts` y `ContactSection.tsx` con ortografía completa (tildes, `ñ`, `¿`).
-- [ ] Ejecutar `npm test && npm run build`.
+- [x] Consultar `modern-web-guidance` para acordeones nativos (`<details>`/`<summary>`) accesibles en FAQ y lectura fluida en 9:16.
+- [x] Reescribir `HeroSection.tsx` con jerarquía instantánea, sin video ni estilos inline masivos.
+- [x] Reescribir `ServicesSection.tsx` con lectura directa (sin información crítica escondida tras clics) y guía en 3 pasos.
+- [x] Reescribir `AboutSection.tsx` con formación real en Ciencia de Datos e IA y manifiesto sobre el futuro de Argentina y la humanidad.
+- [x] Refactorizar `SkillsSection.tsx` sin `potency` ni porcentajes subjetivos.
+- [x] Actualizar `faq-data.ts` y `ContactSection.tsx` con ortografía completa (tildes, `ñ`, `¿`).
+- [x] Ejecutar `npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm test && npm run build`

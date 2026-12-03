@@ -5,23 +5,28 @@ export interface FAQItem {
 
 export const FAQ_DATA: FAQItem[] = [
   {
-    question: 'Que servicios de desarrollo web ofreces?',
-    answer: 'Ofrezco desarrollo web completo: landing pages, sitios corporativos, tiendas online, plataformas SaaS, sistemas e-learning y aplicaciones a medida. Uso tecnologias modernas como Next.js, React, Node.js y Python para garantizar rendimiento y escalabilidad. Trabajo con clientes en Chascomus y de forma remota.',
+    question: '¿Necesito tener un sistema caro para empezar?',
+    answer:
+      'No. Empezamos con lo que ya tenés: planillas de Excel, el sistema del comercio, tickets o registros en papel. Primero ordenamos esa información y recién después evaluamos si hace falta una herramienta nueva. La idea es que inviertas en decisiones, no en licencias que no vas a usar.',
   },
   {
-    question: 'Que tecnologias y herramientas usas?',
-    answer: 'Mi stack principal incluye Next.js, React, TypeScript, Tailwind CSS, Node.js, Python (Django), Go (Gin), PostgreSQL, Prisma, Redis y Docker. En ciencia de datos uso Pandas, scikit-learn, spaCy y Streamlit. Para IA integro APIs como Groq (LLaMA 3) y Google Gemini.',
+    question: '¿Y si hoy solo llevo todo en Excel o en un cuaderno?',
+    answer:
+      'Sirve igual. Con tus planillas o tus anotaciones puedo armar una base ordenada y un tablero simple para ver qué se vende más y dónde está la ganancia real. Si es un cuaderno, pasamos esos datos a una planilla compartida y desde ahí empezamos a trabajar.',
   },
   {
-    question: 'Tomas proyectos remotos?',
-    answer: 'Si, trabajo con clientes de toda Argentina y del exterior de forma remota. La comunicacion es via WhatsApp, email o videollamada segun prefieras. Tambien atiendo presencial en Chascomus para reuniones iniciales.',
+    question: '¿Trabajás solo en Chascomús o en todo el país?',
+    answer:
+      'Atiendo de forma presencial en Chascomús y de forma remota en toda Argentina. La mayoría de las reuniones y del seguimiento se hacen por WhatsApp o videollamada, así que la distancia no es un problema.',
   },
   {
-    question: 'Cuanto tiempo toma desarrollar un sitio web?',
-    answer: 'Depende de la complejidad: una landing page puede estar lista en 3-5 dias, un sitio corporativo en 1-2 semanas, y una plataforma SaaS completa en 3-8 semanas. Siempre doy un plazo estimado despues de entender tu proyecto.',
+    question: '¿Cuánto tiempo lleva ver resultados?',
+    answer:
+      'Depende del punto de partida. Un tablero de ventas y costos suele estar funcionando en una o dos semanas. Una automatización más grande puede llevar un poco más. En la primera charla te digo qué se puede resolver rápido y qué conviene planificar.',
   },
   {
-    question: 'Ofreces soporte continuo despues del proyecto?',
-    answer: 'Si, incluyo soporte post-entrega por 30 dias para ajustes y correcciones. Despues ofrezco planes de mantenimiento mensual para actualizaciones, respaldo y soporte tecnico continuo.',
+    question: '¿Cómo empiezo?',
+    answer:
+      'Escribime por WhatsApp y contame qué te gustaría mejorar en tu negocio. No hace falta que sepas de tecnología ni que tengas todo resuelto: con una charla de quince minutos alcanza para ver si puedo ayudarte y cuál sería el primer paso.',
   },
 ];

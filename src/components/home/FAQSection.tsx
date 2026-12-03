@@ -15,13 +15,11 @@ const faqSchema = {
 };
 
 export default function FAQSection() {
-
   return (
     <section
       id="faq"
-      aria-label="Preguntas frecuentes sobre servicios IT en Chascomus"
+      aria-labelledby="faq-heading"
       className="section-padding section-lazy"
-      style={{ position: 'relative' }}
     >
       <script
         type="application/ld+json"
@@ -30,89 +28,32 @@ export default function FAQSection() {
 
       <div className="section-container">
         <div className="section-divider reveal" />
-        <p
-          className="reveal"
-          style={{
-            fontSize: '11px',
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            color: 'var(--accent)',
-            fontWeight: 600,
-            marginBottom: '12px',
-          }}
-        >
-          FAQ
+        <p className="reveal text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
+          Preguntas frecuentes
         </p>
         <h2
-          className="reveal"
-          style={{
-            fontSize: 'clamp(26px, 4vw, 44px)',
-            fontWeight: 700,
-            color: 'var(--foreground)',
-            margin: '0 0 48px 0',
-          }}
+          id="faq-heading"
+          className="reveal mt-3 mb-10 text-[clamp(1.6rem,4vw,2.75rem)] font-bold tracking-[-0.02em] text-foreground"
         >
-          Preguntas frecuentes
+          Dudas de dueños de negocio, respondidas sin vueltas
         </h2>
 
-        <div
-          style={{
-            maxWidth: '800px',
-            margin: '0 auto',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-          }}
-        >
-          {FAQ_DATA.map((item, index) => (
+        <div className="mx-auto flex max-w-[800px] flex-col gap-3">
+          {FAQ_DATA.map((item) => (
             <details
-              key={index}
-              className="reveal group hover:border-[var(--accent)] transition-colors"
-              style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                borderRadius: '12px',
-                overflow: 'hidden',
-              }}
+              key={item.question}
+              className="reveal group overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)]"
             >
-              <summary
-                style={{
-                  padding: '20px 24px',
-                  fontSize: '15px',
-                  fontWeight: 600,
-                  color: 'var(--foreground)',
-                  cursor: 'pointer',
-                  listStyle: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '16px',
-                  userSelect: 'none',
-                }}
-              >
+              <summary className="flex cursor-pointer select-none items-center justify-between gap-4 px-5 py-5 text-base font-semibold text-foreground sm:px-6 [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <span
-                  style={{
-                    fontSize: '14px',
-                    color: 'var(--accent)',
-                    flexShrink: 0,
-                  }}
-                  className="transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                  className="shrink-0 text-sm text-accent transition-transform group-open:rotate-45"
                 >
                   +
                 </span>
               </summary>
-              <div
-                style={{
-                  padding: '0 24px 20px',
-                  fontSize: '14px',
-                  lineHeight: 1.7,
-                  color: 'var(--foreground-2)',
-                  borderTop: '1px solid var(--border-subtle)',
-                  paddingTop: '16px',
-                  marginTop: '0',
-                }}
-              >
+              <div className="border-t border-[var(--border-subtle)] px-5 pb-5 pt-4 text-sm leading-relaxed text-[var(--foreground-2)] sm:px-6">
                 {item.answer}
               </div>
             </details>
