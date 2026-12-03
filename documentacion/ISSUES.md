@@ -8,7 +8,6 @@
 
 | ID | Título | Prioridad | Etiquetas |
 |---|---|---|---|---|
-| [ISS-205](./issues/ISS-205_catalogo-y-demos-orientadas-a-negocio.md) | Reenfoque del Catálogo de Servicios y Demos de Negocio | 🟡 Media | `servicios`, `ejemplos`, `mobile` |
 | [ISS-206](./issues/ISS-206_documentacion-y-tests-rebranding.md) | Documentación Técnica, README y Cobertura de Tests | 🟡 Media | `docs`, `tests` |
 | [ISS-016](./issues/ISS-016_vercel-deploy.md) | Deploy a Vercel | 🟢 Baja | `devops`, `deploy` |
 
@@ -18,6 +17,7 @@
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-205](./issues/ISS-205_catalogo-y-demos-orientadas-a-negocio.md) | Reenfoque del Catálogo de Servicios y Demos de Negocio | 2026-12-03 |
 | [ISS-204](./issues/ISS-204_contenido-ciencia-de-datos-pymes.md) | Nueva Narrativa del Home — Ciencia de Datos para PyMEs y Visión | 2026-12-03 |
 | [ISS-202](./issues/ISS-202_purga-chat-y-reparacion-pc.md) | Purga de Chat IA, Reparación de PC y Rebranding SEO | 2026-12-03 |
 | [ISS-203](./issues/ISS-203_sistema-diseno-mobile-first-9-16.md) | Sistema Visual Mobile-First (9:16) y Anti-Genérico | 2026-12-03 |

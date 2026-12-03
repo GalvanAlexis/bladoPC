@@ -19,11 +19,42 @@ Reestructurar `/servicios` (`src/lib/services.tsx`, `src/components/servicios/Se
 - [MODIFY] `src/app/ejemplos/dashboard/page.tsx` y `src/lib/dashboard-data.ts` — asegurar que en 9:16 los gráficos y tarjetas de resumen sean legibles, claros y con explicación breve orientada a un dueño de PyME argentino.
 
 ## Tareas
-- [ ] Consultar `modern-web-guidance` antes de editar componentes frontend.
-- [ ] Reordenar y reescribir `src/lib/services.tsx` en lenguaje claro y orientado a impacto medible.
-- [ ] Mejorar `ServiciosCatalogo.tsx` y `/servicios/[slug]` con navegación sencilla en 9:16 y CTA directo a WhatsApp.
-- [ ] Verificar usabilidad móvil 9:16 de `/ejemplos/dashboard` y `/ejemplos/automations`.
-- [ ] Ejecutar `npm test && npm run build`.
+- [x] Consultar `modern-web-guidance` antes de editar componentes frontend.
+- [x] Reordenar y reescribir `src/lib/services.tsx` en lenguaje claro y orientado a impacto medible.
+- [x] Mejorar `ServiciosCatalogo.tsx` y `/servicios/[slug]` con navegación sencilla en 9:16 y CTA directo a WhatsApp.
+- [x] Verificar usabilidad móvil 9:16 de `/ejemplos/dashboard` y `/ejemplos/automations`.
+- [x] Ejecutar `npm test && npm run build`.
+
+## Implementación (2026-12-03)
+
+### Catálogo por pilares
+
+`src/lib/services.tsx` ahora expone `CATEGORIAS` (4 pilares) y `CATALOGO` ordenado por prioridad de negocio:
+
+1. `dashboard` — Tableros de decisión (BI) → `/ejemplos/dashboard`.
+2. `automations` — Automatización de procesos e IA → `/ejemplos/automations`.
+3. `prediccion` — Modelos predictivos aplicados (servicio nuevo, sin demo).
+4. `sistemas` — Landing, corporativo, blog, e-commerce, PWA, portal, webapp, marketplace, LMS, ERP y SaaS.
+
+Cada categoría trae `outcome`, `audience`, `steps` y `deliverables` propios, así `/servicios/[slug]` deja de reutilizar contenido de landing. Los `id` existentes se mantuvieron estables para no romper enlaces ni el sitemap.
+
+### Catálogo y detalle
+
+- `ServiciosCatalogo.tsx`: grillas estáticas por pilar (sin carrusel), descripciones en lenguaje de negocio, bloque «Qué cambia en tu negocio», enlace al ejemplo o detalle con área táctil de 44 px y botón WhatsApp «Consultar por este servicio» con el nombre del servicio prellenado.
+- `src/app/servicios/page.tsx`: metadata orientada a PyMEs.
+- `src/app/servicios/[slug]/page.tsx`: `generateStaticParams` usa `getCatalogPages()`, así que `dashboard` y `automations` no generan página de detalle (van directo a su demo). El detalle muestra pasos y entregables de la categoría y CTA de WhatsApp.
+- `src/app/sitemap.ts`: usa `getCatalogPages()` y suma `/ejemplos/dashboard` y `/ejemplos/automations`.
+
+### Demos
+
+- `/ejemplos/dashboard`: bloque «Cómo leer este tablero» con tres preguntas de negocio y CTA «Quiero un tablero así»; textos y tildes corregidas en `src/lib/dashboard-data.ts`. La tabla de productos ya tenía scroll horizontal propio y los gráficos reducen tipografía y radios en móvil.
+- `/ejemplos/automations`: cada automatización muestra su beneficio sin abrir el detalle; el botón expande «Qué incluye» y tecnologías, y agrega CTA WhatsApp por automatización y al pie.
+
+### Verificación
+
+- `npm test`: 3 suites, 14 tests, todo en verde.
+- `npm run build`: compila sin errores; se prerenderizan `/servicios` y las 12 páginas de detalle.
+- `npm run lint`: los archivos tocados no agregan problemas; el deuda de lint previa (demo pages, hooks) sigue fuera de alcance (ISS-206).
 
 ## Quality Gate Determinista
 `npm test && npm run build`

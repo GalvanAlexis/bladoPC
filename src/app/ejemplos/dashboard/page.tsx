@@ -11,6 +11,7 @@ import {
   TOTAL_RETURNS, AVG_TICKET, PROFIT_MARGIN, ROI, REVENUE_TREND, ORDER_TREND,
   DAILY_DATA, TOP_PRODUCTS, REGION_DATA, WEEKDAY_DATA, PROJECTION, RECOMMENDATIONS,
 } from '@/lib/dashboard-data';
+import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const ACCENT = '#818cf8';
 const ACCENT2 = '#f472b6';
@@ -25,10 +26,10 @@ const REGION_COLORS = ['#818cf8', '#f472b6', '#34d399', '#fbbf24', 'rgba(255,255
 const SECTIONS = [
   { id: 'resumen', label: 'Resumen', icon: '▦' },
   { id: 'ventas', label: 'Ventas', icon: '▤' },
-  { id: 'categorias', label: 'Categorias', icon: '▨' },
+  { id: 'categorias', label: 'Categorías', icon: '▨' },
   { id: 'productos', label: 'Productos', icon: '▣' },
   { id: 'datos', label: 'Datos', icon: '◉' },
-  { id: 'proyeccion', label: 'Proyeccion', icon: '◈' },
+  { id: 'proyeccion', label: 'Proyección', icon: '◈' },
   { id: 'recomendaciones', label: 'Recomendaciones', icon: '✦' },
 ];
 const PERIODS = ['7d', '30d', '6m'] as const;
@@ -54,6 +55,10 @@ function CustomTooltip({ active, payload, label }: any) {
 
 const fmtCurr = (v: number) => `$${v.toLocaleString()}`;
 const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'];
+const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Hola Alexis, vi el tablero de ejemplo y quiero uno así para mi negocio.'
+)}`;
+const OWNER_QUESTIONS = ['¿Dónde gano plata?', '¿Qué repongo?', '¿Cuándo vendo menos?'];
 
 function MiniSparkline({ data, color }: { data: number[]; color: string }) {
   const uid = useId();
@@ -238,9 +243,7 @@ export default function DashboardPage() {
             <span>/</span>
             <Link href="/servicios" style={{ color: TEXT_MUTED, textDecoration: 'none' }}>Servicios</Link>
             <span>/</span>
-            <Link href="/servicios/dashboard" style={{ color: TEXT_MUTED, textDecoration: 'none' }}>Dashboards</Link>
-            <span>/</span>
-            <span style={{ color: TEXT_SEC }}>Atelier</span>
+            <span style={{ color: TEXT_SEC }}>Dashboards</span>
           </div>
 
           {/* Header */}
@@ -262,7 +265,7 @@ export default function DashboardPage() {
                 Dashboards / BI
               </div>
               <h1 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, margin: '0 0 2px 0', lineHeight: 1.2 }}>Dashboard Atelier</h1>
-              <p style={{ fontSize: '13px', color: TEXT_SEC, margin: 0 }}>Panel de control de tienda de ropa — Enero a Junio 2026</p>
+              <p style={{ fontSize: '13px', color: TEXT_SEC, margin: 0 }}>Panel de control de una tienda de ropa — enero a junio de 2026</p>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -285,6 +288,39 @@ export default function DashboardPage() {
                 </button>
               )}
             </div>
+          </div>
+
+          {/* Explicación para el dueño del negocio */}
+          <div style={{
+            marginBottom: '24px', borderRadius: '16px', border: `1px solid ${CARD_BORDER}`,
+            background: 'linear-gradient(135deg, rgba(129,140,248,0.10), rgba(129,140,248,0.02))',
+            padding: 'clamp(16px, 3vw, 24px)',
+          }}>
+            <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: ACCENT, margin: '0 0 8px 0' }}>
+              Cómo leer este tablero
+            </p>
+            <p style={{ fontSize: '13px', lineHeight: 1.7, color: TEXT_SEC, margin: '0 0 12px 0', maxWidth: '70ch' }}>
+              Es el panel de una tienda de ropa con datos simulados. Responde tres preguntas de todos los días: dónde está la ganancia real, qué producto conviene reponer y qué día de la semana baja la venta. Así se ve tu información cuando está ordenada en un solo lugar.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
+              {OWNER_QUESTIONS.map((q) => (
+                <span key={q} style={{ fontSize: '12px', color: TEXT_SEC, border: `1px solid ${CARD_BORDER}`, borderRadius: '999px', padding: '6px 12px', background: 'rgba(255,255,255,0.02)' }}>
+                  {q}
+                </span>
+              ))}
+            </div>
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                width: '100%', maxWidth: '320px', minHeight: '48px', padding: '12px 20px', borderRadius: '10px',
+                background: 'var(--whatsapp)', color: '#fff', fontSize: '14px', fontWeight: 600, textDecoration: 'none',
+              }}
+            >
+              Quiero un tablero así
+            </a>
           </div>
 
           {/* Tabs */}
@@ -342,7 +378,7 @@ export default function DashboardPage() {
 
           {/* ===== VENTAS ===== */}
           {activeTab === 'ventas' && (
-            <PanelCard title="Ventas" subtitle={period === '6m' ? 'Ingresos por mes (ultimos 6 meses)' : period === '30d' ? 'Ingresos diarios (ultimos 30 dias)' : 'Ingresos diarios (ultimos 7 dias)'}>
+            <PanelCard title="Ventas" subtitle={period === '6m' ? 'Ingresos por mes (últimos 6 meses)' : period === '30d' ? 'Ingresos diarios (últimos 30 días)' : 'Ingresos diarios (últimos 7 días)'}>
               <ResponsiveContainer width="100%" height={chH}>
                 <AreaChart data={chartData}>
                   <defs>
@@ -393,7 +429,7 @@ export default function DashboardPage() {
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <div style={{ ...cardBase, padding: 'clamp(14px, 2vw, 24px)', flex: '2 1 400px', minWidth: isMobile ? '100%' : '300px' }}>
                 <div style={{ marginBottom: '16px' }}>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Ventas por categoria</div>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Ventas por categoría</div>
                   <div style={{ fontSize: '12px', color: TEXT_SEC, marginTop: '2px' }}>Acumulado Enero-Junio 2026</div>
                 </div>
                 <ResponsiveContainer width="100%" height={chH}>
@@ -409,7 +445,7 @@ export default function DashboardPage() {
                 </ResponsiveContainer>
               </div>
               <div style={{ ...cardBase, padding: 'clamp(14px, 2vw, 24px)', flex: '1 1 200px', minWidth: isMobile ? '100%' : '180px' }}>
-                <div style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 600, color: '#fff' }}>Distribucion</div>
+                <div style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 600, color: '#fff' }}>Distribución</div>
                 {totalByCat.map((c, i) => {
                   const total = totalByCat.reduce((s, x) => s + x.value, 0);
                   const pct = ((c.value / total) * 100).toFixed(0);
@@ -427,9 +463,9 @@ export default function DashboardPage() {
 
           {/* ===== PRODUCTOS ===== */}
           {activeTab === 'productos' && (
-            <PanelCard title="Productos" subtitle={`Rendimiento por producto — ${period === '6m' ? 'ultimos 6 meses' : period === '30d' ? 'ultimos 30 dias' : 'ultimos 7 dias'}`}>
+            <PanelCard title="Productos" subtitle={`Rendimiento por producto — ${period === '6m' ? 'últimos 6 meses' : period === '30d' ? 'últimos 30 días' : 'últimos 7 días'}`}>
               <div style={{ marginBottom: '16px' }}>
-                <input type="text" placeholder="Buscar producto o categoria..."
+                <input type="text" placeholder="Buscar producto o categoría..."
                   value={searchProd} onChange={(e) => setSearchProd(e.target.value)}
                   style={{
                     width: '100%', padding: '10px 14px', borderRadius: '8px', border: `1px solid ${CARD_BORDER}`,
@@ -441,7 +477,7 @@ export default function DashboardPage() {
                   <thead>
                     <tr style={{ borderBottom: `1px solid ${CARD_BORDER}`, color: TEXT_MUTED, fontSize: '10px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                       <th style={{ padding: '10px 8px', textAlign: 'left' }}>Producto</th>
-                      <th style={{ padding: '10px 8px', textAlign: 'left' }}>Categoria</th>
+                      <th style={{ padding: '10px 8px', textAlign: 'left' }}>Categoría</th>
                       <th style={{ padding: '10px 8px', textAlign: 'right' }}>Vendidos</th>
                       <th style={{ padding: '10px 8px', textAlign: 'right' }}>Ingresos</th>
                       <th style={{ padding: '10px 8px', textAlign: 'right' }}>Stock</th>
@@ -482,7 +518,7 @@ export default function DashboardPage() {
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <div style={{ ...cardBase, padding: 'clamp(14px, 2vw, 24px)', flex: '1 1 300px', minWidth: isMobile ? '100%' : '280px' }}>
                 <div style={{ marginBottom: '16px' }}>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Distribucion por region</div>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Distribución por región</div>
                   <div style={{ fontSize: '12px', color: TEXT_SEC, marginTop: '2px' }}>% de ingresos por provincia</div>
                 </div>
                 <ResponsiveContainer width="100%" height={smH}>
@@ -509,8 +545,8 @@ export default function DashboardPage() {
               </div>
               <div style={{ ...cardBase, padding: 'clamp(14px, 2vw, 24px)', flex: '1 1 300px', minWidth: isMobile ? '100%' : '280px' }}>
                 <div style={{ marginBottom: '16px' }}>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Ventas por dia</div>
-                  <div style={{ fontSize: '12px', color: TEXT_SEC, marginTop: '2px' }}>Pedidos promedio por dia — {period === '6m' ? '6 meses' : period === '30d' ? '30 dias' : '7 dias'}</div>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#fff' }}>Ventas por día</div>
+                  <div style={{ fontSize: '12px', color: TEXT_SEC, marginTop: '2px' }}>Pedidos promedio por día — {period === '6m' ? '6 meses' : period === '30d' ? '30 días' : '7 días'}</div>
                 </div>
                 <ResponsiveContainer width="100%" height={smH}>
                   <BarChart data={WEEKDAY_DATA.map((d) => ({ ...d, orders: Math.round(d.orders * periodScale) }))} barCategoryGap="30%">
@@ -531,7 +567,7 @@ export default function DashboardPage() {
 
           {/* ===== PROYECCION ===== */}
           {activeTab === 'proyeccion' && (
-            <PanelCard title="Proyeccion Julio-Diciembre" subtitle="Estimacion basada en tendencia del semestre + estacionalidad">
+            <PanelCard title="Proyección julio-diciembre" subtitle="Estimación basada en la tendencia del semestre y la estacionalidad">
               <ResponsiveContainer width="100%" height={chH}>
                 <ComposedChart data={projData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
@@ -540,7 +576,7 @@ export default function DashboardPage() {
                   <Tooltip content={<CustomTooltip />} />
                   <Bar dataKey="actual" fill={ACCENT} fillOpacity={0.6} radius={[4, 4, 0, 0]} name="revenue" />
                   <Line type="monotone" dataKey="projected" stroke={ACCENT2} strokeWidth={2} strokeDasharray="6 4" dot={{ fill: ACCENT2, r: 3 }} name="projected" />
-                  <Legend formatter={(v: string) => <span style={{ color: TEXT_SEC, fontSize: '12px' }}>{v === 'revenue' ? 'Real' : 'Proyeccion'}</span>} />
+                  <Legend formatter={(v: string) => <span style={{ color: TEXT_SEC, fontSize: '12px' }}>{v === 'revenue' ? 'Real' : 'Proyección'}</span>} />
                 </ComposedChart>
               </ResponsiveContainer>
               <div style={{ display: 'flex', gap: '24px', justifyContent: 'center', marginTop: '16px', flexWrap: 'wrap' }}>
