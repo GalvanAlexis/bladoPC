@@ -31,15 +31,18 @@ Rediseñar el sistema visual de la landing (`src/app/globals.css`, `HomeLayout.t
 - [MODIFY] `src/components/Navbar.tsx` — logo **BladoPC**, navegación directa clara en escritorio y menú móvil simple con labels en español comprensibles para no técnicos.
 - [MODIFY] `src/components/Sidebar.tsx` — enlaces directos a secciones clave + botón destacado a WhatsApp.
 - [NEW] `src/components/WhatsAppStickyCTA.tsx` — CTA persistente accesible y no intrusivo en 9:16 y desktop.
-- [DELETE / DEPRECATE] `src/components/home/CursorGlow.tsx`, `src/components/home/ParallaxDecor.tsx` (si ya no tienen uso en la landing).
+- [MODIFY] `src/lib/AppContext.tsx` y `src/app/layout.tsx` — tema claro editorial por defecto (`blado-light`), soporte `blado-dark` y `useSyncExternalStore` sin re-renders en efecto.
+- [MODIFY] `src/components/AppShell.tsx` — reubicar aviso de privacidad por encima del sticky CTA móvil.
+- [MODIFY] `src/components/home/HeroSection.tsx` y `src/components/home/ServicesSection.tsx` — retirar videos en autoplay (`/video/bad-day.mp4`, `/video/Mind-explosion.mp4`).
+- [DELETE] `src/components/home/CursorGlow.tsx`, `src/components/home/ParallaxDecor.tsx`, `src/components/home/ScrollBackground.tsx`.
 
 ## Tareas
-- [ ] Consultar `modern-web-guidance` para layout mobile-first, `sticky` bottom CTA seguro (`env(safe-area-inset-bottom)`) y contraste accesible.
-- [ ] Definir paleta final de 4–6 tokens en `globals.css` siguiendo `frontend-design`.
-- [ ] Refactorizar `Navbar.tsx`, `Sidebar.tsx` y `HomeLayout.tsx` para flujo rápido y claro en 9:16.
-- [ ] Implementar `WhatsAppStickyCTA.tsx` con área táctil `>= 48px`, `aria-label` claro y mensaje prearmado contextual.
+- [x] Consultar `modern-web-guidance` para layout mobile-first, `sticky` bottom CTA seguro (`env(safe-area-inset-bottom)`) y contraste accesible.
+- [x] Definir paleta final de 4–6 tokens en `globals.css` siguiendo `frontend-design`.
+- [x] Refactorizar `Navbar.tsx`, `Sidebar.tsx` y `HomeLayout.tsx` para flujo rápido y claro en 9:16.
+- [x] Implementar `WhatsAppStickyCTA.tsx` con área táctil `>= 48px`, `aria-label` claro y mensaje prearmado contextual.
 - [ ] Verificar visualmente en viewport 360x640 / 390x844 (9:16) y 1280x800 (desktop).
-- [ ] Ejecutar `npm test && npm run build`.
+- [x] Ejecutar `npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm test && npm run build`

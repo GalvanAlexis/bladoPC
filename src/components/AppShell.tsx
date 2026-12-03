@@ -26,26 +26,26 @@ function trackPageView(page: string, title: string | undefined) {
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [showPrivacyNotice, setShowPrivacyNotice] = useState(false);
-  const prevPath = useRef(pathname);
+  const lastTrackedPath = useRef<string | null>(null);
 
   useEffect(() => {
-    if (prevPath.current !== pathname) {
-      prevPath.current = pathname;
-      const title = document.title || undefined;
-      trackPageView(pathname, title);
+    if (lastTrackedPath.current !== pathname) {
+      lastTrackedPath.current = pathname;
+      trackPageView(pathname, document.title || undefined);
     }
   }, [pathname]);
 
   useEffect(() => {
-    trackPageView(pathname, document.title || undefined);
-
     const seen = localStorage.getItem('blado_privacy_seen');
-    if (!seen) {
-      setShowPrivacyNotice(true);
-      localStorage.setItem('blado_privacy_seen', '1');
-      const timer = setTimeout(() => setShowPrivacyNotice(false), 6000);
-      return () => clearTimeout(timer);
-    }
+    if (seen) return;
+
+    localStorage.setItem('blado_privacy_seen', '1');
+    const showTimer = setTimeout(() => setShowPrivacyNotice(true), 0);
+    const hideTimer = setTimeout(() => setShowPrivacyNotice(false), 6000);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+    };
   }, []);
 
   return (
@@ -58,17 +58,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           aria-live="polite"
           style={{
             position: 'fixed',
-            bottom: '16px',
+            bottom: 'calc(78px + env(safe-area-inset-bottom, 0px))',
             left: '16px',
+            right: '16px',
             zIndex: 50,
-            maxWidth: '320px',
+            maxWidth: '340px',
             padding: '12px 16px',
-            borderRadius: '8px',
+            borderRadius: '10px',
             border: '1px solid var(--border)',
             background: 'var(--surface)',
             color: 'var(--foreground-2)',
-            fontSize: '12px',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
+            fontSize: '13px',
+            boxShadow: 'var(--card-shadow-lg)',
           }}
         >
           Este sitio registra datos anonimos de visita (pagina, pais, dispositivo) con fines estadisticos.

@@ -1,18 +1,21 @@
 "use client";
 
 /**
- * Sidebar — ISS-048 Rebranding Portfolio Blado
- * Panel lateral de opciones — clean, corporativo.
+ * Sidebar — ISS-203
+ * Panel lateral de navegación móvil accesible y cómodo para usuarios no técnicos.
  */
 import React from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAppContext } from '@/lib/AppContext';
+import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const HOME_SECTIONS = [
   { id: 'hero', label: 'Inicio' },
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'about', label: 'Sobre mí' },
-  { id: 'skills', label: 'Habilidades' },
+  { id: 'servicios', label: 'Qué mejoro en tu negocio' },
+  { id: 'about', label: 'Sobre mí y visión' },
+  { id: 'skills', label: 'Capacidades' },
+  { id: 'faq', label: 'Preguntas frecuentes' },
+  { id: 'contacto', label: 'Contacto' },
 ];
 
 const NAV_ITEMS = [
@@ -26,46 +29,45 @@ export default function Sidebar() {
 
   const closePopover = () => {
     try {
-      (document.getElementById('mobile-menu') as any)?.hidePopover();
-    } catch(e) {}
+      const el = document.getElementById('mobile-menu') as (HTMLElement & { hidePopover?: () => void }) | null;
+      el?.hidePopover?.();
+    } catch {}
   };
 
   const scrollTo = (id: string) => {
     if (pathname !== '/') {
-      router.push('/');
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-        closePopover();
-      }, 200);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
       closePopover();
+      router.push(`/#${id}`);
+      return;
     }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    closePopover();
   };
 
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Alexis, quiero consultar sobre análisis de datos para mi negocio.')}`;
+
   return (
-    <>
-      {/* Panel (Popover) */}
-      <div
-        id="mobile-menu"
-        popover="auto"
-        role="dialog"
-        aria-label="Panel de navegacion"
-        style={{
-          margin: 0,
-          top: '56px', /* h-14 */
-          left: 0,
-          bottom: 0,
-          height: 'calc(100vh - 56px)',
-          width: '260px',
-          background: 'var(--surface)',
-          border: 'none',
-          borderRight: '1px solid var(--border)',
-          padding: 0,
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-          {/* Header */}
+    <div
+      id="mobile-menu"
+      popover="auto"
+      role="dialog"
+      aria-label="Panel de navegacion"
+      style={{
+        margin: 0,
+        top: 0,
+        left: 0,
+        bottom: 0,
+        height: '100dvh',
+        width: 'min(85vw, 310px)',
+        background: 'var(--surface)',
+        color: 'var(--foreground)',
+        border: 'none',
+        borderRight: '1px solid var(--border)',
+        padding: 0,
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflowY: 'auto' }}>
+        {/* Header */}
         <div
           style={{
             padding: '16px 20px',
@@ -75,44 +77,69 @@ export default function Sidebar() {
             borderBottom: '1px solid var(--border)',
           }}
         >
-          <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 500 }}>
-            Menú
+          <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--foreground)' }}>
+            Menú BladoPC
           </span>
           <button
+            type="button"
             popoverTarget="mobile-menu"
             popoverTargetAction="hide"
-            style={{ color: 'var(--muted)', lineHeight: 1, padding: '4px', borderRadius: '4px', transition: 'color 0.15s' }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--foreground)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
+            style={{
+              minWidth: '44px',
+              minHeight: '44px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--foreground-2)',
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontSize: '16px',
+            }}
             aria-label="Cerrar panel"
           >
             ✕
           </button>
         </div>
 
+        {/* Contacto rápido */}
+        <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)' }}>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp"
+            style={{ width: '100%' }}
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+
         {/* Secciones del home */}
         <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 10px', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 500 }}>
-            Secciones
+          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
+            En esta página
           </p>
-          {HOME_SECTIONS.map(s => (
+          {HOME_SECTIONS.map((s) => (
             <button
               key={s.id}
+              type="button"
               onClick={() => scrollTo(s.id)}
               style={{
-                display: 'block',
+                display: 'flex',
+                alignItems: 'center',
                 width: '100%',
+                minHeight: '48px',
                 textAlign: 'left',
                 padding: '10px 20px',
-                fontSize: '14px',
-                color: 'var(--foreground-2)',
+                fontSize: '16px',
+                fontWeight: 500,
+                color: 'var(--foreground)',
                 background: 'transparent',
-                transition: 'color 0.15s, background 0.15s',
                 border: 'none',
                 cursor: 'pointer',
               }}
-              onMouseEnter={e => { e.currentTarget.style.color = 'var(--foreground)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = 'var(--foreground-2)'; e.currentTarget.style.background = 'transparent'; }}
             >
               {s.label}
             </button>
@@ -121,159 +148,154 @@ export default function Sidebar() {
 
         {/* Otras páginas */}
         <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 10px', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 500 }}>
-            Páginas
+          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
+            Explorar
           </p>
-          {NAV_ITEMS.map(item => (
+          {NAV_ITEMS.map((item) => (
             <button
               key={item.path}
-              onClick={() => { closePopover(); router.push(item.path); }}
+              type="button"
+              onClick={() => {
+                closePopover();
+                router.push(item.path);
+              }}
               style={{
-                display: 'block',
+                display: 'flex',
+                alignItems: 'center',
                 width: '100%',
+                minHeight: '48px',
                 textAlign: 'left',
                 padding: '10px 20px',
-                fontSize: '14px',
-                color: 'var(--foreground-2)',
+                fontSize: '16px',
+                fontWeight: 500,
+                color: 'var(--foreground)',
                 background: 'transparent',
-                transition: 'color 0.15s, background 0.15s',
                 border: 'none',
                 cursor: 'pointer',
               }}
-              onMouseEnter={e => { e.currentTarget.style.color = 'var(--foreground)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = 'var(--foreground-2)'; e.currentTarget.style.background = 'transparent'; }}
             >
               {item.label}
             </button>
           ))}
         </section>
 
-        {/* Admin & Status */}
+        {/* Admin */}
         <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 10px', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 500 }}>
-            Sistema
-          </p>
           <button
-            onClick={() => { closePopover(); router.push('/login'); }}
+            type="button"
+            onClick={() => {
+              closePopover();
+              router.push('/login');
+            }}
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
+              gap: '10px',
               width: '100%',
+              minHeight: '48px',
               textAlign: 'left',
               padding: '10px 20px',
-              fontSize: '14px',
+              fontSize: '15px',
               color: 'var(--foreground-2)',
               background: 'transparent',
-              transition: 'color 0.15s, background 0.15s',
               border: 'none',
               cursor: 'pointer',
             }}
-            onMouseEnter={e => { e.currentTarget.style.color = 'var(--foreground)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-            onMouseLeave={e => { e.currentTarget.style.color = 'var(--foreground-2)'; e.currentTarget.style.background = 'transparent'; }}
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
             Panel Admin
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}>
-            <span style={{ fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 500 }}>
-              Estado
-            </span>
-            <span className="status-dot" aria-hidden="true" />
-            <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
-              Online
-            </span>
-          </div>
         </section>
 
-        {/* Ajustes */}
+        {/* Preferencias */}
         <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 10px', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', fontWeight: 500 }}>
+          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
             Preferencias
           </p>
-          <label
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 20px', cursor: 'pointer' }}
-          >
-            <span style={{ fontSize: '14px', color: 'var(--foreground-2)' }}>Animaciones</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 20px', minHeight: '48px' }}>
+            <span style={{ fontSize: '15px', color: 'var(--foreground-2)' }}>Animaciones</span>
             <button
+              type="button"
               role="switch"
               aria-checked={animationsEnabled}
+              aria-label="Alternar animaciones"
               onClick={() => setAnimationsEnabled(!animationsEnabled)}
               style={{
                 position: 'relative',
-                width: '36px',
-                height: '20px',
+                width: '44px',
+                height: '24px',
                 borderRadius: '99px',
                 border: '1px solid',
                 borderColor: animationsEnabled ? 'var(--accent)' : 'var(--border)',
                 background: animationsEnabled ? 'var(--accent-dim)' : 'var(--surface-2)',
                 cursor: 'pointer',
-                transition: 'all 0.2s',
               }}
             >
               <span
                 style={{
                   position: 'absolute',
-                  top: '2px',
-                  left: animationsEnabled ? '17px' : '2px',
-                  width: '14px',
-                  height: '14px',
+                  top: '3px',
+                  left: animationsEnabled ? '22px' : '3px',
+                  width: '16px',
+                  height: '16px',
                   borderRadius: '50%',
                   background: animationsEnabled ? 'var(--accent)' : 'var(--muted)',
-                  transition: 'all 0.2s',
-                  boxShadow: animationsEnabled ? '0 0 6px var(--accent-glow)' : 'none',
+                  transition: 'left 0.2s ease',
                 }}
               />
             </button>
-          </label>
-          <label
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 20px', cursor: 'pointer' }}
-          >
-            <span style={{ fontSize: '14px', color: 'var(--foreground-2)' }}>Tema {theme === 'dark' ? 'oscuro' : 'claro'}</span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 20px', minHeight: '48px' }}>
+            <span style={{ fontSize: '15px', color: 'var(--foreground-2)' }}>
+              Tema {theme === 'dark' ? 'oscuro' : 'claro'}
+            </span>
             <button
+              type="button"
               onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
               style={{
-                background: 'transparent',
-                border: 'none',
+                minWidth: '44px',
+                minHeight: '44px',
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border)',
+                borderRadius: '8px',
                 cursor: 'pointer',
-                color: 'var(--muted)',
-                padding: '4px',
-                borderRadius: '6px',
-                transition: 'color 0.2s',
-                display: 'flex',
+                color: 'var(--foreground)',
                 fontSize: '18px',
                 lineHeight: 1,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
-              onMouseEnter={e => { e.currentTarget.style.color = 'var(--foreground)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)'; }}
             >
               {theme === 'dark' ? '\u2600' : '\u263E'}
             </button>
-          </label>
+          </div>
         </section>
 
         {/* Footer */}
-        <section style={{ marginTop: 'auto', padding: '16px 20px' }}>
+        <section style={{ marginTop: 'auto', padding: '16px 20px 28px' }}>
           <a
             href="https://github.com/GalvanAlexis/bladoPC"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--muted)', textDecoration: 'none', transition: 'color 0.15s' }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--foreground)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              minHeight: '44px',
+              fontSize: '14px',
+              color: 'var(--accent)',
+              textDecoration: 'none',
+              fontWeight: 500,
+            }}
           >
-            <span>↗</span>
-            <span>GitHub del proyecto</span>
+            GitHub del proyecto
           </a>
-          <div style={{ marginTop: '8px', fontSize: '11px', color: 'var(--muted)' }}>
-            v1.0.0 — Portfolio Blado
+          <div style={{ marginTop: '6px', fontSize: '12px', color: 'var(--muted)' }}>
+            v1.0.0 — BladoPC
           </div>
         </section>
-        </div>
       </div>
-    </>
+    </div>
   );
 }
