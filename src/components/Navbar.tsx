@@ -4,6 +4,14 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAppContext } from '@/lib/AppContext';
+import { WHATSAPP_NUMBER } from '@/lib/constants';
+
+const NAV_LINKS = [
+  { href: '/#servicios', label: 'Soluciones' },
+  { href: '/#about', label: 'Sobre mí' },
+  { href: '/#faq', label: 'Preguntas' },
+  { href: '/servicios', label: 'Catálogo' },
+];
 
 export default function Navbar() {
   const router = useRouter();
@@ -12,125 +20,138 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const isHome = pathname === '/';
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Alexis, quiero consultar sobre análisis de datos e IA para mi negocio.')}`;
 
   return (
-    <nav
-      aria-label="Navegacion principal"
-      className="fixed top-0 left-0 right-0 h-14 z-50 flex items-center"
+    <header
+      className="fixed top-0 left-0 right-0 z-50"
       style={{
-        background: scrolled
-          ? 'var(--background)'
-          : 'linear-gradient(to bottom, var(--background), var(--nav-bg-to, transparent))',
+        background: scrolled ? 'var(--surface)' : 'var(--nav-bg-to)',
         borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
-        transition: 'background 0.3s ease, border-color 0.3s ease',
+        transition: 'background-color 0.25s ease, border-color 0.25s ease',
       }}
     >
-      <div className="h-full w-full px-4 sm:px-6 flex items-center justify-between">
-
-        {/* Izquierda: hamburger + logo */}
-        <div className="flex items-center gap-4">
-
-          {/* Hamburger minimalista nativo */}
+      <nav
+        aria-label="Navegación principal"
+        className="h-16 w-full max-w-[1040px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3"
+      >
+        {/* Izquierda: Menú móvil legible + Marca */}
+        <div className="flex items-center gap-3">
           <button
+            type="button"
             popoverTarget="mobile-menu"
-            className="p-1 rounded sm:hidden"
-            title="Abrir menú"
-            aria-label="Toggle mobile menu"
+            aria-label="Abrir menú de navegación"
+            aria-controls="mobile-menu"
+            className="md:hidden inline-flex items-center gap-2 px-3 rounded-lg border text-sm font-semibold cursor-pointer"
             style={{
-              background: 'transparent',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--muted)',
-              width: '24px',
-              height: '24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'color 0.2s',
+              minHeight: '44px',
+              background: 'var(--surface)',
+              borderColor: 'var(--border)',
+              color: 'var(--foreground)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.color = 'var(--foreground)'; }}
-            onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)'; }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
+            <span>Menú</span>
           </button>
 
-          {/* Logotipo */}
           <Link
             href="/"
-            className="flex items-center gap-2 group"
-            style={{ textDecoration: 'none' }}
+            className="inline-flex items-center gap-2 no-underline"
+            style={{ minHeight: '44px', color: 'var(--foreground)' }}
           >
-            <span
-              className="text-sm font-semibold tracking-tight select-none transition-opacity group-hover:opacity-80"
-              style={{ color: 'var(--foreground)' }}
-            >
-              Portfolio
+            <span className="text-lg font-bold tracking-tight select-none">
+              BladoPC
             </span>
           </Link>
         </div>
 
-        {/* Derecha */}
-        <div className="flex items-center gap-3">
-          {/* Theme toggle */}
+        {/* Centro: Links directos en escritorio */}
+        <ul className="hidden md:flex items-center gap-1 list-none m-0 p-0">
+          {NAV_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
+                style={{
+                  minHeight: '44px',
+                  color: pathname === item.href ? 'var(--accent)' : 'var(--foreground-2)',
+                }}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Derecha: Tema + Volver / WhatsApp desktop */}
+        <div className="flex items-center gap-2">
+          {!isHome && (
+            <button
+              type="button"
+              onClick={() => router.push('/')}
+              className="hidden sm:inline-flex items-center px-3 rounded-lg text-sm font-medium border cursor-pointer"
+              style={{
+                minHeight: '44px',
+                background: 'var(--surface)',
+                borderColor: 'var(--border)',
+                color: 'var(--foreground-2)',
+              }}
+            >
+              Inicio
+            </button>
+          )}
+
           <button
+            type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
+            className="inline-flex items-center justify-center rounded-lg border cursor-pointer"
             style={{
-              background: 'transparent',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--muted)',
-              padding: '6px',
-              borderRadius: '6px',
-              transition: 'color 0.2s',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '16px',
-              lineHeight: 1,
+              minWidth: '44px',
+              minHeight: '44px',
+              background: 'var(--surface)',
+              borderColor: 'var(--border)',
+              color: 'var(--foreground-2)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.color = 'var(--foreground)'; }}
-            onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)'; }}
           >
             {theme === 'dark' ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="5" />
                 <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
               </svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
           </button>
 
-          {/* Volver (solo en subpages) */}
-          {!isHome && (
-            <button
-              onClick={() => router.push('/')}
-              className="text-xs transition-colors hidden sm:block"
-              style={{ color: 'var(--muted)' }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--foreground)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}
-            >
-              &larr; Volver
-            </button>
-          )}
-
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center px-4 rounded-lg text-sm font-semibold no-underline"
+            style={{
+              minHeight: '44px',
+              background: 'var(--whatsapp)',
+              color: '#ffffff',
+            }}
+          >
+            WhatsApp
+          </a>
         </div>
-
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

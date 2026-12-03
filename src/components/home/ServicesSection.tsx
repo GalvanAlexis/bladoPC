@@ -72,7 +72,6 @@ const SERVICES = [
 
 export default function ServicesSection() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center", dragFree: true });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
@@ -84,14 +83,6 @@ export default function ServicesSection() {
       setSelectedIndex(emblaApi.selectedScrollSnap());
     });
   }, [emblaApi]);
-
-  useEffect(() => {
-    if (selectedId) {
-      videoRef.current?.pause();
-    } else {
-      videoRef.current?.play();
-    }
-  }, [selectedId]);
 
   const toggleService = (id: string | null) => {
     const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -117,40 +108,6 @@ export default function ServicesSection() {
         backgroundColor: "var(--surface)",
       }}
     >
-      {/* Video Background */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 0,
-        }}
-      >
-        <video
-          ref={videoRef}
-          src="/video/Mind-explosion.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            opacity: 0.35,
-          }}
-        />
-        {/* Overlay gradient para mezclar suavemente */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(to bottom, var(--background) 0%, transparent 15%, transparent 85%, var(--background) 100%), var(--services-video-overlay)",
-          }}
-        />
-      </div>
-
       <div
         className="section-container"
         style={{ position: "relative", zIndex: 1 }}

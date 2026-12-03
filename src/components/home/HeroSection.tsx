@@ -91,43 +91,8 @@ export default function HeroSection() {
 
       {/* H2 oculto para SEO semantico estatico */}
       <h2 className="sr-only">
-        Alexis Galvan - Soluciones IT profesionales en Chascomus: desarrollo web, automatizaciones con IA y ciencia de datos
+        BladoPC - Alexis Galván: Ciencia de Datos, IA y decisiones para PyMEs en Chascomús y toda Argentina
       </h2>
-
-      {/* Video background */}
-      <video
-        autoPlay
-        preload="none"
-        loop
-        muted
-        playsInline
-        className="hero-video-parallax"
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '-20%',
-          left: 0,
-          width: '100%',
-          height: '140%',
-          objectFit: 'cover',
-          zIndex: 0,
-          opacity: 0.6,
-        }}
-      >
-        <source src="/video/bad-day.mp4" type="video/mp4" />
-      </video>
-
-      {/* Overlay */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'var(--hero-overlay-bg)',
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      />
 
       {/* Tilt container */}
       <div

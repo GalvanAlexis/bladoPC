@@ -96,7 +96,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script dangerouslySetInnerHTML={{
-          __html: `(function(){try{var t=localStorage.getItem('blado-theme');if(t==='light'){document.documentElement.classList.add('blado-light')}}catch(e){}})()`
+          __html: `(function(){try{var t=localStorage.getItem('blado-theme');if(t==='dark'){document.documentElement.classList.add('blado-dark')}else{document.documentElement.classList.add('blado-light')}}catch(e){}})()`
         }} />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>{children}</body>
