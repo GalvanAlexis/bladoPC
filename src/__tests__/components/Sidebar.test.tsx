@@ -1,6 +1,6 @@
 /**
  * Tests para src/components/Sidebar.tsx
- * Cubre: apertura/cierre, toggles conectados al AppContext, link de GitHub
+ * Cubre: atributos Popover API, navegación sin /chat, toggles de AppContext y link de GitHub
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
@@ -8,81 +8,91 @@ import userEvent from '@testing-library/user-event';
 import Sidebar from '@/components/Sidebar';
 import { AppContext } from '@/lib/AppContext';
 
+const mockPush = jest.fn();
+
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
-    push: jest.fn(),
+    push: mockPush,
   }),
   usePathname: () => '/',
 }));
 
-function renderSidebar(
-  isOpen: boolean,
-  overrides: Partial<React.ContextType<typeof AppContext>> = {}
-) {
-  const ctx = {
-    particlesEnabled: true,
+function renderSidebar(overrides: Partial<React.ContextType<typeof AppContext>> = {}) {
+  const ctx: React.ContextType<typeof AppContext> = {
     animationsEnabled: true,
-    setParticlesEnabled: jest.fn(),
     setAnimationsEnabled: jest.fn(),
+    theme: 'dark',
+    toggleTheme: jest.fn(),
     ...overrides,
   };
-  const onClose = jest.fn();
   render(
     <AppContext.Provider value={ctx}>
-      <Sidebar isOpen={isOpen} onClose={onClose} />
+      <Sidebar />
     </AppContext.Provider>
   );
-  return { onClose, ...ctx };
+  return ctx;
 }
 
-describe('Sidebar — visibilidad', () => {
-  it('no renderiza el panel visualmente cuando isOpen=false', () => {
-    renderSidebar(false);
-    // El panel usa CSS transform para ocultar, no unmount.
-    // Verificamos que el panel aside está en el DOM pero no visible (transform).
+beforeEach(() => {
+  mockPush.mockClear();
+});
+
+describe('Sidebar — estructura Popover API', () => {
+  it('renderiza el panel de navegación con popover="auto"', () => {
+    renderSidebar();
     const panel = screen.getByRole('dialog', { name: 'Panel de navegacion' });
-    expect(panel).toHaveStyle({ transform: 'translateX(-260px)' });
+    expect(panel).toHaveAttribute('id', 'mobile-menu');
+    expect(panel).toHaveAttribute('popover', 'auto');
   });
 
-  it('muestra el panel de navegación cuando isOpen=true', () => {
-    renderSidebar(true);
-    const panel = screen.getByRole('dialog', { name: 'Panel de navegacion' });
-    expect(panel).toHaveStyle({ transform: 'translateX(0)' });
+  it('el botón cerrar apunta al popover mobile-menu', () => {
+    renderSidebar();
+    const closeBtn = screen.getByLabelText('Cerrar panel');
+    expect(closeBtn).toHaveAttribute('popovertarget', 'mobile-menu');
+    expect(closeBtn).toHaveAttribute('popovertargetaction', 'hide');
   });
 });
 
-describe('Sidebar — cerrar', () => {
-  it('el botón ✕ llama a onClose', async () => {
-    const { onClose } = renderSidebar(true);
-    await userEvent.click(screen.getByLabelText('Cerrar panel'));
-    expect(onClose).toHaveBeenCalledTimes(1);
+describe('Sidebar — navegación sin Chat IA', () => {
+  it('no muestra enlace a Chat Assistant y sí a Catálogo de Servicios', async () => {
+    renderSidebar();
+    expect(screen.queryByText('Chat Assistant')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByText('Catálogo de Servicios'));
+    expect(mockPush).toHaveBeenCalledWith('/servicios');
   });
 });
 
-describe('Sidebar — toggle Animaciones', () => {
+describe('Sidebar — toggles de preferencias', () => {
   it('llama setAnimationsEnabled con false cuando están activas', async () => {
-    const { setAnimationsEnabled } = renderSidebar(true, { animationsEnabled: true });
-    await userEvent.click(screen.getAllByRole('switch')[0]);
+    const { setAnimationsEnabled } = renderSidebar({ animationsEnabled: true });
+    await userEvent.click(screen.getByRole('switch'));
     expect(setAnimationsEnabled).toHaveBeenCalledWith(false);
   });
 
   it('llama setAnimationsEnabled con true cuando están inactivas', async () => {
-    const { setAnimationsEnabled } = renderSidebar(true, { animationsEnabled: false });
-    await userEvent.click(screen.getAllByRole('switch')[0]);
+    const { setAnimationsEnabled } = renderSidebar({ animationsEnabled: false });
+    await userEvent.click(screen.getByRole('switch'));
     expect(setAnimationsEnabled).toHaveBeenCalledWith(true);
+  });
+
+  it('llama toggleTheme al presionar el botón de tema', async () => {
+    const { toggleTheme } = renderSidebar({ theme: 'dark' });
+    await userEvent.click(screen.getByText('☀'));
+    expect(toggleTheme).toHaveBeenCalledTimes(1);
   });
 });
 
-describe('Sidebar — link GitHub', () => {
+describe('Sidebar — link GitHub y versión', () => {
   it('muestra el link al repositorio de GitHub', () => {
-    renderSidebar(true);
+    renderSidebar();
     const link = screen.getByText('GitHub del proyecto').closest('a');
     expect(link).toHaveAttribute('href', 'https://github.com/GalvanAlexis/bladoPC');
     expect(link).toHaveAttribute('target', '_blank');
   });
 
   it('muestra la versión de la app', () => {
-    renderSidebar(true);
+    renderSidebar();
     expect(screen.getByText(/v1\.0\.0/)).toBeInTheDocument();
   });
 });

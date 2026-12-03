@@ -3,19 +3,19 @@ import AppShell from '@/components/AppShell';
 import HomeLayout from '@/components/home/HomeLayout';
 
 export const metadata: Metadata = {
-  title: 'BladoPC | Desarrollador Full-Stack en Chascomus',
+  title: 'BladoPC | Ciencia de Datos e IA para PyMEs',
   description:
-    'Soy BladoPC - Alexis Galvan, desarrollador Full-Stack y Data Scientist en Chascomus. Ofrezco desarrollo web, automatizaciones con IA, ciencia de datos y reparacion de PC. Contactame para tu proyecto.',
+    'BladoPC - Alexis Galván. Análisis de datos, tableros de control y automatizaciones con IA para PyMEs y comercios de Chascomús y toda Argentina.',
   openGraph: {
-    title: 'BladoPC | Desarrollador Full-Stack en Chascomus',
+    title: 'BladoPC | Ciencia de Datos e IA para PyMEs',
     description:
-      'BladoPC - Desarrollador Full-Stack y Data Scientist en Chascomus. Desarrollo web moderno, automatizaciones con IA y ciencia de datos.',
+      'Decisiones basadas en datos reales, tableros simples y automatizaciones con IA para PyMEs en Chascomús y toda Argentina.',
     url: 'https://bladopc.vercel.app',
   },
   twitter: {
-    title: 'BladoPC | Desarrollador Full-Stack en Chascomus',
+    title: 'BladoPC | Ciencia de Datos e IA para PyMEs',
     description:
-      'BladoPC - Desarrollador Full-Stack y Data Scientist en Chascomus. Desarrollo web moderno, automatizaciones con IA y ciencia de datos.',
+      'Decisiones basadas en datos reales, tableros simples y automatizaciones con IA para PyMEs en Chascomús y toda Argentina.',
   },
 };
 

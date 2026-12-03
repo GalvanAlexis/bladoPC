@@ -11,37 +11,6 @@ import useEmblaCarousel from "embla-carousel-react";
 
 const SERVICES = [
   {
-    id: "hardware",
-    title: "Reparación de PC",
-    subtitle: "Nivel Componente y Software",
-    desc: "Diagnostico preciso, mantenimiento preventivo/correctivo y optimizacion profunda de PCs en Chascomus.",
-    details:
-      "Mi enfoque tecnico de reparacion esta fuertemente inclinado a la resolucion por software y a la optimizacion del sistema operativo. A nivel de hardware, la reparacion se ejecuta mediante el recambio directo del componente dañado. El servicio esta destinado exclusivamente a PCs de Escritorio en Chascomus (no notebooks ni dispositivos moviles), asegurando diagnosticos certeros y que el equipo vuelva a rendir al maximo.",
-    icon: (
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <line x1="12" y1="17" x2="12" y2="21" />
-      </svg>
-    ),
-    tags: [
-      "PC de Escritorio",
-      "Optimización SO",
-      "Diagnóstico Avanzado",
-      "Recambio de Componentes",
-    ],
-    localOnly: true,
-  },
-  {
     id: "software",
     title: "Automatizaciones",
     subtitle: "Soluciones Digitales",
@@ -301,22 +270,6 @@ export default function ServicesSection() {
                   }}
                 >
                   {srv.title}
-                  {srv.localOnly && (
-                    <span
-                      style={{
-                        fontSize: "9px",
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        color: "var(--accent)",
-                        border: "1px solid var(--accent)",
-                        borderRadius: "4px",
-                        padding: "2px 8px",
-                        fontWeight: 600,
-                      }}
-                    >
-                      Exclusivo Chascomus
-                    </span>
-                  )}
                 </h3>
 
                 <p
@@ -456,22 +409,6 @@ export default function ServicesSection() {
                       }}
                     >
                       {srv.title}
-                      {srv.localOnly && (
-                        <span
-                          style={{
-                            fontSize: "10px",
-                            letterSpacing: "0.1em",
-                            textTransform: "uppercase",
-                            color: "var(--accent)",
-                            border: "1px solid var(--accent)",
-                            borderRadius: "4px",
-                            padding: "3px 10px",
-                            fontWeight: 600,
-                          }}
-                        >
-                          Exclusivo Chascomus
-                        </span>
-                      )}
                     </h3>
 
                     <p
