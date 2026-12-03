@@ -11,12 +11,12 @@ import { useAppContext } from '@/lib/AppContext';
 const HOME_SECTIONS = [
   { id: 'hero', label: 'Inicio' },
   { id: 'servicios', label: 'Servicios' },
-  { id: 'about', label: 'Sobre m\u00ed' },
+  { id: 'about', label: 'Sobre mí' },
   { id: 'skills', label: 'Habilidades' },
 ];
 
 const NAV_ITEMS = [
-  { label: 'Chat Assistant', path: '/chat' },
+  { label: 'Catálogo de Servicios', path: '/servicios' },
 ];
 
 export default function Sidebar() {

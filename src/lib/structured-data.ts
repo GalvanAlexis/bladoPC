@@ -1,14 +1,14 @@
 const SITE_URL = 'https://bladopc.vercel.app';
-const SITE_NAME = 'BladoPC - Alexis Galvan';
+const SITE_NAME = 'BladoPC — Alexis Galván';
 
 export function personSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Alexis Galvan',
+    name: 'Alexis Galván',
     givenName: 'Alexis',
-    familyName: 'Galvan',
-    description: 'Desarrollador Full-Stack y Data Scientist basado en Chascomus, Buenos Aires. Desarrollo web, automatizaciones con IA y ciencia de datos.',
+    familyName: 'Galván',
+    description: 'Especialista en Ciencia de Datos, IA y Desarrollo Full-Stack basado en Chascomús, Buenos Aires. Soluciones basadas en evidencia para PyMEs de toda Argentina.',
     url: SITE_URL,
     sameAs: [
       'https://github.com/GalvanAlexis',
@@ -16,15 +16,14 @@ export function personSchema() {
       'mailto:alexisvladimirgalvan@gmail.com',
     ],
     knowsAbout: [
-      'Next.js', 'React', 'TypeScript', 'Python', 'Go',
-      'PostgreSQL', 'Node.js', 'Tailwind CSS', 'Machine Learning',
-      'Data Science', 'NLP', 'APIs REST', 'Prisma',
+      'Data Science', 'Data Analysis', 'Business Intelligence', 'Machine Learning',
+      'Python', 'PostgreSQL', 'Next.js', 'TypeScript', 'NLP', 'Automation',
     ],
     email: 'alexisvladimirgalvan@gmail.com',
     telephone: '+542241567142',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Chascomus',
+      addressLocality: 'Chascomús',
       addressRegion: 'Buenos Aires',
       addressCountry: 'AR',
     },
@@ -36,44 +35,44 @@ export function localBusinessSchema() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: SITE_NAME,
-    description: 'Servicios profesionales de desarrollo web, automatizaciones con IA, ciencia de datos y soporte IT en Chascomus y remoto.',
+    description: 'Consultoría en Ciencia de Datos, tableros de decisión, automatizaciones con IA y software a medida para PyMEs de Chascomús y toda Argentina.',
     url: SITE_URL,
     telephone: '+542241567142',
     email: 'alexisvladimirgalvan@gmail.com',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Chascomus',
+      addressLocality: 'Chascomús',
       addressRegion: 'Buenos Aires',
       addressCountry: 'AR',
     },
-    areaServed: ['Chascomus', 'Buenos Aires', 'Argentina', 'Remoto'],
+    areaServed: ['Chascomús', 'Buenos Aires', 'Argentina', 'Remoto'],
     priceRange: '$$',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Servicios IT',
+      name: 'Servicios de Ciencia de Datos e IA',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Reparacion de PC',
-            description: 'Diagnostico, mantenimiento y optimizacion de PCs de escritorio en Chascomus.',
+            name: 'Análisis de Datos y Tableros de Decisión',
+            description: 'Ordenamiento de datos y tableros claros para controlar ventas, stock y márgenes en PyMEs.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Desarrollo Web y Automatizaciones',
-            description: 'Sistemas a medida, bots, APIs e integraciones para PyMEs y emprendedores.',
+            name: 'Automatizaciones con IA y Software a Medida',
+            description: 'Automatización de reportes, procesos repetitivos e integración de sistemas para negocios.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Ciencia de Datos e IA',
-            description: 'Dashboards interactivos, analisis predictivo y modelos de lenguaje.',
+            name: 'Ciencia de Datos Aplicada',
+            description: 'Modelos predictivos de demanda, segmentación de clientes y decisiones basadas en evidencia.',
           },
         },
       ],
@@ -87,7 +86,7 @@ export function websiteSchema() {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_URL,
-    description: 'Portfolio profesional de Alexis Galvan. Desarrollador Full-Stack, Ciencia de Datos e IA. Proyectos, habilidades y experiencia.',
+    description: 'BladoPC — Ciencia de Datos, IA y decisiones científicas para PyMEs de Chascomús y toda Argentina.',
     inLanguage: 'es-AR',
   };
 }

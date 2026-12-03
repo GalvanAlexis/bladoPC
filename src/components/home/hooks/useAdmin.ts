@@ -46,27 +46,26 @@ export interface PortfolioAdminState {
 }
 
 const DEFAULT_HERO: HeroContent = {
-  tagline: 'Soporte IT · Soluciones Digitales · Ciencia de Datos',
-  headline1: '¿La PC no anda bien?',
+  tagline: 'Ciencia de Datos · IA Aplicada · Decisiones para PyMEs',
+  headline1: '¿Decidís el futuro de tu negocio a ojo?',
   headline2: '¿Cansado de tareas repetitivas?',
-  description: 'Contactá con Blado para una solución sin vueltas. Dejá de pelear con la tecnología y empezá a aprovecharla.',
+  description: 'Transformá tus datos en decisiones claras para vender más, ordenar tu stock y ahorrar horas cada semana.',
 };
 
 const DEFAULT_STATE: PortfolioAdminState = {
   hero: DEFAULT_HERO,
   services: [
-    { id: 'hardware', title: 'Reparación de PC', subtitle: 'Nivel Componente y Software', desc: 'Diagnóstico preciso, mantenimiento preventivo/correctivo y optimización profunda.', details: 'Mi enfoque técnico de reparación está fuertemente inclinado a la resolución por software y a la optimización del sistema operativo. A nivel de hardware, la reparación se ejecuta mediante el recambio directo del componente dañado.', tags: ['PC de Escritorio', 'Optimización SO', 'Diagnóstico Avanzado', 'Recambio de Componentes'], localOnly: true },
-    { id: 'software', title: 'Automatizaciones', subtitle: 'Soluciones Digitales', desc: 'Sistemas a medida para PyMEs y emprendedores que ahorran horas de trabajo a la semana.', details: 'Analizamos cómo tu negocio pierde tiempo en tareas manuales y desarrollamos software a medida para resolverlo.', tags: ['Bots', 'Scripts', 'Node.js', 'Integración de APIs', 'Sistemas a Medida'], localOnly: false },
-    { id: 'data', title: 'Ciencia de Datos', subtitle: 'Optimización con IA', desc: 'Análisis profundo de datos y tableros predictivos para tomar decisiones gerenciales informadas.', details: 'Diseñamos tableros de control interactivos (Dashboards) analizando a fondo la base de datos de tus clientes u operaciones.', tags: ['Dashboards', 'Machine Learning', 'Gemini API', 'Análisis Predictivo', 'Pandas'], localOnly: false },
+    { id: 'data', title: 'Ciencia de Datos y Tableros', subtitle: 'Decisiones con Evidencia', desc: 'Análisis profundo de ventas, costos y stock para tomar decisiones claras sin pelear con planillas.', details: 'Diseñamos tableros claros analizando la información real de tu negocio para detectar qué deja margen y dónde mejorar.', tags: ['Tableros', 'Análisis de Ventas', 'Control de Stock', 'Predicción'], localOnly: false },
+    { id: 'software', title: 'Automatizaciones con IA', subtitle: 'Menos Trabajo Manual', desc: 'Sistemas a medida para PyMEs y emprendedores que ahorran horas de trabajo a la semana.', details: 'Analizamos cómo tu negocio pierde tiempo en tareas manuales y desarrollamos automatizaciones conectadas a tus herramientas actuales.', tags: ['Reportes Automáticos', 'Integración de APIs', 'IA Aplicada', 'Sistemas a Medida'], localOnly: false },
   ],
   skills: [
-    { id: 'fullstack', icon: '⬡', title: 'Full-Stack & Mobile', desc: 'Aplicaciones web modernas y multiplataforma.', tags: ['Next.js', 'React', 'Expo', 'NestJS', 'HTMX', 'Tailwind CSS'], potency: 92, color: '#e11d48', details: 'Desarrollo de plataformas SaaS completas, aplicaciones móviles con Expo y sistemas e-learning.' },
-    { id: 'backend', icon: '▣', title: 'Arquitectura Backend', desc: 'APIs robustas, microservicios y bases de datos eficientes.', tags: ['Go (Gin)', 'Python (Django)', 'PostgreSQL', 'Redis', 'SQLite', 'Node.js'], potency: 88, color: '#3b82f6', details: 'Diseño avanzado de esquemas de bases de datos relacionales, optimización de consultas complejas.' },
-    { id: 'ai-data', icon: '◈', title: 'IA & Data Science', desc: 'Análisis de datos, NLP y creación de agentes autónomos.', tags: ['Streamlit', 'spaCy', 'Gemini API', 'AI Agents', 'Pandas'], potency: 85, color: '#8b5cf6', details: 'Implementación de pipelines de NLP y sistemas interactivos con IA.' },
+    { id: 'ai-data', icon: '◈', title: 'Ciencia de Datos e IA', desc: 'Análisis de datos, predicción de demanda y automatización inteligente.', tags: ['Python', 'Pandas', 'Análisis Predictivo', 'NLP', 'IA Aplicada'], potency: 85, color: '#8b5cf6', details: 'Aplicación del método científico y modelos de datos para optimizar operaciones reales en PyMEs.' },
+    { id: 'fullstack', icon: '⬡', title: 'Sistemas Web y Tableros', desc: 'Aplicaciones web claras para visualizar indicadores y operar en producción.', tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], potency: 92, color: '#e11d48', details: 'Desarrollo de tableros de gestión y plataformas a medida orientadas a la simplicidad de uso.' },
+    { id: 'backend', icon: '▣', title: 'Bases de Datos y APIs', desc: 'Estructuras confiables para unificar datos dispersos de ventas y clientes.', tags: ['PostgreSQL', 'Python (Django)', 'Node.js', 'APIs REST'], potency: 88, color: '#3b82f6', details: 'Diseño de esquemas relacionales, limpieza de datos e integración de fuentes comerciales.' },
   ],
   about: [
-    { id: 'perfil', title: 'El Perfil Técnico', desc: 'Desarrollador Full-Stack, Data Scientist y líder técnico.', details: 'Mi visión combina el entendimiento profundo del hardware con el desarrollo de software escalable.', tags: ['Full-Stack', 'Data Science', 'SaaS', 'Arquitectura', 'Liderazgo Técnico'] },
-    { id: 'formacion', title: 'Formación y Camino', desc: 'De Técnico de PC a Ingeniero de Sistemas autodidacta.', details: 'Mi formación comenzó como Técnico de Reparación de PC, lo que me dio las bases sobre hardware y sistemas.', tags: ['Técnico de PC', 'ISFDyT 57', 'Ing. de Sistemas', 'OSSU', 'Autodidacta'] },
+    { id: 'perfil', title: 'El Perfil Técnico', desc: 'Estudiante avanzado de Ciencia de Datos e IA y desarrollador de software.', details: 'Combino formación en Ciencia de Datos e Inteligencia Artificial con desarrollo de sistemas en producción para PyMEs de Chascomús y toda Argentina.', tags: ['Ciencia de Datos', 'IA Aplicada', 'PyMEs', 'Full-Stack'] },
+    { id: 'formacion', title: 'Formación y Propósito', desc: 'Tecnicatura Superior en Ciencia de Datos e IA (2.º año aprobado).', details: 'Curso el último año de la Tecnicatura Superior en Ciencia de Datos e IA en el ISFDyT 57, convencido de que acercar la ciencia y los datos a las PyMEs impulsa el futuro de Argentina.', tags: ['ISFDyT 57', 'Método Científico', 'Futuro Argentina', 'PyMEs'] },
   ],
 };
 

@@ -6,10 +6,10 @@ import { useMousePosition } from '@/components/home/hooks/useMousePosition';
 import { flushSync } from 'react-dom';
 
 const QUESTIONS = [
-  "La PC no anda bien?",
-  "Cansado de tareas repetitivas?",
-  "Gestionas todo a mano?",
-  "Necesitas una pagina web para tu negocio?",
+  "¿Tomás decisiones en tu negocio a ojo?",
+  "¿Cansado de tareas repetitivas?",
+  "¿Gestionás todo a mano en planillas sueltas?",
+  "¿Querés usar tus datos para vender más?",
 ];
 
 export default function HeroSection() {
@@ -152,7 +152,7 @@ export default function HeroSection() {
               marginBottom: '24px',
             }}
           >
-            Soporte IT &middot; Soluciones Digitales &middot; Ciencia de Datos &middot; <span style={{ color: 'var(--accent)', fontWeight: 600 }}>en Chascomus</span>
+            Ciencia de Datos &middot; IA Aplicada &middot; <span style={{ color: 'var(--accent)', fontWeight: 600 }}>Chascomús y toda Argentina</span>
           </p>
 
           {/* Headline */}
@@ -314,31 +314,6 @@ export default function HeroSection() {
                   </svg>
                   WhatsApp
                 </a>
-
-                <Link
-                  href="/chat"
-                  onClick={() => setShowDialog(false)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '12px',
-                    padding: '14px 16px',
-                    borderRadius: '10px',
-                    background: 'var(--surface-2)',
-                    border: '1px solid var(--border)',
-                    textDecoration: 'none',
-                    color: 'var(--foreground)',
-                    fontWeight: 500,
-                    fontSize: '14px',
-                    transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.background = 'var(--accent-dim)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = 'var(--surface-2)'; }}
-                >
-                  <span style={{ fontSize: '20px'}}>{'\uD83E\uDD16'}</span>
-                  Blado (Chat IA)
-                </Link>
 
                 <a
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=alexisvladimirgalvan@gmail.com&su=bladoPC"
