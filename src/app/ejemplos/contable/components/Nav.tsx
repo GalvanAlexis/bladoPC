@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import AdminLogin from './AdminLogin';
 import AdminDashboard from './AdminDashboard';
 
 const GRANATE = '#7a1a1a';
-const GRANATE_DARK = '#5a1010';
-const TEXT_SEC = '#5a5550';
-const BG_WARM = '#f5f3f0';
 
 const NAV_ITEMS = [
   { label: 'Inicio', href: '#hero' },
@@ -80,7 +78,7 @@ export default function Nav() {
     <>
       <div key="con-overlay" onClick={close} />
       <nav key="con-panel" >
-        {NAV_ITEMS.map((item, i) => (
+        {NAV_ITEMS.map((item) => (
           <a key={item.label} href={item.href} className="con-scroll-link con-mobile-link" onClick={(e) => handleLinkClick(e, item.href)}
             
             
@@ -117,9 +115,9 @@ export default function Nav() {
       <nav ref={navRef} >
         <div>
           <div>
-            <a href="/servicios" >
+            <Link href="/servicios" >
               &larr; Servicios
-            </a>
+            </Link>
             <span>M&amp;A</span>
           </div>
 

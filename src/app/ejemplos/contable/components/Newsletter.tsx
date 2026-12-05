@@ -3,7 +3,6 @@
 import { useState } from 'react';
 const GRANATE = '#7a1a1a';
 const GRANATE_LIGHT = '#9a2a2a';
-const BG_WARM = '#f5f3f0';
 
 export default function Newsletter() {
   const [sent, setSent] = useState(false);

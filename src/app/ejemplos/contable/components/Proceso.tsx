@@ -2,9 +2,6 @@
 
 import { useRef, useState } from 'react';
 const GRANATE = '#7a1a1a';
-const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 const PROCESO = [
   {
@@ -55,7 +52,7 @@ export default function Proceso() {
         </div>
 
         <div>
-          {PROCESO.map((p, i) => {
+          {PROCESO.map((p) => {
             const isOpen = expanded === p.paso;
             return (
               <div key={p.paso} onClick={() => setExpanded(isOpen ? null : p.paso)}

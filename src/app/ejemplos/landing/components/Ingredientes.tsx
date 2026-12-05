@@ -21,7 +21,7 @@ export default function Ingredientes() {
           Cada componente fue seleccionado por su eficacia comprobada y su origen sostenible.
         </p>
         <div className="lum-ing-grid">
-          {INGREDIENTS.map((ing, i) => (
+          {INGREDIENTS.map((ing) => (
             <div key={ing.name} className="lum-ing-card" >
               <button onClick={() => setSelected(ing.name)}
                 className="lum-ing-btn"

@@ -48,16 +48,17 @@ export function useMousePosition(containerRef?: RefObject<HTMLElement | null>): 
 
     const handleLeave: EventListener = () => setPos(prev => ({ ...prev, isWithin: false }));
 
-    const target = containerRef?.current ?? window;
+    const container = containerRef?.current;
+    const target = container ?? window;
     target.addEventListener('mousemove', handleMove, { passive: true });
-    if (containerRef?.current) {
-      containerRef.current.addEventListener('mouseleave', handleLeave);
+    if (container) {
+      container.addEventListener('mouseleave', handleLeave);
     }
 
     return () => {
       target.removeEventListener('mousemove', handleMove);
-      if (containerRef?.current) {
-        containerRef.current.removeEventListener('mouseleave', handleLeave);
+      if (container) {
+        container.removeEventListener('mouseleave', handleLeave);
       }
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };

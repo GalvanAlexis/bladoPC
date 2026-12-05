@@ -1,8 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-const GRANATE = '#7a1a1a';
-const TEXT_SEC = '#5a5550';
 
 const METRICS = [
   { target: 12, suffix: '+', label: 'anos de experiencia' },
@@ -42,12 +40,11 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
 
 export default function Contadores() {
   const ref = useRef(null);
-  const isInView = true;
 
   return (
     <section ref={ref} id="metrics">
       <div>
-        {METRICS.map((m, i) => (
+        {METRICS.map((m) => (
           <div key={m.label}>
             <div>
               <AnimatedCounter target={m.target} suffix={m.suffix} />

@@ -1,5 +1,3 @@
-const GRANATE_DARK = '#5a1010';
-const TEXT_PRIMARY = '#1a1a1a';
 
 export default function Footer() {
   return (

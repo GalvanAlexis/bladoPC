@@ -1,10 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-const GRANATE = '#7a1a1a';
-const BG_WARM = '#f5f3f0';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 interface Props {
   label?: string;
@@ -38,13 +34,13 @@ export default function PresupuestoForm({ label = 'Solicitar presupuesto', btnSt
 
   const defaultBtn: React.CSSProperties = {
     display: 'inline-block', padding: '14px 36px', borderRadius: 6,
-    background: '#fff', color: GRANATE, fontSize: 14, fontWeight: 600,
+    background: '#fff', color: '#7a1a1a', fontSize: 14, fontWeight: 600,
     border: 'none', cursor: 'pointer', fontFamily: 'inherit',
   };
 
   return (
     <>
-      <button onClick={() => setOpen(true)}
+      <button onClick={() => setOpen(true)} style={btnStyle ?? defaultBtn}
         
       >
         {label}

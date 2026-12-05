@@ -31,8 +31,13 @@ export default function AdminSidebar() {
 
   const closePopover = () => {
     try {
-      (document.getElementById('admin-mobile-menu') as any)?.hidePopover();
-    } catch (e) {}
+      const menu = document.getElementById('admin-mobile-menu') as HTMLElement & {
+        hidePopover?: () => void;
+      };
+      menu?.hidePopover?.();
+    } catch {
+      /* el navegador no soporta la Popover API */
+    }
   };
 
   const navContent = (isMobile: boolean) => (

@@ -104,6 +104,7 @@ export function useAdmin() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hidratación inicial desde localStorage
     setState(loadState());
     setLoaded(true);
   }, []);

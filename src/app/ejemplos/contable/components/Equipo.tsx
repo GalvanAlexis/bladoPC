@@ -5,9 +5,6 @@ import type { Miembro } from '../hooks/useAdmin';
 
 const GRANATE = '#7a1a1a';
 const GRANATE_LIGHT = '#9a2a2a';
-const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 interface Props {
   equipo: Miembro[];
@@ -33,7 +30,7 @@ export default function Equipo({ equipo }: Props) {
         </div>
 
         <div>
-          {equipo.map((m, i) => (
+          {equipo.map((m) => (
             <div key={m.id} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(122,26,26,0.08)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03)'; }}
             >

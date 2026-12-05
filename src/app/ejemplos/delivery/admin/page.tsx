@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
 const accent = '#ea580c';
-const accentLight = '#f97316';
 
 const FAKE_USER = { email: 'admin@sabor.com', password: 'admin123' };
 
@@ -117,12 +117,12 @@ export default function AdminPage() {
                       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div style={{ fontSize: '24px', fontWeight: 800, color: accent }}>Sabor Express</div>
             <div style={{ fontSize: '13px', color: '#78716c', marginTop: '4px' }}>Panel de administracion</div>
-            <a href="/ejemplos/delivery" style={{
+            <Link href="/ejemplos/delivery" style={{
               display: 'inline-block', marginTop: '12px', fontSize: '12px',
               color: accent, textDecoration: 'none', fontWeight: 500,
             }}>
               &larr; Volver a la tienda
-            </a>
+            </Link>
           </div>
           <form onSubmit={handleLogin} style={{ background: '#fff', borderRadius: '14px', padding: '28px', border: '1px solid #e7e5e4' }}>
             <div style={{ marginBottom: '16px' }}>
@@ -182,9 +182,9 @@ export default function AdminPage() {
       }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a href="/ejemplos/delivery" style={{ fontSize: '12px', color: '#78716c', textDecoration: 'none', fontWeight: 500 }}>
+            <Link href="/ejemplos/delivery" style={{ fontSize: '12px', color: '#78716c', textDecoration: 'none', fontWeight: 500 }}>
               &larr; Tienda
-            </a>
+            </Link>
             <span style={{ fontSize: '18px', fontWeight: 800, color: accent }}>Admin Sabor</span>
           </div>
           <button type="button" onClick={() => setLoggedIn(false)} style={{

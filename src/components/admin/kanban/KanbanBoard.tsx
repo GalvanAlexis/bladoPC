@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { DragDropContext, DropResult } from '@hello-pangea/dnd'
 import KanbanColumn from './KanbanColumn'
 import { updateTaskStatusAction, createTaskAction } from '@/lib/actions/kanban'
@@ -17,11 +18,11 @@ export default function KanbanBoard({ initialTasks }: { initialTasks: Task[] }) 
   const [tasks, setTasks] = useState(initialTasks)
   const [isAdding, setIsAdding] = useState(false)
   const [formData, setFormData] = useState({ title: '', description: '', priority: 'MEDIA' })
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
 
   const columns = {
     'TODO': { id: 'TODO', title: 'Por Hacer', tasks: tasks.filter(t => t.status === 'TODO') },

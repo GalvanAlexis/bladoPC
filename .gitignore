@@ -43,13 +43,17 @@ next-env.d.ts
 # Local Pi runtime state
 .atl/
 
+# ODD task tracking (local)
+odd/
+
 /src/generated/prisma
 
 # build artifacts
 /output.html
 .env*
 
-supabase/
+# Supabase CLI local dev (solo la carpeta raíz, no src/lib/supabase/)
+/supabase/
 
 # build caches
 .swc/
