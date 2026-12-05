@@ -6,9 +6,7 @@
 
 ## 🔴 OPEN — Pendientes
 
-| ID | Título | Prioridad | Etiquetas |
-|---|---|---|---|---|
-| [ISS-016](./archived/ISS-001-050/ISS-016_vercel-deploy.md) | Deploy a Vercel | 🟢 Baja | `devops`, `deploy` |
+Sin issues abiertas.
 
 ---
 
@@ -16,6 +14,7 @@
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-016](./archived/ISS-001-050/ISS-016_vercel-deploy.md) | Deploy a Vercel (`https://bladopc.vercel.app`) | 2026-12-05 |
 | [ISS-206](./issues/ISS-206_documentacion-y-tests-rebranding.md) | Documentación Técnica, README y Cobertura de Tests | 2026-12-05 |
 | [ISS-207](./issues/ISS-207_limpieza-legacy.md) | Limpieza legacy, versionado de Supabase y artefactos | 2026-12-05 |
 | [ISS-205](./issues/ISS-205_catalogo-y-demos-orientadas-a-negocio.md) | Reenfoque del Catálogo de Servicios y Demos de Negocio | 2026-12-03 |
@@ -70,6 +69,6 @@
 [FASE 6 — Calidad y documentación — completada]
   ISS-206 Documentación técnica, README y tests
 
-[FASE 7 — Deploy — pendiente]
-  ISS-016 Deploy a Vercel (solo cuando se pida explícitamente)
+[FASE 7 — Deploy — completada]
+  ISS-016 Deploy a Vercel: https://bladopc.vercel.app (2026-12-05)
 ```
