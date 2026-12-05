@@ -1,6 +1,7 @@
 # Portfolio Blado — Documentacion del Proyecto
 
-> Portfolio profesional de Alexis Galvan con asistente virtual de IA (Blado) integrado.
+> Sitio profesional y comercial de Alexis Galván: ciencia de datos, IA aplicada y sistemas a
+> medida para PyMEs de Chascomús y toda Argentina.
 
 ---
 
@@ -134,9 +135,10 @@ documentacion/
 | **React 19** | UI Components |
 | **TypeScript** | Tipado estricto |
 | **Tailwind CSS v4** | Estilado con design tokens custom |
-| **Framer Motion** | Animaciones y transiciones |
-| **Groq SDK** | IA generativa (LLaMA 3) |
-| **Prisma 7 + Supabase** | Base de datos relacional |
+| **Prisma 7 + Supabase** | PostgreSQL y acceso a datos |
+| **JWT + bcrypt** | Autenticación del panel admin |
+| **Recharts / Embla / dnd** | Gráficos, carruseles y tablero kanban |
+| **Jest + Testing Library** | Tests unitarios y de componentes |
 
 ---
 

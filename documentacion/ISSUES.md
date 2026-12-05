@@ -8,8 +8,7 @@
 
 | ID | Título | Prioridad | Etiquetas |
 |---|---|---|---|---|
-| [ISS-206](./issues/ISS-206_documentacion-y-tests-rebranding.md) | Documentación Técnica, README y Cobertura de Tests | 🟡 Media | `docs`, `tests` |
-| [ISS-016](./issues/ISS-016_vercel-deploy.md) | Deploy a Vercel | 🟢 Baja | `devops`, `deploy` |
+| [ISS-016](./archived/ISS-001-050/ISS-016_vercel-deploy.md) | Deploy a Vercel | 🟢 Baja | `devops`, `deploy` |
 
 ---
 
@@ -17,6 +16,7 @@
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-206](./issues/ISS-206_documentacion-y-tests-rebranding.md) | Documentación Técnica, README y Cobertura de Tests | 2026-12-05 |
 | [ISS-207](./issues/ISS-207_limpieza-legacy.md) | Limpieza legacy, versionado de Supabase y artefactos | 2026-12-05 |
 | [ISS-205](./issues/ISS-205_catalogo-y-demos-orientadas-a-negocio.md) | Reenfoque del Catálogo de Servicios y Demos de Negocio | 2026-12-03 |
 | [ISS-204](./issues/ISS-204_contenido-ciencia-de-datos-pymes.md) | Nueva Narrativa del Home — Ciencia de Datos para PyMEs y Visión | 2026-12-03 |
@@ -60,13 +60,16 @@
   ISS-021 Chat history persistence
   ISS-022 Visitor analytics tracking
 
-[FASE 5 — Rebranding & Portfolio 🚀 ✅]
-  ISS-048 Sidebar rediseño
-  ISS-049 Layout y Home corporativo
-  ISS-054 Integración WhatsApp
-  ISS-055 Ajuste Persona LLM
-  ISS-057 Limpieza de rastros legacy
+[FASE 5 — Rebranding, catálogo y narrativa PyME — completada]
+  ISS-202 Purga del chat IA y de reparación de PC
+  ISS-203 Sistema visual mobile-first
+  ISS-204 Narrativa del home para PyMEs
+  ISS-205 Catálogo y demos orientadas a negocio
+  ISS-207 Limpieza legacy y versionado de Supabase
 
-[FASE 6 — Deploy 🔴]
-  ISS-016 Vercel deploy
+[FASE 6 — Calidad y documentación — completada]
+  ISS-206 Documentación técnica, README y tests
+
+[FASE 7 — Deploy — pendiente]
+  ISS-016 Deploy a Vercel (solo cuando se pida explícitamente)
 ```

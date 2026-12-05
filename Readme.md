@@ -1,80 +1,131 @@
-# Portfolio Blado — Alexis Galván
+# BladoPC — Alexis Galván
 
-Portfolio profesional y moderno de **Alexis Galván**, desarrollador Full-Stack y estudiante de Ciencia de Datos e IA.
-Incluye un Asistente Virtual Inteligente (Blado) diseñado para brindar diagnóstico técnico y derivar presupuestos vía WhatsApp.
+Sitio profesional y comercial de Alexis Galván: ciencia de datos, IA aplicada y sistemas a
+medida para PyMEs de Chascomús y toda Argentina.
 
----
+El repositorio se puede leer desde dos lugares:
 
-## 🎮 Features
-
-- **Home Corporativo** — Landing page limpia enfocada en servicios, habilidades, about y proyectos.
-- **Asistente Técnico (Blado)** — IA configurada con límites estrictos, capaz de resolver dudas técnicas, actuar en "Modo Intelectual" y derivar a WhatsApp (con máquina de estados para recolección de info).
-- **Módulos Interactivos (Extras)** — Se conservan las secciones `/timba` (minijuegos) y `/biblioteca` (Skill Tree interactivo en React Flow) de la versión original (legacy) del proyecto.
-- **Persistencia de Datos** — Historial completo de chat guardado asíncronamente en PostgreSQL vía Supabase + Prisma.
-- **Visitor Analytics** — Tracking de accesos.
+- **Si tenés un negocio**, la primera parte explica qué problemas se resuelven y cómo contactar.
+- **Si venís a revisar el código**, la segunda parte documenta el stack, la arquitectura y cómo
+  correrlo localmente.
 
 ---
 
-## 🛠️ Stack
+## Para tu negocio
+
+### Qué se resuelve
+
+Cuatro líneas de trabajo, pensadas para negocios que ya tienen datos aunque hoy estén en
+planillas, en el sistema o en un cuaderno.
+
+| Pilar | Resultado que busca | Para quién |
+|---|---|---|
+| **Análisis de datos y tableros de decisión** | Ver qué se vende más, dónde está la ganancia real y qué decidir esta semana sin abrir diez planillas. | Comercios y PyMEs que ya registran datos desordenados. |
+| **Automatización de procesos e IA** | Recuperar horas por semana que hoy se van en cargar datos, armar reportes o responder siempre lo mismo. | Equipos chicos con tareas repetitivas y procesos que dependen de la memoria. |
+| **Modelos predictivos y ciencia de datos aplicada** | Anticipar demanda, stock y comportamiento de clientes con método y datos propios. | PyMEs con historial de ventas que quieren planificar compras y producción. |
+| **Plataformas y sistemas web a medida** | Reemplazar planillas sueltas y papeles por un sistema que ordena la operación. | Comercios, distribuidoras, estudios y prestadores de servicios. |
+
+### Cómo se trabaja
+
+1. **Revisamos qué datos tenés.** Planillas, tickets, el sistema del negocio y lo que se anota a mano.
+2. **Ordenamos la información.** Limpiamos duplicados, unificamos criterios y dejamos una base confiable.
+3. **Construimos lo mínimo que resuelve.** Un tablero, una automatización o un sistema, sin funciones de más.
+4. **Medimos y ajustamos.** Comparamos antes y después, documentamos el proceso y acompañamos las primeras semanas.
+
+### Demos
+
+El sitio incluye demos funcionales de negocios reales para mostrar el enfoque:
+
+| Ruta | Demo |
+|---|---|
+| `/ejemplos/landing` | Landing de producto con carrito y checkout. |
+| `/ejemplos/contable` | Sitio de estudio contable con panel de administración. |
+| `/ejemplos/blog` | Blog con listado, detalle y administración. |
+| `/ejemplos/dashboard` | Tablero de métricas de negocio. |
+| `/ejemplos/delivery` | Pedidos, detalle y checkout. |
+| `/ejemplos/elearning` | Plataforma de cursos con panel de administración. |
+| `/ejemplos/pwa` | Catálogo de aplicaciones web instalables. |
+| `/ejemplos/webapp` | Catálogo de aplicaciones web interactivas. |
+| `/ejemplos/automations` | Ejemplos de automatizaciones con IA. |
+
+### Contacto
+
+- WhatsApp: [+54 9 2241 567142](https://wa.me/5492241567142)
+- Correo: [alexisvladimirgalvan@gmail.com](mailto:alexisvladimirgalvan@gmail.com)
+- Ubicación: Chascomús, Buenos Aires, Argentina. Presencial en Chascomús, remoto en todo el país.
+
+---
+
+## Para revisores técnicos
+
+### Stack
 
 | Área | Tecnología |
 |---|---|
-| Framework | Next.js 16.2 (App Router) |
-| Lenguaje | TypeScript 5 |
-| UI/Estilos | Tailwind CSS 4, Framer Motion |
-| Base de Datos | Supabase (PostgreSQL) + Prisma 7 ORM |
-| Inteligencia Artificial | Groq SDK (LLaMA 3 70B) |
-| Render de Chat | React Markdown |
-| Módulos interactivos | `@xyflow/react` (React Flow) |
+| Framework | Next.js 16.2.6 (App Router, Turbopack) |
+| UI | React 19.2.4, TypeScript 5 |
+| Estilos | Tailwind CSS 4 con design tokens propios |
+| Base de datos | PostgreSQL en Supabase, Prisma 7 con `@prisma/adapter-pg` |
+| Autenticación admin | bcrypt + JWT en cookie `httpOnly`, sesión Supabase SSR |
+| Gráficos | Recharts 3 |
+| Carruseles | Embla Carousel 8 |
+| Drag and drop | `@hello-pangea/dnd` 18 |
+| Tests | Jest 30, Testing Library, jsdom |
 
----
+### Arquitectura en una línea
 
----
+App Router de Next.js con páginas mayormente estáticas, un shell cliente que registra analítica y
+gestiona preferencias visuales, y dos endpoints dinámicos: login de administración y tracking de
+visitas. El detalle completo está en [`documentacion/arquitectura.md`](documentacion/arquitectura.md).
 
-> **IMPORTANTE:** Este proyecto sigue un workflow OBLIGATORIO para todo cambio de codigo.
-> Leer [`documentacion/README.md`](documentacion/README.md) seccion **Workflow Obligatorio** antes de tocar cualquier archivo.
+### Rutas principales
 
-## 🚀 Correr localmente
+- `/` — home con hero, servicios, about, skills, FAQ y contacto.
+- `/servicios` y `/servicios/[slug]` — catálogo y páginas de cada pilar.
+- `/ejemplos/*` — demos de negocio.
+- `/admin`, `/admin/clientes`, `/admin/kanban` — panel de administración protegido.
+- `/api/admin/login` — login por POST, devuelve cookie JWT.
+- `/api/analytics/track` — tracking de visitas.
 
-### Prerrequisitos
-- Node.js ≥ 20
-- Una API key de [Groq](https://console.groq.com/keys)
-- Base de datos [Supabase](https://supabase.com) (o Postgres local)
+### Cómo correrlo
 
-### Instalación
+Requisitos: Node.js 20 o superior y una base PostgreSQL (Supabase o local).
 
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/GalvanAlexis/bladoPC.git
-cd bladoPC
-
-# 2. Instalar dependencias
 npm install
-
-# 3. Configurar variables de entorno
-cp .env.local.example .env.local
-# Añade tu GROQ_API_KEY y credenciales de Supabase.
-
-# 4. Sincronizar DB
-npx prisma migrate dev
-
-# 5. Correr el servidor de desarrollo
-npm run dev
+cp .env.local.example .env.local   # completar variables
+npx prisma migrate dev             # aplicar el esquema
+npm run dev                        # http://localhost:3000
 ```
 
-Abrir [http://localhost:3000](http://localhost:3000) en el navegador.
+Variables de entorno necesarias: `DATABASE_URL`, `DIRECT_URL`, `ADMIN_USER`,
+`ADMIN_PASS_HASH_B64`, `JWT_SECRET`, `NEXT_PUBLIC_SUPABASE_URL` y
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`. El detalle y cómo generar el hash están en
+[`.env.local.example`](.env.local.example).
 
----
-
-## 🧪 Tests
+### Calidad
 
 ```bash
-npm test              # Correr todos los tests
-npm run build         # Verificar Typescript y build
+npm run lint     # ESLint
+npm test         # Jest + Testing Library
+npm run build    # TypeScript y build de producción
 ```
+
+Los tres comandos deben pasar antes de cualquier commit. El workflow obligatorio del proyecto
+está en [`documentacion/README.md`](documentacion/README.md).
+
+### Deuda técnica conocida
+
+- El esquema de Prisma conserva los modelos `ChatSession` y `Message` del asistente retirado en
+  ISS-202. No tienen consumidores en producción y su eliminación requiere una migración.
+- `src/proxy.ts` refresca la sesión de Supabase en cada request; las variables
+  `NEXT_PUBLIC_SUPABASE_*` son obligatorias para que el middleware no falle.
 
 ---
 
-## 👤 Autor
+## Autor
 
-**Alexis Galván** — [GitHub](https://github.com/GalvanAlexis)
+**Alexis Galván** — [GitHub](https://github.com/GalvanAlexis) ·
+[LinkedIn](https://www.linkedin.com/in/alexis-galvan)
+
+Repositorio: [GalvanAlexis/bladoPC](https://github.com/GalvanAlexis/bladoPC)

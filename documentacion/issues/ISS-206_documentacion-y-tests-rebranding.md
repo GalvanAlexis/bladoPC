@@ -15,10 +15,10 @@ Actualizar `Readme.md`, `documentacion/arquitectura.md` y `documentacion/ISSUES.
 - [MODIFY] `src/lib/markdown.ts` y `src/__tests__/lib/markdown.test.ts` — evaluar si `markdown.ts` queda en desuso tras eliminar `/chat` y depurar si corresponde.
 
 ## Tareas
-- [ ] Actualizar `Readme.md` y `documentacion/arquitectura.md`.
-- [ ] Agregar tests de componentes para validar la nueva landing y CTAs de WhatsApp.
-- [ ] Limpiar o actualizar `markdown.ts` si ya no tiene consumidores en producción.
-- [ ] Ejecutar `npm run lint`, `npm test` y `npm run build` verificando 100% en verde.
+- [x] Actualizar `Readme.md` y `documentacion/arquitectura.md`.
+- [x] Agregar tests de componentes para validar la nueva landing y CTAs de WhatsApp.
+- [x] Limpiar o actualizar `markdown.ts` si ya no tiene consumidores en producción.
+- [x] Ejecutar `npm run lint`, `npm test` y `npm run build` verificando 100% en verde.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
