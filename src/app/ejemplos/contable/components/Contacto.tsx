@@ -3,10 +3,6 @@
 import PresupuestoForm from './PresupuestoForm';
 
 const GRANATE = '#7a1a1a';
-const GRANATE_DARK = '#5a1010';
-const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 function ctaBtn(extra: React.CSSProperties = {}): React.CSSProperties {
   return {

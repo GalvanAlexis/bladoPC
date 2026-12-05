@@ -1,10 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-const GRANATE = '#7a1a1a';
-const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 const DIFERENCIALES = [
   { titulo: 'Respuesta en menos de 24h', desc: 'Consultas respondidas dentro del dia habil. Sin esperas ni mensajes sin respuesta.' },
@@ -30,7 +26,7 @@ export default function Diferenciales() {
         </div>
 
         <div>
-          {DIFERENCIALES.map((d, i) => (
+          {DIFERENCIALES.map((d) => (
             <div key={d.titulo} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(122,26,26,0.08)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
             >

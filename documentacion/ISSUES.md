@@ -17,6 +17,7 @@
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-207](./issues/ISS-207_limpieza-legacy.md) | Limpieza legacy, versionado de Supabase y artefactos | 2026-12-05 |
 | [ISS-205](./issues/ISS-205_catalogo-y-demos-orientadas-a-negocio.md) | Reenfoque del Catálogo de Servicios y Demos de Negocio | 2026-12-03 |
 | [ISS-204](./issues/ISS-204_contenido-ciencia-de-datos-pymes.md) | Nueva Narrativa del Home — Ciencia de Datos para PyMEs y Visión | 2026-12-03 |
 | [ISS-202](./issues/ISS-202_purga-chat-y-reparacion-pc.md) | Purga de Chat IA, Reparación de PC y Rebranding SEO | 2026-12-03 |

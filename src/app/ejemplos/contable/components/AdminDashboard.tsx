@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { useAdmin, Miembro, ServicioItem, FAQItem, HistoriaItem } from '../hooks/useAdmin';
 
 interface Props {
@@ -9,10 +9,12 @@ interface Props {
 }
 
 const GRANATE = '#7a1a1a';
-const GRANATE_LIGHT = '#9a2a2a';
-const BG_WARM = '#f5f3f0';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
+
+function subscribeMobileViewport(callback: () => void) {
+  const query = window.matchMedia('(max-width: 767px)');
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+}
 
 const TABS = [
   { key: 'Equipo', icon: 'U' },
@@ -28,21 +30,13 @@ export default function AdminDashboard({ open, onClose }: Props) {
   const admin = useAdmin();
   const [tab, setTab] = useState<TabKey>('Equipo');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobile, setMobile] = useState(false);
+  const mobile = useSyncExternalStore(
+    subscribeMobileViewport,
+    () => window.matchMedia('(max-width: 767px)').matches,
+    () => false
+  );
 
-  useEffect(() => {
-    if (!open) return;
-    const check = () => setMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, [open]);
-
-  useEffect(() => {
-    if (!mobile) setMobileOpen(false);
-  }, [mobile]);
-
-  const sidebarW = mobile && !mobileOpen ? 64 : 220;
+  const menuOpen = mobile && mobileOpen;
 
   useEffect(() => {
     if (open) document.body.style.overflow = 'hidden';
@@ -60,10 +54,10 @@ export default function AdminDashboard({ open, onClose }: Props) {
                 <button type="button" onClick={() => setMobileOpen((o) => !o)}
                   
                 >
-                  {mobileOpen ? '\u2715' : '\u2630'}
+                  {menuOpen ? '\u2715' : '\u2630'}
                 </button>
               )}
-              {(!mobile || mobileOpen) && (
+              {(!mobile || menuOpen) && (
                 <div>
                   <div>
                     M&A Estudio
@@ -87,12 +81,12 @@ export default function AdminDashboard({ open, onClose }: Props) {
                   <span>
                     {t.icon}
                   </span>
-                  {(!mobile || mobileOpen) && t.key}
+                  {(!mobile || menuOpen) && t.key}
                 </button>
               ))}
             </nav>
 
-            {(!mobile || mobileOpen) && (
+            {(!mobile || menuOpen) && (
               <div>
                 <button type="button" onClick={admin.reset} >
                   Restaurar defaults
@@ -132,12 +126,6 @@ function Section({ title, desc, children }: { title: string; desc?: string; chil
   );
 }
 
-const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 6,
-  border: '1px solid rgba(0,0,0,0.08)', fontSize: 14, fontFamily: 'inherit',
-  background: '#fff', boxSizing: 'border-box',
-};
-
 /* --- Generic CRUD List (add button at top) --- */
 function CrudList<T extends { id: string }>({
   items,
@@ -161,6 +149,8 @@ function CrudList<T extends { id: string }>({
   const [draft, setDraft] = useState<Omit<T, 'id'>>(newItem);
 
   const fieldLabel = (f: keyof T) => labels[f] ?? (f as string);
+  const fieldValue = (record: T | Omit<T, 'id'>, field: keyof T) =>
+    String((record as Record<string, unknown>)[field as string] ?? '');
 
   return (
     <div>
@@ -171,7 +161,7 @@ function CrudList<T extends { id: string }>({
               <label>
                 {fieldLabel(f)}
               </label>
-              <input value={String((draft as any)[f] ?? '')} onChange={(e) => setDraft({ ...draft, [f]: e.target.value } as Omit<T, 'id'>)}
+              <input value={fieldValue(draft, f)} onChange={(e) => setDraft({ ...draft, [f]: e.target.value } as Omit<T, 'id'>)}
                 
               />
             </div>
@@ -203,7 +193,7 @@ function CrudList<T extends { id: string }>({
                   <label>
                     {fieldLabel(f)}
                   </label>
-                  <input value={String((item as any)[f] ?? '')} onChange={(e) => onUpdate(item.id, { [f]: e.target.value } as Partial<T>)}
+                  <input value={fieldValue(item, f)} onChange={(e) => onUpdate(item.id, { [f]: e.target.value } as Partial<T>)}
                     
                   />
                 </div>
@@ -221,7 +211,7 @@ function CrudList<T extends { id: string }>({
                 {fields.map((f, i) => (
                   <span key={String(f)}>
                     {i > 0 && <span> &middot; </span>}
-                    <strong>{fieldLabel(f)}:</strong> {String((item as any)[f] ?? '')}
+                    <strong>{fieldLabel(f)}:</strong> {fieldValue(item, f)}
                   </span>
                 ))}
               </div>
@@ -242,12 +232,6 @@ function CrudList<T extends { id: string }>({
     </div>
   );
 }
-
-const chipBtn: React.CSSProperties = {
-  padding: '6px 14px', borderRadius: 6, border: '1px solid rgba(0,0,0,0.1)',
-  background: '#fff', fontSize: 12, cursor: 'pointer', fontFamily: 'inherit',
-  color: TEXT_SEC,
-};
 
 /* --- Tab wrappers --- */
 function EquipoTab({ admin }: { admin: ReturnType<typeof useAdmin> }) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useAdmin } from '../hooks/useAdmin';
 
@@ -17,7 +17,6 @@ interface Props {
 
 export default function Galeria({ rotateX, rotateY }: Props) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
-  const [selectedIndex, setSelectedIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const { galleryImages } = useAdmin();
@@ -27,16 +26,20 @@ export default function Galeria({ rotateX, rotateY }: Props) {
     alt: (GALERIA_IMAGES[i] || GALERIA_IMAGES[0]).alt,
   }));
 
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.on('select', onSelect);
-    onSelect();
-  }, [emblaApi, onSelect]);
+  const selectedIndex = useSyncExternalStore(
+    useCallback(
+      (callback: () => void) => {
+        if (!emblaApi) return () => {};
+        emblaApi.on('select', callback).on('reInit', callback);
+        return () => {
+          emblaApi.off('select', callback).off('reInit', callback);
+        };
+      },
+      [emblaApi]
+    ),
+    () => emblaApi?.selectedScrollSnap() ?? 0,
+    () => 0
+  );
 
   useEffect(() => {
     if (isHovering || !emblaApi) {
@@ -54,7 +57,10 @@ export default function Galeria({ rotateX, rotateY }: Props) {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <div className="lum-galeria" onMouseEnter={() => setIsHovering(true)}
+    <div
+      className="lum-galeria"
+      style={{ transform: `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)` }}
+      onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className="lum-glow-global" />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import AdminLogin from './AdminLogin';
 import AdminDashboard from './AdminDashboard';
 
@@ -73,7 +74,7 @@ export default function Nav() {
     <>
       <div key="nav-overlay" onClick={close} />
       <nav key="nav-panel" >
-        {NAV_ITEMS.map((item, i) => (
+        {NAV_ITEMS.map((item) => (
           <a key={item.label} href={item.href} className="lum-scroll-link lum-mobile-link" onClick={(e) => handleLinkClick(e, item.href)}
             
             
@@ -105,7 +106,7 @@ export default function Nav() {
     <nav ref={navRef} className="lum-nav">
       <div className="lum-nav-inner">
         <div className="lum-nav-left">
-          <a href="/servicios" className="lum-back-link">&larr; Servicios</a>
+          <Link href="/servicios" className="lum-back-link">&larr; Servicios</Link>
           <span className="lum-logo">Lumina</span>
         </div>
         <div className="lum-nav-right">

@@ -3,10 +3,6 @@
 import { useRef } from 'react';
 import type { FAQItem } from '../hooks/useAdmin';
 
-const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
-const GRANATE = '#7a1a1a';
 
 interface Props {
   faq: FAQItem[];
@@ -37,7 +33,7 @@ export default function FAQ({ faq }: Props) {
               No hay preguntas frecuentes cargadas.
             </p>
           )}
-          {faq.map((item, i) => (
+          {faq.map((item) => (
             <div key={item.id} >
               <details name="con-faq" >
                 <summary>

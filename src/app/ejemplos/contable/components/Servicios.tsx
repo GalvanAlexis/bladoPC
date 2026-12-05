@@ -6,8 +6,6 @@ import type { ServicioItem } from '../hooks/useAdmin';
 const GRANATE = '#7a1a1a';
 const GRANATE_LIGHT = '#9a2a2a';
 const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 interface Props {
   servicios: ServicioItem[];

@@ -3,20 +3,34 @@
 import { useState } from 'react';
 import type { Quiz } from '../hooks/useAdmin';
 
+const CONFETTI_COLORS = ['#E86A33', '#4CAF50', '#5BA4E6', '#fbbf24', '#f472b6'];
+
+// Posiciones deterministas: el índice define el trazo, así el render es puro.
+function confettiPiece(index: number) {
+  return {
+    left: `${(index * 37 + 11) % 100}%`,
+    delay: `${((index * 7) % 10) / 20}s`,
+    color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+  };
+}
+
 function Confetti() {
   return (
     <div className="sabor-confetti">
-      {Array.from({ length: 20 }, (_, i) => (
-        <span
-          key={i}
-          className="sabor-confetti-piece"
-          style={{
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 0.5}s`,
-            backgroundColor: ['#E86A33', '#4CAF50', '#5BA4E6', '#fbbf24', '#f472b6'][Math.floor(Math.random() * 5)],
-          }}
-        />
-      ))}
+      {Array.from({ length: 20 }, (_, i) => {
+        const piece = confettiPiece(i);
+        return (
+          <span
+            key={i}
+            className="sabor-confetti-piece"
+            style={{
+              left: piece.left,
+              animationDelay: piece.delay,
+              backgroundColor: piece.color,
+            }}
+          />
+        );
+      })}
       <style>{`
         .sabor-confetti {
           position: fixed; inset: 0; pointer-events: none; z-index: 1001;

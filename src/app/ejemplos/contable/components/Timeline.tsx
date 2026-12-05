@@ -3,10 +3,6 @@
 import { useRef } from 'react';
 import type { HistoriaItem } from '../hooks/useAdmin';
 
-const GRANATE = '#7a1a1a';
-const BG_SECTION = '#edeae5';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 interface Props {
   historia: HistoriaItem[];
@@ -33,7 +29,7 @@ export default function Timeline({ historia }: Props) {
 
         <div>
           <div />
-          {historia.map((t, i) => (
+          {historia.map((t) => (
             <div key={t.id} >
               <div>
                 {t.year.slice(2)}

@@ -13,6 +13,7 @@ export default function Cart({ open, onClose }: Props) {
   const [qty, setQty] = useState(1);
   const [hasAddon, setHasAddon] = useState(false);
   const [status, setStatus] = useState<'idle' | 'paying' | 'success'>('idle');
+  const [paymentId, setPaymentId] = useState('');
 
   const ADDON = { name: 'Protector Solar SPF 50+', price: addonPrice };
   const unitPrice = mainPrice;
@@ -23,6 +24,7 @@ export default function Cart({ open, onClose }: Props) {
   const total = subtotal - discount + addonTotal;
 
   const handleCheckout = () => {
+    setPaymentId(String(Math.floor(Math.random() * 90000000) + 10000000));
     setStatus('paying');
     setTimeout(() => setStatus('success'), 2000);
   };
@@ -45,10 +47,10 @@ export default function Cart({ open, onClose }: Props) {
                 <div className="lum-cart-check">&#10003;</div>
                 <h2 className="lum-cart-success-title">Pago exitoso</h2>
                 <p className="lum-cart-success-desc">
-                  Gracias por tu compra. Tu pedido sera procesado en las proximas 24hs.
+                  Gracias por tu compra. Tu pedido será procesado en las próximas 24 hs.
                 </p>
                 <div className="lum-cart-success-details">
-                  <span>Pago ID: MP-{String(Math.floor(Math.random() * 90000000) + 10000000)}</span>
+                  <span>Pago ID: MP-{paymentId}</span>
                   <span>Medio: Mercado Pago</span>
                   <span>
                     Total: ${total.toLocaleString('es-AR')}

@@ -3,9 +3,6 @@
 import { useRef } from 'react';
 import type { RecursoItem } from '../hooks/useAdmin';
 
-const GRANATE = '#7a1a1a';
-const TEXT_PRIMARY = '#1a1a1a';
-const TEXT_SEC = '#5a5550';
 
 const GOV_LINKS: Record<string, string> = {
   '1': 'https://www.afip.gob.ar/monotributo/',
@@ -41,7 +38,7 @@ export default function Recursos({ recursos }: Props) {
               No hay recursos disponibles.
             </p>
           )}
-          {recursos.map((r, i) => {
+          {recursos.map((r) => {
             const url = GOV_LINKS[r.id] || 'https://www.argentina.gob.ar/';
             return (
               <div key={r.id} >

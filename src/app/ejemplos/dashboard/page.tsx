@@ -1,16 +1,15 @@
 'use client';
 
-import { useState, useEffect, useMemo, useId } from 'react';
+import { useState, useSyncExternalStore, useMemo, useId } from 'react';
 import Link from 'next/link';
 import {
-  ResponsiveContainer, LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
+  ResponsiveContainer, Line, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ComposedChart, Area, AreaChart,
 } from 'recharts';
-import {
-  MONTHLY_DATA, TOTAL_REVENUE, TOTAL_COST, TOTAL_GROSS_PROFIT, TOTAL_ORDERS,
-  TOTAL_RETURNS, AVG_TICKET, PROFIT_MARGIN, ROI, REVENUE_TREND, ORDER_TREND,
+import { MONTHLY_DATA, REVENUE_TREND, ORDER_TREND,
   DAILY_DATA, TOP_PRODUCTS, REGION_DATA, WEEKDAY_DATA, PROJECTION, RECOMMENDATIONS,
 } from '@/lib/dashboard-data';
+import type { MonthlyRevenue, DailyData } from '@/lib/dashboard-data';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const ACCENT = '#818cf8';
@@ -38,15 +37,27 @@ type Period = typeof PERIODS[number];
 const cardBase = { background: CARD_BG, border: `1px solid ${CARD_BORDER}`, borderRadius: '16px' };
 const tooltipStyle = { background: 'rgba(0,0,0,0.9)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', padding: '10px 14px', fontSize: '13px' };
 
-function CustomTooltip({ active, payload, label }: any) {
+interface TooltipEntry {
+  name?: string | number;
+  value?: string | number;
+  color?: string;
+}
+
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: TooltipEntry[];
+  label?: string | number;
+}
+
+function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload) return null;
   return (
     <div style={tooltipStyle}>
       <div style={{ color: '#fff', fontWeight: 600, marginBottom: '4px', fontSize: '13px' }}>{label}</div>
-      {payload.map((p: any, i: number) => (
+      {payload.map((p, i) => (
         <div key={i} style={{ color: p.color, fontSize: '12px', display: 'flex', justifyContent: 'space-between', gap: '20px' }}>
           <span>{p.name === 'revenue' ? 'Ingresos' : p.name === 'cost' ? 'Costos' : p.name === 'orders' ? 'Pedidos' : p.name}:</span>
-          <span style={{ fontWeight: 600 }}>{p.name === 'orders' ? p.value : `$${p.value.toLocaleString()}`}</span>
+          <span style={{ fontWeight: 600 }}>{p.name === 'orders' ? p.value : `$${Number(p.value).toLocaleString()}`}</span>
         </div>
       ))}
     </div>
@@ -54,7 +65,11 @@ function CustomTooltip({ active, payload, label }: any) {
 }
 
 const fmtCurr = (v: number) => `$${v.toLocaleString()}`;
-const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'];
+
+function subscribeViewport(callback: () => void) {
+  window.addEventListener('resize', callback);
+  return () => window.removeEventListener('resize', callback);
+}
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Hola Alexis, vi el tablero de ejemplo y quiero uno así para mi negocio.'
 )}`;
@@ -115,14 +130,11 @@ export default function DashboardPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [period, setPeriod] = useState<Period>('6m');
   const [searchProd, setSearchProd] = useState('');
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    setWidth(window.innerWidth);
-    const h = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', h);
-    return () => window.removeEventListener('resize', h);
-  }, []);
+  const width = useSyncExternalStore(
+    subscribeViewport,
+    () => window.innerWidth,
+    () => 0
+  );
 
   const isMobile = width > 0 && width < 768;
   const yAxisW = isMobile ? 40 : 60;
@@ -172,7 +184,7 @@ export default function DashboardPage() {
     return scaled.filter((p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
   }, [searchProd, periodScale]);
 
-  const chartData: any[] = useMemo(() => {
+  const chartData = useMemo<(MonthlyRevenue | DailyData)[]>(() => {
     if (period === '7d') return DAILY_DATA.slice(-7);
     if (period === '30d') return DAILY_DATA;
     return MONTHLY_DATA;

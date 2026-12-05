@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { AdminState, Curso } from '../hooks/useAdmin';
+import type { AdminState } from '../hooks/useAdmin';
 
 type Tab = 'cursos' | 'lecciones' | 'quizzes' | 'badges';
 

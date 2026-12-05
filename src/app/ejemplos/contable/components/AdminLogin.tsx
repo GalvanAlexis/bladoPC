@@ -7,7 +7,6 @@ interface Props {
   onSuccess: () => void;
 }
 
-const GRANATE = '#7a1a1a';
 
 export default function AdminLogin({ open, onClose, onSuccess }: Props) {
   const [user, setUser] = useState('admin');

@@ -56,10 +56,11 @@ export function useMousePosition(containerRef?: RefObject<HTMLElement | null>): 
       setPos(prev => ({ ...prev, isWithin: false }));
     };
 
-    const target = containerRef?.current ?? window;
+    const container = containerRef?.current ?? null;
+    const target = container ?? window;
     target.addEventListener('mousemove', handleMouse, { passive: true });
-    if (containerRef?.current) {
-      containerRef.current.addEventListener('mouseleave', handleLeave, { passive: true });
+    if (container) {
+      container.addEventListener('mouseleave', handleLeave, { passive: true });
     } else {
       document.addEventListener('mouseleave', handleLeave, { passive: true });
     }
@@ -67,8 +68,8 @@ export function useMousePosition(containerRef?: RefObject<HTMLElement | null>): 
     return () => {
       cancelAnimationFrame(rafId);
       target.removeEventListener('mousemove', handleMouse);
-      if (containerRef?.current) {
-        containerRef.current.removeEventListener('mouseleave', handleLeave);
+      if (container) {
+        container.removeEventListener('mouseleave', handleLeave);
       } else {
         document.removeEventListener('mouseleave', handleLeave);
       }
