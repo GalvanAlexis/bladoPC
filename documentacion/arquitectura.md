@@ -1,120 +1,168 @@
-# 🏗️ Arquitectura Técnica — Portfolio Blado
+# Arquitectura técnica — BladoPC
 
----
+Documento de referencia del estado real del repositorio. Última actualización: 2026-12-05.
 
-## Diagrama de Flujo General
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                       NEXT.JS APP ROUTER                            │
-│                                                                     │
-│  /app/page.tsx (Server Component)                                   │
-│    │                                                                │
-│    └── <AppShell>                                                   │
-│          │                                                          │
-│          └── <HomeLayout> (Scrollable)                              │
-│                │                                                    │
-│                ├── <Navbar> (z-50) ── toggle ──► <Sidebar> (z-40)   │
-│                │                                                    │
-│                ├── <HeroSection>                                    │
-│                ├── <ServicesSection>                                │
-│                ├── <AboutSection>                                   │
-│                └── <SkillsSection>                                  │
-│                                                                     │
-│  /app/chat/page.tsx (Ruta del Asistente)                            │
-│    │                                                                │
-│    └── <CebarMatePage> (UI del Chat)                                │
-│          │                                                          │
-│          └── POST /api/chat                                         │
-│                                                                     │
-│  /app/timba/ & /app/biblioteca/ (Rutas Interactivas)                │
-│    └── Minijuegos y Visualizador de Conocimiento (Legacy)           │
-│                                                                     │
-│  /app/api/chat/route.ts (API Route)                                 │
-│    │                                                                │
-│    ├── 1. Prisma Client ──► Supabase (Guardar/Cargar Sesión)        │
-│    └── 2. Groq SDK ───────► LLaMA 70B (Generación de Respuestas)    │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Flujo de Datos del Chat (Asistente Blado)
-
-### Interacción y Persistencia
-1. El usuario entra a `/chat` y envía un mensaje.
-2. `CebarMatePage` realiza un POST a `/api/chat` enviando: `messages` (historial de sesión), `sessionId` (uuid en localStorage) y `topic: 'mate'`.
-3. El Endpoint de API `/api/chat` procesa:
-   - Determina el perfil del bot según el topic. Para `mate` (Modo Soporte/Intelectual), carga las instrucciones estrictas.
-   - Pide la respuesta generada al modelo a través del SDK de Groq.
-   - Persiste asíncronamente el mensaje del usuario y la respuesta de Blado en PostgreSQL (Supabase) vía Prisma.
-   - Analiza el JSON devuelto por la IA para detectar si es una derivación a soporte (`whatsappReady: true`) o si es charla normal.
-4. El cliente recibe la respuesta. Si hay `whatsappReady`, muestra el botón de contacto con el mensaje pre-armado.
-
----
-
-## Estructura de Archivos del Proyecto
+## Vista general
 
 ```
-bladoPC/
-│
-├── src/
-│   ├── app/
-│   │   ├── page.tsx              ← Entry point. (Home Layout)
-│   │   ├── layout.tsx            ← Root layout con fuentes Geist
-│   │   ├── globals.css           ← Design tokens + Tailwind v4
-│   │   ├── chat/                 ← UI del asistente Blado
-│   │   ├── timba/                ← Minijuegos
-│   │   ├── biblioteca/           ← Skill Tree
-│   │   └── api/
-│   │       ├── chat/route.ts     ← Groq integration y Prisma persist
-│   │       └── analytics/        ← Tracking endpoints
-│   │
-│   ├── components/
-│   │   ├── home/                 ← Secciones del portfolio
-│   │   ├── timba/                ← Componentes de minijuegos
-│   │   ├── biblioteca/           ← Componentes del Skill Tree
-│   │   ├── Navbar.tsx            ← Barra de navegacion
-│   │   └── Sidebar.tsx           ← Panel lateral
-│   │
-│   └── lib/
-│       ├── prisma.ts             ← Prisma client instance
-│       ├── AppContext.tsx        ← Estado global
-│       └── markdown.ts           ← Parsers de progreso académico
-│
-├── content/                      ← Archivos .md (Carreras y Filosofía)
-├── prisma/                       ← Esquema y migraciones de DB
-├── public/                       ← Assets estáticos
-└── documentacion/                ← Markdown de arquitectura e issues
+┌──────────────────────────────────────────────────────────────────────┐
+│                        NEXT.JS 16 — APP ROUTER                       │
+│                                                                      │
+│  src/app/layout.tsx        Root layout, metadata y JSON-LD           │
+│    └── src/components/AppShell.tsx (cliente)                         │
+│          ├── AppProvider          Preferencias visuales              │
+│          ├── tracking              POST /api/analytics/track         │
+│          └── {children}                                              │
+│                                                                      │
+│  Páginas estáticas y SSG                                             │
+│    /                              Home (secciones del portfolio)     │
+│    /servicios, /servicios/[slug]   Catálogo y pilares                │
+│    /ejemplos/*                     Demos de negocio                  │
+│    /admin, /login                  Panel y login                     │
+│                                                                      │
+│  Rutas dinámicas                                                     │
+│    /admin/clientes, /admin/kanban  Datos del panel                   │
+│    /api/admin/login                Autenticación                     │
+│    /api/analytics/track            Analítica                         │
+│    /ejemplos/delivery/[itemId]     Detalle de pedido                 │
+└──────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                    POSTGRESQL (SUPABASE) + PRISMA                    │
+│                                                                      │
+│  Prisma 7 + @prisma/adapter-pg                                       │
+│    ├── Pool pg (max 1 si pgbouncer=true, max 5 si directo)           │
+│    └── Modelos: Visitor, PageView, ChatSession*, Message*            │
+│                                                                      │
+│  * Sin consumidores en producción desde ISS-202.                     │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
----
+## Renderizado por ruta
 
-## Dependencias Clave
+| Modo | Rutas |
+|---|---|
+| Estático | `/`, `/login`, `/admin`, `/servicios`, `/servicios/pwa`, `/ejemplos/*` (los que no dependen de parámetros), `robots.txt`, `sitemap.xml` |
+| SSG | `/servicios/[slug]` (12), `/ejemplos/[slug]` (5), `/ejemplos/blog/[postId]` (8) |
+| Dinámico | `/admin/clientes`, `/admin/kanban`, `/api/admin/login`, `/api/analytics/track`, `/ejemplos/delivery/[itemId]` |
+
+La home y las demos no consultan la base de datos en el render: los datos de los ejemplos viven en
+`src/lib/*-data.tsx` y `src/lib/*-ejemplos.tsx`. La base se usa para analítica y para el panel.
+
+## Flujo de analítica
+
+1. `AppShell` genera un identificador de visitante en `localStorage` (`blado_visitor_id`).
+2. En cada cambio de ruta hace `POST /api/analytics/track` con `page`, `title` y `sessionId`.
+3. `src/app/api/analytics/track/route.ts` deriva país y ciudad de los headers de Vercel, y
+   dispositivo, navegador y referrer del `User-Agent`.
+4. Con Prisma hace upsert del `Visitor` e inserta un `PageView`.
+5. Si `DATABASE_URL` no está configurada, el endpoint responde `{ ok: false }` sin romper la página.
+
+## Autenticación de administración
+
+```
+POST /api/admin/login
+  │
+  ├── 1. Compara ADMIN_USER
+  ├── 2. bcrypt.compare(password, hash)      hash desde ADMIN_PASS_HASH o ADMIN_PASS_HASH_B64
+  ├── 3. jwt.sign({ username, role }, JWT_SECRET, { expiresIn: '24h' })
+  └── 4. Cookie admin_token: httpOnly, sameSite=lax, secure en producción, 24 h
+```
+
+- `src/lib/auth.ts` concentra hash, verificación, firma y cookies.
+- `JWT_SECRET` tiene un valor de desarrollo por defecto; en producción es obligatorio definirlo.
+- El panel no usa sesiones de Supabase: usa el JWT propio en cookie.
+
+## Proxy y sesión de Supabase
+
+`src/proxy.ts` es el middleware de Next 16 (renombrado a `proxy`). Se ejecuta en casi todas las
+rutas y delega en `src/lib/supabase/middleware.ts`, que refresca la sesión de Supabase leyendo y
+reescribiendo cookies. Requiere `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+
+`src/lib/supabase/client.ts` y `server.ts` exponen clientes para componentes de cliente y servidor.
+
+## Modelo de datos
+
+| Modelo | Uso | Campos principales |
+|---|---|---|
+| `Visitor` | Visitante único | `id`, `createdAt`, `lastSeenAt`, `country`, `city`, `region`, `userAgent`, `device`, `browser`, `referrer` |
+| `PageView` | Vista de página | `path`, `title`, `duration`, `visitorId`, `createdAt` |
+| `ChatSession` | Legado del asistente retirado | `visitorId`, `createdAt` |
+| `Message` | Legado del asistente retirado | `sessionId`, `role`, `content`, `createdAt` |
+
+`ChatSession` y `Message` siguen en el esquema porque eliminarlos implica una migración con
+pérdida de datos históricos. No tienen consumidores en producción desde ISS-202.
+
+## Estructura de carpetas
+
+```
+src/
+  app/                 Rutas y layouts (App Router)
+    api/admin/login/   Autenticación
+    api/analytics/     Tracking
+    admin/             Panel protegido
+    ejemplos/          Demos de negocio
+    servicios/         Catálogo y pilares
+  components/
+    admin/             Sidebar y tablero kanban
+    home/              Hero, Services, About, Skills, FAQ, Contact
+    AppShell.tsx       Shell cliente con analítica y preferencias
+    Navbar.tsx         Navegación principal
+    Sidebar.tsx        Panel lateral
+    WhatsAppStickyCTA.tsx  CTA fijo de contacto
+  data/                Contenido estático (FAQ)
+  lib/                 Clientes, datos y utilidades
+  __tests__/           Tests de Jest
+prisma/                Esquema y migraciones
+public/                Assets estáticos
+documentacion/         Workflow, arquitectura e issues
+.agents/skills/        Skills del agente (Supabase, guías web)
+```
+
+## Dependencias clave
 
 | Paquete | Versión | Para qué |
 |---|---|---|
-| `next` | 16.2.6 | Framework |
-| `react` | 19.2.4 | UI |
-| `prisma` & `@prisma/client` | ^7.8.0 | ORM y cliente DB |
-| `@prisma/adapter-pg` | ^7.8.0 | Adaptador PostgreSQL (Transaction Pooler) |
-| `groq-sdk` | ^1.1.2 | Chat IA con Blado |
-| `framer-motion` | ^12.38.0 | Animaciones UI |
-| `react-markdown` | ^10 | Renderizado de Markdown en el Chat |
-| `tailwindcss` | ^4 | CSS utilitario |
-| `@xyflow/react` | ^12.10.2 | Visualización de nodos en la Biblioteca |
+| `next` | 16.2.6 | Framework y App Router |
+| `react` / `react-dom` | 19.2.4 | UI |
+| `typescript` | 5 | Tipado estricto |
+| `tailwindcss` | 4 | Estilos y design tokens |
+| `prisma` / `@prisma/client` | 7.8.0 | ORM |
+| `@prisma/adapter-pg` | 7.8.0 | Adaptador PostgreSQL con pool propio |
+| `@supabase/ssr` / `@supabase/supabase-js` | 0.12.4 / 2.112.3 | Sesión Supabase en servidor y cliente |
+| `bcryptjs` / `jsonwebtoken` | 3.0.3 / 9.0.3 | Autenticación del panel |
+| `recharts` | 3.9.1 | Gráficos del tablero |
+| `embla-carousel-react` | 8.6.0 | Carruseles |
+| `@hello-pangea/dnd` | 18.0.1 | Tablero kanban |
+| `jest` / `@testing-library/react` | 30 / 16 | Tests |
 
----
-
-## Variables de Entorno Requeridas
+## Variables de entorno
 
 ```env
-# .env.local
-GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# PostgreSQL — conexión con pooler (Vercel/Serverless)
+DATABASE_URL="postgresql://postgres.[REF]:[PASSWORD]@aws-0-sa-east-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
 
-# Supabase — Transaction pooler (para serverless Next.js)
-DATABASE_URL="postgresql://postgres.[REF]:[PWD]@aws-0-sa-east-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+# PostgreSQL — conexión directa (solo migraciones)
+DIRECT_URL="postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres"
 
-# Supabase — Directo (sólo para npx prisma migrate dev)
-DIRECT_URL="postgresql://postgres:[PWD]@db.[REF].supabase.co:5432/postgres"
+# Panel de administración
+ADMIN_USER=admin
+ADMIN_PASS_HASH_B64=<base64 del hash bcrypt>
+
+# JWT del panel (obligatorio en producción)
+JWT_SECRET=<secreto largo y aleatorio>
+
+# Supabase SSR (proxy y clientes)
+NEXT_PUBLIC_SUPABASE_URL=https://[REF].supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
 ```
+
+El pool de Prisma detecta `pgbouncer=true` y baja `max` a 1 para no agotar conexiones en entornos
+serverless.
+
+## Deuda técnica conocida
+
+- Modelos `ChatSession` y `Message` sin consumidores (ISS-202).
+- El `proxy` de Supabase corre en todas las rutas, incluidas las estáticas.
+- El proyecto no ejecuta deploy a Vercel salvo pedido explícito; ISS-016 sigue abierta.
