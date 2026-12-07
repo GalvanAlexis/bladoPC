@@ -1,5 +1,6 @@
 import React from 'react';
 import DataDecisionPreview from '@/components/home/DataDecisionPreview';
+import HeroHeadlineRotator from '@/components/home/HeroHeadlineRotator';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const WHATSAPP_MESSAGE =
@@ -17,18 +18,15 @@ export default function HeroSection() {
               Ciencia de Datos · IA aplicada · Chascomús y toda Argentina
             </p>
 
-            <h1 className="mt-4 max-w-[16ch] text-[clamp(2.15rem,6.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--foreground)]">
-              Decidí con números reales, no a ojo.
-            </h1>
+            <HeroHeadlineRotator />
 
-            <p className="mt-5 max-w-[54ch] text-[clamp(1.05rem,2.3vw,1.22rem)] leading-relaxed text-[var(--foreground-2)]">
-              Análisis de datos, tableros simples y automatización con IA para comercios y
-              PyMEs de Chascomús y toda Argentina.
+            <p className="mt-4 max-w-[54ch] text-[clamp(1.1rem,2.4vw,1.3rem)] font-semibold leading-snug text-[var(--foreground)]">
+              Ciencia de Datos aplicada a tu negocio
             </p>
 
-            <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--muted)]">
-              Empezamos con los datos que ya tenés, aunque hoy estén en planillas o en un
-              cuaderno.
+            <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--foreground-2)]">
+              Sin soluciones genéricas: cada caso requiere atención particular para
+              ordenar tus datos, armar tableros simples y automatizar tareas.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
