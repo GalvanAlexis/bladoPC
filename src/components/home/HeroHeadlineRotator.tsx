@@ -10,8 +10,8 @@ export const HEADLINE_PHRASES = [
   'Dejá el papel y el Excel.',
 ] as const;
 
-export const ROTATION_INTERVAL_MS = 3800;
-const FADE_DURATION_MS = 280;
+export const ROTATION_INTERVAL_MS = 3000;
+const FADE_DURATION_MS = 240;
 
 function subscribeReducedMotion(callback: () => void) {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -40,10 +40,9 @@ export default function HeroHeadlineRotator() {
   const [index, setIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
-  const [interactionPaused, setInteractionPaused] = useState(false);
 
-  const canRotate = animationsEnabled && !prefersReduced;
-  const activeRun = canRotate && !userPaused && !interactionPaused;
+  const canRotate = animationsEnabled;
+  const activeRun = canRotate && !userPaused;
 
   useEffect(() => {
     if (!activeRun) return;
@@ -51,6 +50,11 @@ export default function HeroHeadlineRotator() {
     let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
     const interval = setInterval(() => {
+      if (prefersReduced) {
+        setIndex((prev) => (prev + 1) % HEADLINE_PHRASES.length);
+        return;
+      }
+
       setIsFading(true);
       swapTimer = setTimeout(() => {
         setIndex((prev) => (prev + 1) % HEADLINE_PHRASES.length);
@@ -62,23 +66,19 @@ export default function HeroHeadlineRotator() {
       clearInterval(interval);
       if (swapTimer) clearTimeout(swapTimer);
     };
-  }, [activeRun]);
+  }, [activeRun, prefersReduced]);
 
   const currentPhrase = canRotate ? HEADLINE_PHRASES[index] : HEADLINE_PHRASES[0];
-  const showingFade = activeRun && isFading;
+  const showingFade = activeRun && !prefersReduced && isFading;
 
   return (
-    <div
-      className="mt-4"
-      onMouseEnter={() => setInteractionPaused(true)}
-      onMouseLeave={() => setInteractionPaused(false)}
-      onFocus={() => setInteractionPaused(true)}
-      onBlur={() => setInteractionPaused(false)}
-    >
+    <div className="mt-4">
       <div className="min-h-[5.4rem] sm:min-h-[7.2rem] lg:min-h-[8.8rem] flex items-center">
         <h1
           aria-live="off"
-          className="max-w-[16ch] text-[clamp(2.15rem,6.5vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--foreground)] transition-[opacity,transform] duration-[280ms] ease-out"
+          className={`max-w-[16ch] text-[clamp(2.15rem,6.5vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--foreground)] ${
+            prefersReduced ? '' : 'transition-[opacity,transform] duration-[240ms] ease-out'
+          }`}
           style={{
             opacity: showingFade ? 0 : 1,
             transform: showingFade ? 'translateY(-6px)' : 'translateY(0)',

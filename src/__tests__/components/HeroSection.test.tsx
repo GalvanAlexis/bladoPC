@@ -1,18 +1,22 @@
 /**
  * Tests para src/components/home/HeroSection.tsx y HeroHeadlineRotator.tsx
- * Cubre: titular inicial y rotativo con timers, pausa accesible, subtítulo/descripción y CTAs.
+ * Cubre: titular inicial y rotativo con timers, hover/focus sin bloqueo, reduced motion, pausa y CTAs.
  */
 import React from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import HeroSection from '@/components/home/HeroSection';
 import { HEADLINE_PHRASES, ROTATION_INTERVAL_MS } from '@/components/home/HeroHeadlineRotator';
 import { AppContext } from '@/lib/AppContext';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
+const originalMatchMedia = window.matchMedia;
+
 describe('HeroSection', () => {
   afterEach(() => {
     jest.useRealTimers();
+    jest.restoreAllMocks();
+    window.matchMedia = originalMatchMedia;
   });
 
   it('renderiza el titular inicial, subtítulo, descripción y CTA secundario', () => {
@@ -28,19 +32,42 @@ describe('HeroSection', () => {
     ).toHaveAttribute('href', '#servicios');
   });
 
-  it('rota por las 4 frases cuando las animaciones están activas', () => {
+  it('rota por las 4 frases sin quedar bloqueado por hover o focus en el bloque', () => {
     jest.useFakeTimers();
     render(<HeroSection />);
 
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toHaveTextContent(HEADLINE_PHRASES[0]);
+    fireEvent.mouseEnter(heading);
+    fireEvent.focus(heading);
 
     for (let i = 1; i < HEADLINE_PHRASES.length; i++) {
       act(() => {
-        jest.advanceTimersByTime(ROTATION_INTERVAL_MS + 350);
+        jest.advanceTimersByTime(ROTATION_INTERVAL_MS + 300);
       });
       expect(heading).toHaveTextContent(HEADLINE_PHRASES[i]);
     }
+  });
+
+  it('mantiene el cambio de frases sin desplazamiento cuando prefers-reduced-motion está activo', () => {
+    jest.useFakeTimers();
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: jest.fn().mockImplementation((query: string) => ({
+        matches: query === '(prefers-reduced-motion: reduce)',
+        media: query,
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })),
+    });
+
+    render(<HeroSection />);
+    const heading = screen.getByRole('heading', { level: 1 });
+
+    act(() => {
+      jest.advanceTimersByTime(ROTATION_INTERVAL_MS);
+    });
+    expect(heading).toHaveTextContent(HEADLINE_PHRASES[1]);
+    expect(heading).toHaveStyle({ transform: 'translateY(0)' });
   });
 
   it('permite pausar y reanudar la rotación manualmente', async () => {
