@@ -8,7 +8,7 @@ const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative overflow-hidden">
+    <section id="hero" className="notebook-grid relative overflow-hidden">
       <div className="section-container flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16 sm:py-24">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
           Ciencia de Datos · IA aplicada · Chascomús y toda Argentina

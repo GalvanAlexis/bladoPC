@@ -1,4 +1,6 @@
-import React from 'react';
+"use client";
+
+import React, { useEffect, useState } from 'react';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const DEFAULT_MESSAGE =
@@ -6,15 +8,62 @@ const DEFAULT_MESSAGE =
 
 export default function WhatsAppStickyCTA() {
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    const contact = document.getElementById('contacto');
+
+    if (!hero && !contact) {
+      return;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    let heroVisible = Boolean(hero);
+    let contactVisible = false;
+
+    const updateVisibility = () => {
+      setVisible(!heroVisible && !contactVisible);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) {
+            heroVisible = entry.isIntersecting;
+          } else if (entry.target === contact) {
+            contactVisible = entry.isIntersecting;
+          }
+        }
+        updateVisibility();
+      },
+      { threshold: 0.1 }
+    );
+
+    if (hero) observer.observe(hero);
+    if (contact) observer.observe(contact);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="whatsapp-sticky-wrap" role="region" aria-label="Contacto directo por WhatsApp">
+    <div
+      className="whatsapp-sticky-wrap"
+      data-visible={visible ? 'true' : 'false'}
+      role="region"
+      aria-label="Contacto directo por WhatsApp"
+      aria-hidden={!visible}
+    >
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-sticky-btn"
         aria-label="Consultar por WhatsApp con BladoPC"
+        tabIndex={visible ? 0 : -1}
       >
         <svg
           width="20"

@@ -6,7 +6,10 @@
 
 ## 🔴 OPEN — Pendientes
 
-Sin issues abiertas.
+| ID | Título | Prioridad | Etiquetas |
+|---|---|---|---|
+| [ISS-209](./issues/ISS-209_comparador-interactivo-datos-y-animaciones.md) | Comparador Interactivo de Datos en Vivo y Micro-Animaciones GPU | 🔴 Alta | `interactive`, `data-viz`, `motion` |
+| [ISS-210](./issues/ISS-210_composicion-editorial-home-y-validacion.md) | Rediseño Compositivo del Home — Romper Tarjetas Repetidas | 🔴 Alta | `layout`, `mobile`, `editorial` |
 
 ---
 
@@ -14,6 +17,7 @@ Sin issues abiertas.
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-208](./issues/ISS-208_identidad-cuaderno-cientifico-y-limpieza-whatsapp.md) | Identidad Cuaderno Científico, Tipografía Editorial y Limpieza de WhatsApp | 2026-12-07 |
 | [ISS-016](./archived/ISS-001-050/ISS-016_vercel-deploy.md) | Deploy a Vercel (`https://bladopc.vercel.app`) | 2026-12-05 |
 | [ISS-206](./issues/ISS-206_documentacion-y-tests-rebranding.md) | Documentación Técnica, README y Cobertura de Tests | 2026-12-05 |
 | [ISS-207](./issues/ISS-207_limpieza-legacy.md) | Limpieza legacy, versionado de Supabase y artefactos | 2026-12-05 |
@@ -71,4 +75,9 @@ Sin issues abiertas.
 
 [FASE 7 — Deploy — completada]
   ISS-016 Deploy a Vercel: https://bladopc.vercel.app (2026-12-05)
+
+[FASE 8 — Identidad Editorial Cuaderno Científico (Opción A)]
+  ISS-208 Tipografía editorial, paleta cálida y limpieza de WhatsApp repetido
+  ISS-209 Comparador interactivo de Ciencia de Datos y animaciones GPU
+  ISS-210 Rediseño compositivo del Home sin tarjetas genéricas
 ```

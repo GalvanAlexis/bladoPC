@@ -4,13 +4,13 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAppContext } from '@/lib/AppContext';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const NAV_LINKS = [
   { href: '/#servicios', label: 'Soluciones' },
   { href: '/#about', label: 'Sobre mí' },
   { href: '/#faq', label: 'Preguntas' },
   { href: '/servicios', label: 'Catálogo' },
+  { href: '/#contacto', label: 'Contacto' },
 ];
 
 export default function Navbar() {
@@ -27,7 +27,6 @@ export default function Navbar() {
   }, []);
 
   const isHome = pathname === '/';
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Alexis, quiero consultar sobre análisis de datos e IA para mi negocio.')}`;
 
   return (
     <header
@@ -40,7 +39,9 @@ export default function Navbar() {
     >
       <nav
         aria-label="Navegación principal"
-        className="h-16 w-full max-w-[1040px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3"
+        className={`w-full max-w-[1040px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 transition-[height] duration-200 ${
+          scrolled ? 'h-14' : 'h-16'
+        }`}
       >
         {/* Izquierda: Menú móvil legible + Marca */}
         <div className="flex items-center gap-3">
@@ -70,7 +71,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-2 no-underline"
             style={{ minHeight: '44px', color: 'var(--foreground)' }}
           >
-            <span className="text-lg font-bold tracking-tight select-none">
+            <span className="font-display text-xl font-bold tracking-tight select-none">
               BladoPC
             </span>
           </Link>
@@ -94,7 +95,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Derecha: Tema + Volver / WhatsApp desktop */}
+        {/* Derecha: Tema + Volver en subpáginas */}
         <div className="flex items-center gap-2">
           {!isHome && (
             <button
@@ -136,20 +137,6 @@ export default function Navbar() {
               </svg>
             )}
           </button>
-
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center px-4 rounded-lg text-sm font-semibold no-underline"
-            style={{
-              minHeight: '44px',
-              background: 'var(--whatsapp)',
-              color: '#ffffff',
-            }}
-          >
-            WhatsApp
-          </a>
         </div>
       </nav>
     </header>
