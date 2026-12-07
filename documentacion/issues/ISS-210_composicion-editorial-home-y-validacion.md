@@ -28,16 +28,16 @@ Reestructurar la composición de las secciones del Home (`ServicesSection`, `Abo
 - [MODIFY] `src/components/home/FAQSection.tsx`
 - [MODIFY] `src/components/home/ContactSection.tsx`
 - [MODIFY] `src/app/globals.css` — limpiar `.skill-card` si queda en desuso en el Home o ajustar estilos editoriales.
-- [MODIFY] `src/__tests__/components/HeroSection.test.tsx` y `ContactSection.test.tsx` — mantener y ampliar cobertura tras el rediseño.
+- [NEW] `src/__tests__/components/HomeEditorialSections.test.tsx` — validar composición editorial, 3 pasos, manifiesto, enlace a `/servicios` y acordeón FAQ sin mención a reparación de PC.
 
 ## Tareas
-- [ ] Consultar `frontend-design` y `modern-web-guidance` (`accordion`).
-- [ ] Rediseñar `ServicesSection.tsx` (lista editorial + banda oscura de 3 pasos).
-- [ ] Rediseñar `AboutSection.tsx` (ficha + manifiesto destacado).
-- [ ] Rediseñar `SkillsSection.tsx` (fichas técnicas horizontales sin tarjetas clonadas).
-- [ ] Rediseñar `FAQSection.tsx` y `ContactSection.tsx` eliminando ruido repetitivo.
+- [x] Consultar `frontend-design` y `modern-web-guidance` (`accordion`).
+- [x] Rediseñar `ServicesSection.tsx` (lista editorial + banda oscura de 3 pasos).
+- [x] Rediseñar `AboutSection.tsx` (ficha + manifiesto destacado).
+- [x] Rediseñar `SkillsSection.tsx` (fichas técnicas horizontales sin tarjetas clonadas).
+- [x] Rediseñar `FAQSection.tsx` y `ContactSection.tsx` eliminando ruido repetitivo.
 - [ ] Verificar visualmente en 9:16 vertical (`360x640` / `390x844`) y escritorio (`1280x800`).
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`

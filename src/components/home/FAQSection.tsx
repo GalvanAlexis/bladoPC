@@ -19,7 +19,7 @@ export default function FAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="section-padding section-lazy"
+      className="section-padding section-lazy border-t border-[var(--border)]"
     >
       <script
         type="application/ld+json"
@@ -27,37 +27,40 @@ export default function FAQSection() {
       />
 
       <div className="section-container">
-        <div className="section-divider reveal" />
-        <p className="reveal text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
-          Preguntas frecuentes
-        </p>
-        <h2
-          id="faq-heading"
-          className="reveal mt-3 mb-10 text-[clamp(1.6rem,4vw,2.75rem)] font-bold tracking-[-0.02em] text-foreground"
-        >
-          Dudas de dueños de negocio, respondidas sin vueltas
-        </h2>
-
-        <div className="mx-auto flex max-w-[800px] flex-col gap-3">
-          {FAQ_DATA.map((item) => (
-            <details
-              key={item.question}
-              className="reveal group overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[var(--accent)]"
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2
+              id="faq-heading"
+              className="reveal text-[clamp(1.7rem,4vw,2.6rem)] font-bold tracking-[-0.025em] text-[var(--foreground)]"
             >
-              <summary className="flex cursor-pointer select-none items-center justify-between gap-4 px-5 py-5 text-base font-semibold text-foreground sm:px-6 [&::-webkit-details-marker]:hidden">
-                <span>{item.question}</span>
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-sm text-accent transition-transform group-open:rotate-45"
+              Preguntas frecuentes
+            </h2>
+            <p className="reveal mt-3 text-base leading-relaxed text-[var(--foreground-2)]">
+              Dudas habituales antes de empezar a ordenar los datos de un comercio o PyME.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+            {FAQ_DATA.map((item, index) => (
+              <details key={index} className="reveal group">
+                <summary
+                  className="flex cursor-pointer items-center justify-between gap-4 py-5 text-left text-base sm:text-lg font-semibold text-[var(--foreground)] list-none select-none hover:text-[var(--accent)] transition-colors"
+                  style={{ minHeight: '52px' }}
                 >
-                  +
-                </span>
-              </summary>
-              <div className="border-t border-[var(--border-subtle)] px-5 pb-5 pt-4 text-sm leading-relaxed text-[var(--foreground-2)] sm:px-6">
-                {item.answer}
-              </div>
-            </details>
-          ))}
+                  <span>{item.question}</span>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono-tabular text-lg font-bold text-[var(--accent)] shrink-0 transition-transform duration-200 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="pb-5 pr-6 text-sm sm:text-base leading-relaxed text-[var(--foreground-2)]">
+                  {item.answer}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

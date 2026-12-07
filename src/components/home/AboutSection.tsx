@@ -15,30 +15,26 @@ const SOCIAL_LINKS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="section-padding section-lazy">
+    <section id="about" aria-labelledby="about-heading" className="section-padding section-lazy">
       <div className="section-container">
-        <div className="section-divider reveal" />
-        <p className="reveal text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
-          Quién está detrás
-        </p>
-        <h2 className="reveal mt-3 text-[clamp(1.6rem,4vw,2.75rem)] font-bold tracking-[-0.02em] text-foreground">
-          Soy Alexis Galván. Trabajo con datos, no con suposiciones.
-        </h2>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <article className="skill-card reveal flex flex-col">
-            <h3 className="text-xl font-semibold text-foreground">
-              Formación y experiencia real
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-2)]">
-              Estudio la Tecnicatura Superior en Ciencia de Datos e IA en el ISFDyT N.º
-              57: segundo año aprobado y último año en curso. En paralelo desarrollo
-              software en producción, con experiencia real en sistemas web,
-              automatizaciones y análisis de datos.
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          {/* Ficha personal concisa */}
+          <aside className="reveal rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 lg:col-span-5">
+            <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-warm)]">
+              Alexis Galván · Chascomús
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-2)]">
-              Mi objetivo es simple: que la tecnología y los datos te devuelvan tiempo y
-              claridad para decidir mejor.
+            <h2
+              id="about-heading"
+              className="mt-2 text-2xl sm:text-3xl font-bold text-[var(--foreground)]"
+            >
+              Trabajo con datos, no con suposiciones.
+            </h2>
+
+            <p className="mt-4 text-base leading-relaxed text-[var(--foreground-2)]">
+              Estudio la <strong>Tecnicatura Superior en Ciencia de Datos e IA</strong> en el
+              ISFDyT N.º 57: segundo año aprobado y último año en curso. En paralelo
+              desarrollo software en producción, con experiencia real en sistemas web,
+              automatizaciones y análisis de datos.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -49,42 +45,50 @@ export default function AboutSection() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-4">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-semibold text-accent no-underline hover:underline"
+                  className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  style={{ minHeight: '44px' }}
                 >
-                  {link.label} &rarr;
+                  {link.label}
                 </a>
               ))}
             </div>
-          </article>
+          </aside>
 
-          <article className="skill-card reveal flex flex-col">
-            <h3 className="text-xl font-semibold text-foreground">
-              Futuro de Argentina y la humanidad
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-2)]">
-              Creo que el pensamiento científico, los datos y la IA no son solo para las
-              grandes empresas. Acercarlos a las PyMEs argentinas es una forma concreta de
-              producir mejor, competir con más herramientas y construir un país más
-              sólido.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-2)]">
-              Cada decisión de tu negocio —qué comprar, qué vender, dónde ajustar— puede
-              apoyarse en evidencia en lugar de la intuición. Esa es la diferencia entre
-              apagar incendios y hacer crecer un negocio.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-2)]">
-              Trabajo de forma presencial en Chascomús y remota en toda Argentina, con un
-              enfoque práctico: primero entender tu negocio, después proponer la solución
-              más simple que funcione.
-            </p>
-          </article>
+          {/* Manifiesto sobre el futuro de Argentina y la humanidad */}
+          <div className="reveal lg:col-span-7 lg:pl-4">
+            <blockquote className="m-0 border-l-[3px] border-[var(--accent)] pl-5 sm:pl-7">
+              <p className="font-display text-2xl sm:text-3xl font-semibold leading-snug text-[var(--foreground)]">
+                «El futuro de Argentina y la humanidad depende de que el conocimiento
+                científico y la IA lleguen al trabajo cotidiano, no solo a las grandes
+                corporaciones.»
+              </p>
+            </blockquote>
+
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--foreground-2)]">
+              <p>
+                Acercar el análisis de datos y las decisiones con evidencia a las PyMEs y
+                comercios argentinos es una forma directa de producir mejor, cuidar el
+                capital de trabajo y competir con herramientas reales.
+              </p>
+              <p>
+                Cada decisión de tu negocio —qué comprar, qué producir, qué servicio
+                priorizar— mejora cuando dejás de apagar incendios a ojo y pasás a medir lo
+                que ocurre en tus propios números.
+              </p>
+              <p className="text-[var(--muted)]">
+                Atiendo presencialmente en Chascomús y de forma remota en todo el país:
+                primero entendemos tu negocio, después construimos la solución más simple
+                que te genere resultados.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
