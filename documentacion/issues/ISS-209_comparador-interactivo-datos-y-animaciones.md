@@ -34,12 +34,12 @@ Crear una pieza visual protagonista que demuestre en vivo el valor de la Ciencia
 - [NEW] `src/__tests__/components/DataDecisionPreview.test.tsx` — validar cambio de rubro accesible y renderizado de métricas.
 
 ## Tareas
-- [ ] Consultar `modern-web-guidance` (`motion`, `tabs`).
-- [ ] Diseñar e implementar `DataDecisionPreview.tsx` con datos claros para no técnicos y SVG animado ligero.
-- [ ] Integrar el comparador en `HeroSection.tsx` cuidando 9:16 (sin desbordes horizontales).
-- [ ] Añadir micro-animaciones GPU y respetar `prefers-reduced-motion`.
-- [ ] Crear tests unitarios en `DataDecisionPreview.test.tsx`.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Consultar `modern-web-guidance` (`motion`, `tabs`).
+- [x] Diseñar e implementar `DataDecisionPreview.tsx` con datos claros para no técnicos y SVG animado ligero.
+- [x] Integrar el comparador en `HeroSection.tsx` cuidando 9:16 (sin desbordes horizontales).
+- [x] Añadir micro-animaciones GPU y respetar `prefers-reduced-motion`.
+- [x] Crear tests unitarios en `DataDecisionPreview.test.tsx`.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
