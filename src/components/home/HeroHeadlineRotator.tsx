@@ -4,13 +4,13 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAppContext } from '@/lib/AppContext';
 
 export const HEADLINE_PHRASES = [
-  'Decidí con números reales, no a ojo.',
+  'Analizá tus datos.',
   'Aumentá tus ganancias.',
   'Disminuí tus costos.',
   'Dejá el papel y el Excel.',
 ] as const;
 
-export const ROTATION_INTERVAL_MS = 3000;
+export const ROTATION_INTERVAL_MS = 4500;
 const FADE_DURATION_MS = 240;
 
 function subscribeReducedMotion(callback: () => void) {
