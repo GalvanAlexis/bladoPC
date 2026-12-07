@@ -6,7 +6,6 @@ import "./globals.css";
 const fraunces = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700"],
   preload: true,
 });
 
