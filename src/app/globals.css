@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* =====================================================
-   BLADOPC — Design System (Editorial / Mobile-First 9:16)
-   Paleta acotada (6 tokens): Marfil (#F7F6F2), Blanco (#FFFFFF),
-   Carbón (#14181F), Grafito (#374151), Azul Técnico (#0F4C81),
-   Verde WhatsApp AA (#15803D)
+   BLADOPC — Design System: Cuaderno Científico (Opción A)
+   Paleta acotada: Papel técnico (#F5F2EB), Blanco (#FFFFFF),
+   Tinta (#131A22), Carbón (#15181C), Verde Bosque (#1B4D3E),
+   Ámbar Cobre (#B45309) y WhatsApp AA (#15803D)
    ===================================================== */
 
 @theme inline {
@@ -16,26 +16,31 @@
   --color-accent:     var(--accent);
   --color-accent-hover: var(--accent-hover);
 
+  --font-display: var(--font-display);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 :root, .blado-light {
-  --background:    #f7f6f2;
+  --background:    #f5f2eb;
   --surface:       #ffffff;
-  --surface-2:     #efece4;
-  --border:        #dcd8ce;
-  --border-subtle: #ebe8e0;
-  --muted:         #4b5563;
+  --surface-2:     #ebe6da;
+  --border:        #d7d0c1;
+  --border-subtle: #e8e3d6;
+  --ink-band:      #131a22;
+  --ink-band-fg:   #f4f1ea;
+  --ink-band-muted:#b8c1cc;
+  --muted:         #4d5664;
   --muted-light:   #374151;
-  --foreground:    #14181f;
-  --foreground-2:  #2f3744;
+  --foreground:    #15181c;
+  --foreground-2:  #333b46;
 
-  /* Azul técnico — acento principal editorial */
-  --accent:        #0f4c81;
-  --accent-hover:  #0b3961;
-  --accent-dim:    rgba(15, 76, 129, 0.08);
-  --accent-glow:   rgba(15, 76, 129, 0.16);
+  /* Verde bosque técnico + ámbar cobre de anotación */
+  --accent:        #1b4d3e;
+  --accent-hover:  #13392e;
+  --accent-warm:   #b45309;
+  --accent-dim:    rgba(27, 77, 62, 0.08);
+  --accent-glow:   rgba(27, 77, 62, 0.16);
 
   /* WhatsApp accesible WCAG AA sobre blanco */
   --whatsapp:       #15803d;
@@ -44,28 +49,33 @@
   /* Theme-aware overlays & shadows */
   --hero-overlay-bg:         none;
   --services-video-overlay:  none;
-  --overlay-bg:              rgba(20, 24, 31, 0.45);
-  --overlay-bg-light:        rgba(20, 24, 31, 0.35);
-  --card-shadow-lg:          0 12px 32px rgba(20, 24, 31, 0.08);
-  --nav-bg-to:               rgba(247, 246, 242, 0.92);
+  --overlay-bg:              rgba(19, 26, 34, 0.48);
+  --overlay-bg-light:        rgba(19, 26, 34, 0.35);
+  --card-shadow-lg:          0 12px 32px rgba(19, 26, 34, 0.08);
+  --nav-bg-to:               rgba(245, 242, 235, 0.92);
+  --grid-line:               rgba(21, 24, 28, 0.045);
   --target-size:             44px;
 }
 
 .blado-dark {
-  --background:    #0b0e14;
-  --surface:       #131822;
-  --surface-2:     #1b2230;
-  --border:        #263042;
-  --border-subtle: #1b2230;
+  --background:    #0d1117;
+  --surface:       #141b24;
+  --surface-2:     #1c2531;
+  --border:        #283344;
+  --border-subtle: #1c2531;
+  --ink-band:      #090c10;
+  --ink-band-fg:   #f3f5f8;
+  --ink-band-muted:#94a3b8;
   --muted:         #94a3b8;
   --muted-light:   #cbd5e1;
   --foreground:    #f3f5f8;
   --foreground-2:  #d5dde8;
 
-  --accent:        #3b82f6;
-  --accent-hover:  #60a5fa;
-  --accent-dim:    rgba(59, 130, 246, 0.14);
-  --accent-glow:   rgba(59, 130, 246, 0.25);
+  --accent:        #34d399;
+  --accent-hover:  #6ee7b7;
+  --accent-warm:   #f59e0b;
+  --accent-dim:    rgba(52, 211, 153, 0.14);
+  --accent-glow:   rgba(52, 211, 153, 0.24);
 
   --whatsapp:       #15803d;
   --whatsapp-hover: #166534;
@@ -76,7 +86,8 @@
   --overlay-bg:              rgba(0, 0, 0, 0.72);
   --overlay-bg-light:        rgba(0, 0, 0, 0.6);
   --card-shadow-lg:          0 18px 42px rgba(0, 0, 0, 0.55);
-  --nav-bg-to:               rgba(11, 14, 20, 0.92);
+  --nav-bg-to:               rgba(13, 17, 23, 0.92);
+  --grid-line:               rgba(243, 245, 248, 0.04);
   --target-size:             44px;
 }
 
@@ -138,8 +149,30 @@ img, video {
 /* ─── Tipografía ─── */
 h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.18;
   font-weight: 700;
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.band-ink {
+  background: var(--ink-band);
+  color: var(--ink-band-fg);
 }
 
 h1, h2, h3 {
@@ -366,7 +399,7 @@ p, li {
   outline-offset: 2px;
 }
 
-/* ─── WhatsApp Sticky CTA (9:16 mobile-first) ─── */
+/* ─── WhatsApp Sticky CTA (9:16 mobile-first, scroll-aware) ─── */
 .whatsapp-sticky-wrap {
   position: fixed;
   left: 0;
@@ -375,6 +408,14 @@ p, li {
   z-index: 60;
   padding: 10px 16px max(12px, env(safe-area-inset-bottom, 0px));
   background: linear-gradient(to top, var(--background) 78%, transparent);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.whatsapp-sticky-wrap[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.whatsapp-sticky-wrap[data-visible="false"] .whatsapp-sticky-btn {
   pointer-events: none;
 }
 .whatsapp-sticky-btn {

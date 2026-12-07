@@ -1,10 +1,4 @@
 import React from 'react';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
-
-const WHATSAPP_MESSAGE =
-  'Hola Alexis, quiero mejorar las decisiones de mi negocio con datos e IA.';
-
-const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 const BENEFITS = [
   {
@@ -114,15 +108,6 @@ export default function ServicesSection() {
             ))}
           </ol>
         </div>
-
-        <a
-          href={WHATSAPP_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-whatsapp reveal mt-8 w-full sm:w-auto"
-        >
-          Contame tu problema por WhatsApp
-        </a>
       </div>
     </section>
   );
