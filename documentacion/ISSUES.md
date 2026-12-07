@@ -14,6 +14,7 @@ Sin issues abiertas.
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-213](./issues/ISS-213_ajuste-frase-y-tiempo-hero.md) | Ajuste de Frase Principal e Intervalo del Rotador Hero | 2026-12-07 |
 | [ISS-212](./issues/ISS-212_fix-rotacion-hero-movil-y-reduced-motion.md) | Fix de Rotación del Titular Hero en Móvil y Escritorio | 2026-12-07 |
 | [ISS-211](./issues/ISS-211_hero-rotativo-ciencia-de-datos.md) | Titular Rotativo de 4 Frases y Copy Refinado en el Hero | 2026-12-07 |
 | [ISS-210](./issues/ISS-210_composicion-editorial-home-y-validacion.md) | Rediseño Compositivo del Home — Romper Tarjetas Repetidas | 2026-12-07 |
@@ -85,4 +86,5 @@ Sin issues abiertas.
 [FASE 9 — Ajustes Post-Deploy — completada]
   ISS-211 Titular rotativo de 4 frases y copy refinado en el Hero
   ISS-212 Fix de rotación del titular Hero en móvil y reduced-motion
+  ISS-213 Ajuste de frase inicial ('Analizá tus datos.') e intervalo a 4.5 s
 ```
