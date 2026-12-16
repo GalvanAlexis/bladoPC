@@ -10,7 +10,6 @@
 
 | ID | Título | Estado |
 |---|---|---|
-| [ISS-217](./issues/ISS-217_nueva-landing-problemas-y-soluciones.md) | Nueva landing por problemas y soluciones | Abierta |
 | [ISS-218](./issues/ISS-218_catalogo-servicios-por-solucion.md) | Catálogo de servicios por solución | Abierta |
 | [ISS-219](./issues/ISS-219_menu-hamburguesa-iniciar-sesion.md) | Menú hamburguesa con "Iniciar sesión" | Abierta |
 | [ISS-220](./issues/ISS-220_dashboard-personal-vacio.md) | Dashboard personal vacío (`/mi-panel`) | Abierta |
@@ -26,6 +25,7 @@ Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 depend
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-217](./issues/ISS-217_nueva-landing-problemas-y-soluciones.md) | Nueva landing por problemas y soluciones | 2026-12-16 |
 | [ISS-215](./issues/ISS-215_eliminacion-codigo-obsoleto-demos-y-admin.md) | Eliminación definitiva de código obsoleto, demos y panel admin ficticio | 2026-12-16 |
 | [ISS-216](./issues/ISS-216_limpieza-dependencias.md) | Limpieza de dependencias sin uso | 2026-12-16 |
 | [ISS-214](./issues/ISS-214_plan-maestro-reenfoque-pymes.md) | Investigación de mercado y plan maestro de reenfoque hacia PyMEs | 2026-12-16 |
@@ -107,7 +107,7 @@ Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 depend
   ISS-214 Investigación de mercado y plan maestro de reenfoque (completada 2026-12-16)
   ISS-215 Eliminación definitiva de código obsoleto, demos y panel admin ficticio (completada 2026-12-16)
   ISS-216 Limpieza de dependencias sin uso (completada 2026-12-16)
-  ISS-217 Nueva landing por problemas y soluciones
+  ISS-217 Nueva landing por problemas y soluciones (completada 2026-12-16)
   ISS-218 Catálogo de servicios por solución
   ISS-219 Menú hamburguesa con "Iniciar sesión"
   ISS-220 Dashboard personal vacío (/mi-panel)
