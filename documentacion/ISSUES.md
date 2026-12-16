@@ -10,7 +10,6 @@
 
 | ID | Título | Estado |
 |---|---|---|
-| [ISS-215](./issues/ISS-215_eliminacion-codigo-obsoleto-demos-y-admin.md) | Eliminación definitiva de código obsoleto, demos y panel admin ficticio | Abierta |
 | [ISS-216](./issues/ISS-216_limpieza-dependencias.md) | Limpieza de dependencias sin uso | Abierta |
 | [ISS-217](./issues/ISS-217_nueva-landing-problemas-y-soluciones.md) | Nueva landing por problemas y soluciones | Abierta |
 | [ISS-218](./issues/ISS-218_catalogo-servicios-por-solucion.md) | Catálogo de servicios por solución | Abierta |
@@ -28,6 +27,7 @@ Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 depend
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-215](./issues/ISS-215_eliminacion-codigo-obsoleto-demos-y-admin.md) | Eliminación definitiva de código obsoleto, demos y panel admin ficticio | 2026-12-16 |
 | [ISS-214](./issues/ISS-214_plan-maestro-reenfoque-pymes.md) | Investigación de mercado y plan maestro de reenfoque hacia PyMEs | 2026-12-16 |
 | [ISS-213](./issues/ISS-213_ajuste-frase-y-tiempo-hero.md) | Ajuste de Frase Principal e Intervalo del Rotador Hero | 2026-12-07 |
 | [ISS-212](./issues/ISS-212_fix-rotacion-hero-movil-y-reduced-motion.md) | Fix de Rotación del Titular Hero en Móvil y Escritorio | 2026-12-07 |
@@ -105,7 +105,7 @@ Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 depend
 
 [FASE 10 — Reenfoque por Problemáticas PyME y Soluciones de Ciencia de Datos e IA — en curso]
   ISS-214 Investigación de mercado y plan maestro de reenfoque (completada 2026-12-16)
-  ISS-215 Eliminación definitiva de código obsoleto, demos y panel admin ficticio
+  ISS-215 Eliminación definitiva de código obsoleto, demos y panel admin ficticio (completada 2026-12-16)
   ISS-216 Limpieza de dependencias sin uso
   ISS-217 Nueva landing por problemas y soluciones
   ISS-218 Catálogo de servicios por solución
