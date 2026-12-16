@@ -6,7 +6,22 @@
 
 ## 🔴 OPEN — Pendientes
 
-Sin issues abiertas.
+### FASE 10 — Reenfoque por Problemáticas PyME y Soluciones de Ciencia de Datos e IA
+
+| ID | Título | Estado |
+|---|---|---|
+| [ISS-214](./issues/ISS-214_plan-maestro-reenfoque-pymes.md) | Investigación de mercado y plan maestro de reenfoque | Documentado; pendiente PR |
+| [ISS-215](./issues/ISS-215_eliminacion-codigo-obsoleto-demos-y-admin.md) | Eliminación definitiva de código obsoleto, demos y panel admin ficticio | Abierta |
+| [ISS-216](./issues/ISS-216_limpieza-dependencias.md) | Limpieza de dependencias sin uso | Abierta |
+| [ISS-217](./issues/ISS-217_nueva-landing-problemas-y-soluciones.md) | Nueva landing por problemas y soluciones | Abierta |
+| [ISS-218](./issues/ISS-218_catalogo-servicios-por-solucion.md) | Catálogo de servicios por solución | Abierta |
+| [ISS-219](./issues/ISS-219_menu-hamburguesa-iniciar-sesion.md) | Menú hamburguesa con "Iniciar sesión" | Abierta |
+| [ISS-220](./issues/ISS-220_dashboard-personal-vacio.md) | Dashboard personal vacío (`/mi-panel`) | Abierta |
+| [ISS-221](./issues/ISS-221_prisma-legacy-y-limpieza-documentacion.md) | Prisma legacy y limpieza de documentación | Abierta |
+| [ISS-222](./issues/ISS-222_seo-y-datos-estructurados.md) | SEO y datos estructurados del reenfoque | Abierta |
+| [ISS-223](./issues/ISS-223_qa-visual-y-accesibilidad.md) | QA visual y accesibilidad del reenfoque | Abierta |
+
+Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 dependen de ISS-215; ISS-219 depende de ISS-215; ISS-220 depende de ISS-219; ISS-221 depende de ISS-218; ISS-222 depende de ISS-217 e ISS-218; ISS-223 cierra sobre ISS-217 a ISS-222.
 
 ---
 
@@ -87,4 +102,16 @@ Sin issues abiertas.
   ISS-211 Titular rotativo de 4 frases y copy refinado en el Hero
   ISS-212 Fix de rotación del titular Hero en móvil y reduced-motion
   ISS-213 Ajuste de frase inicial ('Analizá tus datos.') e intervalo a 4.5 s
+
+[FASE 10 — Reenfoque por Problemáticas PyME y Soluciones de Ciencia de Datos e IA — en curso]
+  ISS-214 Investigación de mercado y plan maestro de reenfoque
+  ISS-215 Eliminación definitiva de código obsoleto, demos y panel admin ficticio
+  ISS-216 Limpieza de dependencias sin uso
+  ISS-217 Nueva landing por problemas y soluciones
+  ISS-218 Catálogo de servicios por solución
+  ISS-219 Menú hamburguesa con "Iniciar sesión"
+  ISS-220 Dashboard personal vacío (/mi-panel)
+  ISS-221 Prisma legacy y limpieza de documentación
+  ISS-222 SEO y datos estructurados del reenfoque
+  ISS-223 QA visual y accesibilidad del reenfoque
 ```
