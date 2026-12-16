@@ -1,6 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import { CATALOGO, CATEGORIAS, getComplexityLabel, getComplexityColors, type ServiceItem } from '@/lib/services';
+import {
+  CATALOGO,
+  CATEGORIAS,
+  getComplexityLabel,
+  getComplexityColors,
+  type ServiceItem,
+} from '@/lib/services';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 function whatsappLink(message: string) {
@@ -22,9 +28,6 @@ function ComplexityBadge({ level }: { level: string }) {
 
 function ServiceCard({ svc }: { svc: ServiceItem }) {
   const detailHref = `/servicios/${svc.id}`;
-  const detailLabel = 'Ver detalle';
-  const detailClasses =
-    'mt-4 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-accent no-underline hover:underline';
 
   return (
     <article className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -35,23 +38,35 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
         <ComplexityBadge level={svc.complexity} />
       </div>
 
-      <h3 className="mt-4 text-[17px] font-semibold leading-snug text-foreground">{svc.title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-[var(--foreground-2)]">{svc.description}</p>
+      {svc.solution ? (
+        <span className="mt-4 font-mono-tabular text-xs font-semibold tracking-[0.12em] text-[var(--accent-warm)]">
+          {svc.solution}
+        </span>
+      ) : null}
+      <h3
+        className={`${svc.solution ? 'mt-1' : 'mt-4'} text-[17px] font-semibold leading-snug text-foreground`}
+      >
+        {svc.title}
+      </h3>
+      <p className="mt-2 text-[15px] leading-relaxed text-[var(--foreground-2)]">
+        {svc.description}
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        <span className="font-semibold text-[var(--foreground-2)]">Para quién es: </span>
+        {svc.persona}
+      </p>
 
-      <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
-          Qué cambia en tu negocio
-        </p>
-        <p className="mt-1 text-[15px] leading-relaxed text-foreground">{svc.benefit}</p>
-      </div>
-
-      <Link href={detailHref} className={detailClasses}>
-        {detailLabel} &rarr;
+      <Link
+        href={detailHref}
+        aria-label={`Ver detalle: ${svc.title}`}
+        className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-accent no-underline hover:underline"
+      >
+        Ver detalle &rarr;
       </Link>
 
       <a
         href={whatsappLink(
-          `Hola Alexis, me interesa el servicio de ${svc.title} para mi negocio. ¿Me contás cómo sería?`
+          `Hola Alexis, me interesa la solución de ${svc.title} para mi negocio. ¿Me contás cómo sería?`
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -79,19 +94,22 @@ export default function ServiciosCatalogo() {
       <div className="section-divider" />
 
       <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
-        Catálogo de servicios
+        Catálogo de soluciones
       </p>
       <h1 className="mt-3 text-[clamp(1.75rem,5vw,3rem)] font-bold leading-tight tracking-[-0.02em] text-foreground">
-        Qué puedo mejorar en tu negocio
+        Soluciones de Ciencia de Datos e IA para tu negocio
       </h1>
-      <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[var(--foreground-2)]">
-        Cuatro formas concretas de trabajar con tus datos. Empezás por la que más te
-        urge y desde ahí escalamos, sin contratar nada que no vayas a usar.
+      <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[var(--foreground-2)]">
+        Ocho soluciones por caso para ordenar tus datos, entender tus números y
+        automatizar lo repetitivo. Cuando hace falta una interfaz propia, los sistemas
+        web aparecen como vehículo para usarla todos los días. Cada ficha explica qué
+        problema resuelve, qué incluye, cómo se mide, para quién es y qué necesito de tu
+        negocio, sin porcentajes prometidos de antemano.
       </p>
 
       <a
         href={whatsappLink(
-          'Hola Alexis, quiero mejorar mi negocio con datos e IA. Te cuento qué necesito:'
+          'Hola Alexis, tengo un problema en mi negocio y quiero ordenar mis datos. Te cuento qué me pasa:'
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -100,7 +118,7 @@ export default function ServiciosCatalogo() {
         Contame tu problema por WhatsApp
       </a>
 
-      {CATEGORIAS.map((category, categoryIndex) => {
+      {CATEGORIAS.map((category) => {
         const services = CATALOGO.filter((svc) => svc.category === category.id).sort(
           (a, b) => a.order - b.order
         );
@@ -114,7 +132,7 @@ export default function ServiciosCatalogo() {
             className="mt-14 scroll-mt-24"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
-              Pilar {categoryIndex + 1}
+              {category.kicker}
             </p>
             <h2
               id={`${category.id}-title`}

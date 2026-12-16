@@ -17,13 +17,13 @@ Reordenar y reescribir el catálogo de servicios para que el eje sean las soluci
 - [MODIFY] `src/lib/structured-data.ts` — actualizar la lista de servicios si referencia los anteriores.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-218-catalogo-servicios-por-solucion`.
-- [ ] Consultar `modern-web-guidance` antes de tocar componentes de catálogo.
-- [ ] Reordenar `services.tsx` con S1–S8 primero y sistemas web como vehículo.
-- [ ] Quitar todo `benefit` o resultado inventado.
-- [ ] Actualizar `ServiciosCatalogo.tsx`, `servicios/page.tsx` y `servicios/[slug]/page.tsx`.
-- [ ] Actualizar datos estructurados.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-218-catalogo-servicios-por-solucion`.
+- [x] Consultar `modern-web-guidance` antes de tocar componentes de catálogo.
+- [x] Reordenar `services.tsx` con S1–S8 primero y sistemas web como vehículo.
+- [x] Quitar todo `benefit` o resultado inventado.
+- [x] Actualizar `ServiciosCatalogo.tsx`, `servicios/page.tsx` y `servicios/[slug]/page.tsx`.
+- [x] Actualizar datos estructurados.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`

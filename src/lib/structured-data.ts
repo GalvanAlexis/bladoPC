@@ -8,7 +8,7 @@ export function personSchema() {
     name: 'Alexis Galván',
     givenName: 'Alexis',
     familyName: 'Galván',
-    description: 'Especialista en Ciencia de Datos, IA y Desarrollo Full-Stack basado en Chascomús, Buenos Aires. Soluciones basadas en evidencia para PyMEs de toda Argentina.',
+    description: 'Técnico Superior en Ciencia de Datos e IA y desarrollador full-stack en Chascomús, Buenos Aires. Soluciones basadas en evidencia para PyMEs de Argentina y Sudamérica hispana.',
     url: SITE_URL,
     sameAs: [
       'https://github.com/GalvanAlexis',
@@ -49,30 +49,70 @@ export function localBusinessSchema() {
     priceRange: '$$',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Servicios de Ciencia de Datos e IA',
+      name: 'Soluciones de Ciencia de Datos e IA',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Análisis de Datos y Tableros de Decisión',
-            description: 'Ordenamiento de datos y tableros claros para controlar ventas, stock y márgenes en PyMEs.',
+            name: 'Diagnóstico de datos del negocio',
+            description: 'Relevamiento de fuentes, calidad de datos y hoja de ruta con un primer piloto recomendado.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Automatizaciones con IA y Software a Medida',
-            description: 'Automatización de reportes, procesos repetitivos e integración de sistemas para negocios.',
+            name: 'Tablero de rentabilidad y ventas',
+            description: 'Base ordenada y tablero simple para ver ventas, costos, margen y evolución por producto.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Ciencia de Datos Aplicada',
-            description: 'Modelos predictivos de demanda, segmentación de clientes y decisiones basadas en evidencia.',
+            name: 'Proyección de demanda y stock',
+            description: 'Pronóstico de demanda con supuestos y margen de error explícitos, y alertas de reposición.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Automatización de tareas repetitivas',
+            description: 'Flujos que cargan datos, generan reportes o clasifican consultas, con revisión humana donde corresponde.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Clientes y seguimiento ordenado',
+            description: 'Base de clientes unificada, indicadores de recompra y flujo de seguimiento.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Diagnóstico y orden de IA en la PyME',
+            description: 'Relevamiento de herramientas de IA, pautas mínimas de uso y un piloto medible.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Sistemas web simples',
+            description: 'Aplicación web o sitio mínimo conectado a los datos reales del negocio, con sistemas web como vehículo.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Capacitación práctica para el equipo',
+            description: 'Talleres con datos reales del negocio para usar planillas, tableros e IA con criterio.',
           },
         },
       ],

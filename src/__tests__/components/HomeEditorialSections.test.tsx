@@ -69,15 +69,19 @@ describe('ServicesSection', () => {
     expect(screen.getAllByText('Entregable')).toHaveLength(8);
     expect(screen.getAllByText('Cómo se mide')).toHaveLength(8);
 
-    expect(
-      screen.getByRole('link', { name: /ver servicio: tablero de rentabilidad y ventas/i })
-    ).toHaveAttribute('href', '/servicios/dashboard');
-    expect(
-      screen.getByRole('link', { name: /ver servicio: proyección de demanda y reposición de stock/i })
-    ).toHaveAttribute('href', '/servicios/prediccion');
-    expect(
-      screen.getByRole('link', { name: /ver servicio: automatización de tareas repetitivas/i })
-    ).toHaveAttribute('href', '/servicios/automations');
+    const expectedLinks: Array<[RegExp, string]> = [
+      [/ver servicio: diagnóstico de datos del negocio/i, '/servicios/diagnostico-datos'],
+      [/ver servicio: tablero de rentabilidad y ventas/i, '/servicios/dashboard'],
+      [/ver servicio: proyección de demanda y reposición de stock/i, '/servicios/prediccion'],
+      [/ver servicio: automatización de tareas repetitivas/i, '/servicios/automations'],
+      [/ver servicio: clientes y seguimiento ordenado/i, '/servicios/seguimiento-clientes'],
+      [/ver servicio: diagnóstico y orden de ia en la pyme/i, '/servicios/diagnostico-ia'],
+      [/ver servicio: sistemas web simples/i, '/servicios/sistemas-web'],
+      [/ver servicio: capacitación práctica para el equipo/i, '/servicios/capacitacion'],
+    ];
+    for (const [name, href] of expectedLinks) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
     expect(
       screen.getByRole('link', { name: /ver catálogo completo/i })
     ).toHaveAttribute('href', '/servicios');

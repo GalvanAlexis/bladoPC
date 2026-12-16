@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const category = findCategory(svc.category);
   const colors = getComplexityColors(svc.complexity);
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hola Alexis, me interesa el servicio de ${svc.title} para mi negocio. ¿Me contás cómo sería?`
+    `Hola Alexis, me interesa la solución de ${svc.title} para mi negocio. Te cuento qué necesito:`
   )}`;
 
   return (
@@ -51,6 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
           {category.title}
+          {svc.solution ? ` · ${svc.solution}` : ''}
         </p>
 
         <div className="mt-3 flex items-start gap-4">
@@ -76,79 +77,99 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           {svc.description}
         </p>
 
-        <div className="mt-5 max-w-[68ch] rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
-            Qué cambia en tu negocio
+        <section aria-labelledby="problema-heading" className="mt-10 max-w-[68ch]">
+          <h2
+            id="problema-heading"
+            className="text-[clamp(1.25rem,3vw,1.6rem)] font-bold tracking-[-0.02em]"
+          >
+            Problema que resuelve
+          </h2>
+          <p className="mt-2 text-base leading-relaxed text-[var(--foreground-2)]">
+            {svc.problem}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-foreground">{svc.benefit}</p>
-        </div>
+        </section>
 
-        <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-muted">
-          Ideal para: {svc.persona}
-        </p>
+        <section aria-labelledby="incluye-heading" className="mt-10 max-w-[68ch]">
+          <h2
+            id="incluye-heading"
+            className="text-[clamp(1.25rem,3vw,1.6rem)] font-bold tracking-[-0.02em]"
+          >
+            Qué incluye
+          </h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {svc.includes.map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="mt-0.5 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M13.3 4.3L6 11.6 2.7 8.3" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-whatsapp mt-6 w-full justify-center sm:w-auto"
-        >
-          Consultar por este servicio
-        </a>
-
-        <h2 className="mt-12 text-[clamp(1.25rem,3vw,1.6rem)] font-bold tracking-[-0.02em]">
-          Cómo trabajamos
-        </h2>
-        <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-muted">
-          Tres pasos, sin reuniones eternas ni términos técnicos.
-        </p>
-
-        <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-          {category.steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <section
+            aria-labelledby="mide-heading"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-5"
+          >
+            <h2
+              id="mide-heading"
+              className="text-base font-semibold text-foreground"
             >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                Paso {index + 1}
-              </span>
-              <h3 className="mt-2 text-base font-semibold text-foreground">{step.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
-                {step.desc}
-              </p>
-            </li>
-          ))}
-        </ol>
+              Cómo se mide
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-2)]">
+              {svc.measure}
+            </p>
+          </section>
 
-        <h2 className="mt-12 text-[clamp(1.25rem,3vw,1.6rem)] font-bold tracking-[-0.02em]">
-          Qué incluye
-        </h2>
-        <ul className="mt-5 grid max-w-[68ch] gap-2 sm:grid-cols-2">
-          {category.deliverables.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="mt-0.5 shrink-0"
-                aria-hidden="true"
-              >
-                <path d="M13.3 4.3L6 11.6 2.7 8.3" />
-              </svg>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+          <section
+            aria-labelledby="persona-heading"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-5"
+          >
+            <h2
+              id="persona-heading"
+              className="text-base font-semibold text-foreground"
+            >
+              Para quién es
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-2)]">
+              {svc.persona}
+            </p>
+          </section>
+
+          <section
+            aria-labelledby="necesita-heading"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-5"
+          >
+            <h2
+              id="necesita-heading"
+              className="text-base font-semibold text-foreground"
+            >
+              Qué necesito de tu negocio
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-2)]">
+              {svc.needs}
+            </p>
+          </section>
+        </div>
 
         <div className="mt-12 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 text-center sm:p-8">
           <h2 className="text-xl font-semibold text-foreground">¿Arrancamos?</h2>
           <p className="mx-auto mt-2 max-w-[48ch] text-sm leading-relaxed text-[var(--foreground-2)]">
-            Contame cómo trabaja hoy tu negocio y te digo si este servicio es el que
+            Contame cómo trabaja hoy tu negocio y te digo si esta solución es la que
             necesitás, sin compromiso.
           </p>
           <a
