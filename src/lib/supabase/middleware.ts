@@ -31,6 +31,13 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  // Si el usuario no está autenticado y quiere entrar a su panel, lo mandamos al login
+  if (!user && request.nextUrl.pathname.startsWith('/mi-panel')) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
+  }
+
   // Si el usuario ya está autenticado y quiere entrar al login, lo mandamos a su panel
   if (user && request.nextUrl.pathname.startsWith('/login')) {
     const url = request.nextUrl.clone()

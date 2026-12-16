@@ -10,7 +10,6 @@
 
 | ID | Título | Estado |
 |---|---|---|
-| [ISS-220](./issues/ISS-220_dashboard-personal-vacio.md) | Dashboard personal vacío (`/mi-panel`) | Abierta |
 | [ISS-221](./issues/ISS-221_prisma-legacy-y-limpieza-documentacion.md) | Prisma legacy y limpieza de documentación | Abierta |
 | [ISS-222](./issues/ISS-222_seo-y-datos-estructurados.md) | SEO y datos estructurados del reenfoque | Abierta |
 | [ISS-223](./issues/ISS-223_qa-visual-y-accesibilidad.md) | QA visual y accesibilidad del reenfoque | Abierta |
@@ -23,6 +22,7 @@ Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 depend
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-220](./issues/ISS-220_dashboard-personal-vacio.md) | Dashboard personal vacío (`/mi-panel`) | 2026-12-16 |
 | [ISS-219](./issues/ISS-219_menu-hamburguesa-iniciar-sesion.md) | Menú hamburguesa con "Iniciar sesión" | 2026-12-16 |
 | [ISS-218](./issues/ISS-218_catalogo-servicios-por-solucion.md) | Catálogo de servicios por solución | 2026-12-16 |
 | [ISS-217](./issues/ISS-217_nueva-landing-problemas-y-soluciones.md) | Nueva landing por problemas y soluciones | 2026-12-16 |
@@ -110,7 +110,7 @@ Orden de dependencias: ISS-214 → ISS-215 → ISS-216; ISS-217 e ISS-218 depend
   ISS-217 Nueva landing por problemas y soluciones (completada 2026-12-16)
   ISS-218 Catálogo de servicios por solución (completada 2026-12-16)
   ISS-219 Menú hamburguesa con "Iniciar sesión" (completada 2026-12-16)
-  ISS-220 Dashboard personal vacío (/mi-panel)
+  ISS-220 Dashboard personal vacío (/mi-panel) (completada 2026-12-16)
   ISS-221 Prisma legacy y limpieza de documentación
   ISS-222 SEO y datos estructurados del reenfoque
   ISS-223 QA visual y accesibilidad del reenfoque
