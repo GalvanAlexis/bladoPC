@@ -15,13 +15,13 @@ Reemplazar la sección "Admin / Panel Admin" del menú lateral por "Iniciar sesi
 - [MODIFY] `src/__tests__/components/Sidebar.test.tsx` — actualizar aserciones a "Iniciar sesión" y destino `/login`.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-219-menu-iniciar-sesion`.
-- [ ] Consultar `modern-web-guidance` antes de modificar navegación.
-- [ ] Reemplazar la sección "Admin" de `Sidebar.tsx` por "Iniciar sesión".
-- [ ] Agregar el acceso "Iniciar sesión" en escritorio en `Navbar.tsx`.
-- [ ] Verificar el funcionamiento accesible del popover del menú móvil.
-- [ ] Actualizar tests de `Sidebar`.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-219-menu-iniciar-sesion`.
+- [x] Consultar `modern-web-guidance` antes de modificar navegación.
+- [x] Reemplazar la sección "Admin" de `Sidebar.tsx` por "Iniciar sesión".
+- [x] Agregar el acceso "Iniciar sesión" en escritorio en `Navbar.tsx`.
+- [x] Verificar el funcionamiento accesible del popover del menú móvil.
+- [x] Actualizar tests de `Sidebar`.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
