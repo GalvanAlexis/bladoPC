@@ -13,20 +13,14 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@hello-pangea/dnd": "^18.0.1",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
-    "bcryptjs": "^3.0.3",
-    "embla-carousel-react": "^8.6.0",
-    "jsonwebtoken": "^9.0.3",
     "next": "16.2.6",
     "pg": "^8.20.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-is": "^19.2.7",
-    "recharts": "^3.9.1"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.3.6",
@@ -35,9 +29,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
-    "@types/bcryptjs": "^2.4.6",
     "@types/jest": "^30.0.0",
-    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
