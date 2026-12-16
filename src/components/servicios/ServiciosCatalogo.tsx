@@ -21,8 +21,8 @@ function ComplexityBadge({ level }: { level: string }) {
 }
 
 function ServiceCard({ svc }: { svc: ServiceItem }) {
-  const detailHref = svc.ejemploUrl ?? (svc.ejemploSlug ? `/ejemplos/${svc.ejemploSlug}` : `/servicios/${svc.id}`);
-  const detailLabel = svc.ejemploUrl || svc.ejemploSlug ? 'Ver ejemplo' : 'Ver detalle';
+  const detailHref = `/servicios/${svc.id}`;
+  const detailLabel = 'Ver detalle';
   const detailClasses =
     'mt-4 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-accent no-underline hover:underline';
 
@@ -45,15 +45,9 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
         <p className="mt-1 text-[15px] leading-relaxed text-foreground">{svc.benefit}</p>
       </div>
 
-      {svc.ejemploUrl ? (
-        <a href={detailHref} target="_blank" rel="noopener noreferrer" className={detailClasses}>
-          {detailLabel} &rarr;
-        </a>
-      ) : (
-        <Link href={detailHref} className={detailClasses}>
-          {detailLabel} &rarr;
-        </Link>
-      )}
+      <Link href={detailHref} className={detailClasses}>
+        {detailLabel} &rarr;
+      </Link>
 
       <a
         href={whatsappLink(
