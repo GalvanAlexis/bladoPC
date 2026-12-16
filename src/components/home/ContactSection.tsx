@@ -2,7 +2,7 @@ import React from 'react';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const WHATSAPP_MESSAGE =
-  'Hola Alexis, quiero contar con tu ayuda para mejorar las decisiones de mi negocio con datos.';
+  'Hola Alexis, te cuento el problema de mi negocio: quiero ordenar mis datos y decidir con evidencia.';
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const GMAIL_COMPOSE =
@@ -51,12 +51,13 @@ export default function ContactSection() {
               Hablemos de tu negocio
             </h2>
             <p className="mt-4 max-w-[54ch] text-base sm:text-lg leading-relaxed text-[var(--foreground-2)]">
-              Un mensaje corto alcanza. Contame qué vendés o qué servicio das y qué
-              decisión te gustaría tomar con más claridad.
+              Un mensaje corto alcanza. Contame qué te cuesta hoy de tu negocio —ventas,
+              stock, caja, horas perdidas— y qué decisión te gustaría tomar con más
+              claridad.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-              Respondo consultas de Chascomús y de todo el país, sin compromiso y sin
-              vueltas técnicas.
+              Respondo consultas de Chascomús y de forma remota en toda Argentina y
+              Sudamérica hispana, sin compromiso y sin vueltas técnicas.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -83,7 +84,7 @@ export default function ContactSection() {
                 {CONTACT_DATA.location}
               </p>
               <p className="mt-1 text-sm text-[var(--muted)]">
-                Presencial en Chascomús · Remoto en toda Argentina
+                Presencial en Chascomús · Remoto en Argentina y Sudamérica hispana
               </p>
             </div>
 
@@ -101,7 +102,7 @@ export default function ContactSection() {
                 {CONTACT_DATA.email}
               </a>
               <p className="text-xs text-[var(--muted)]">
-                Respuesta en menos de 24 horas hábiles
+                Te respondo a la brevedad.
               </p>
             </div>
 

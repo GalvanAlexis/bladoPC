@@ -5,28 +5,33 @@ export interface FAQItem {
 
 export const FAQ_DATA: FAQItem[] = [
   {
-    question: '¿Necesito tener un sistema caro para empezar?',
+    question: '¿Qué necesito tener para empezar?',
     answer:
-      'No. Empezamos con lo que ya tenés: planillas de Excel, el sistema del comercio, tickets o registros en papel. Primero ordenamos esa información y recién después evaluamos si hace falta una herramienta nueva. La idea es que inviertas en decisiones, no en licencias que no vas a usar.',
+      'Lo que ya tenés: planillas de Excel, el sistema del comercio, tickets, registros en papel o mensajes de WhatsApp. Primero ordenamos esa información y recién después evaluamos si hace falta una herramienta nueva. Lo importante es traer tus datos reales, aunque estén desordenados.',
   },
   {
-    question: '¿Y si hoy solo llevo todo en Excel o en un cuaderno?',
+    question: '¿Cuánto tarda?',
     answer:
-      'Sirve igual. Con tus planillas o tus anotaciones puedo armar una base ordenada y un tablero simple para ver qué se vende más y dónde está la ganancia real. Si es un cuaderno, pasamos esos datos a una planilla compartida y desde ahí empezamos a trabajar.',
+      'Depende del punto de partida y del alcance. Un diagnóstico inicial lleva pocos días y un primer tablero o automatización acotada suele quedar funcionando en pocas semanas. En la charla inicial te doy un plazo orientativo según lo que tengas y lo que quieras resolver.',
   },
   {
-    question: '¿Trabajás solo en Chascomús o en todo el país?',
+    question: '¿Cómo se mide el resultado?',
     answer:
-      'Atiendo de forma presencial en Chascomús y de forma remota en toda Argentina. La mayoría de las reuniones y del seguimiento se hacen por WhatsApp o videollamada, así que la distancia no es un problema.',
+      'Antes de empezar acordamos una línea base con los números del negocio: horas de cierre, errores de carga, ventas, stock o clientes inactivos, según el caso. Después comparamos contra esa base. Si una mejora no surge de tus datos reales, no la publico ni te la prometo.',
   },
   {
-    question: '¿Cuánto tiempo lleva ver resultados?',
+    question: '¿Trabajás fuera de Chascomús?',
     answer:
-      'Depende del punto de partida. Un tablero de ventas y costos suele estar funcionando en una o dos semanas. Una automatización más grande puede llevar un poco más. En la primera charla te digo qué se puede resolver rápido y qué conviene planificar.',
+      'Atiendo presencialmente en Chascomús y de forma remota en toda Argentina y Sudamérica hispana. Las reuniones y el seguimiento se hacen por WhatsApp o videollamada, así que la distancia no es un impedimento.',
   },
   {
-    question: '¿Cómo empiezo?',
+    question: '¿Hace falta saber de tecnología?',
     answer:
-      'Escribime por WhatsApp y contame qué te gustaría mejorar en tu negocio. No hace falta que sepas de tecnología ni que tengas todo resuelto: con una charla de quince minutos alcanza para ver si puedo ayudarte y cuál sería el primer paso.',
+      'No. Explico todo sin tecnicismos y armo herramientas simples de usar. La capacitación del equipo está incluida para que la solución no dependa de mí el día a día.',
+  },
+  {
+    question: '¿Qué no hacés?',
+    answer:
+      'No me dedico a gestión de redes sociales, pauta publicitaria ni diseño de marca. Mi foco es ordenar datos, automatizar tareas repetitivas con IA aplicada y armar tableros o sistemas que ayuden a decidir. Si necesitás algo fuera de ese alcance, te lo digo con claridad.',
   },
 ];

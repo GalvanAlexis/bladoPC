@@ -4,10 +4,10 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAppContext } from '@/lib/AppContext';
 
 export const HEADLINE_PHRASES = [
-  'Analizá tus datos.',
-  'Aumentá tus ganancias.',
-  'Disminuí tus costos.',
-  'Dejá el papel y el Excel.',
+  'Ordená los datos de tu negocio y decidí con evidencia.',
+  'Sabé qué producto te deja plata.',
+  'Anticipá tu demanda y reponé stock.',
+  'Automatizá lo repetitivo y usá IA con orden.',
 ] as const;
 
 export const ROTATION_INTERVAL_MS = 4500;
@@ -73,10 +73,10 @@ export default function HeroHeadlineRotator() {
 
   return (
     <div className="mt-4">
-      <div className="min-h-[5.4rem] sm:min-h-[7.2rem] lg:min-h-[8.8rem] flex items-center">
+      <div className="min-h-[6.7rem] sm:min-h-[7rem] lg:min-h-[7.6rem] flex items-center">
         <h1
           aria-live="off"
-          className={`max-w-[16ch] text-[clamp(2.15rem,6.5vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--foreground)] ${
+          className={`max-w-[26ch] text-[clamp(2rem,5.2vw,3.45rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--foreground)] ${
             prefersReduced ? '' : 'transition-[opacity,transform] duration-[240ms] ease-out'
           }`}
           style={{

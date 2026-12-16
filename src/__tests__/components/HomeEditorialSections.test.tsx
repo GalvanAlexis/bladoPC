@@ -1,61 +1,157 @@
 /**
- * Tests para las secciones editoriales del Home (ISS-210):
- * ServicesSection, AboutSection, SkillsSection y FAQSection.
+ * Tests para las secciones editoriales del Home (ISS-217):
+ * ProblemsSection, ServicesSection (soluciones por caso), ProcessSection,
+ * AboutSection y FAQSection.
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import ProblemsSection from '@/components/home/ProblemsSection';
 import ServicesSection from '@/components/home/ServicesSection';
+import ProcessSection from '@/components/home/ProcessSection';
 import AboutSection from '@/components/home/AboutSection';
-import SkillsSection from '@/components/home/SkillsSection';
 import FAQSection from '@/components/home/FAQSection';
+import { FAQ_DATA } from '@/data/faq-data';
+
+describe('ProblemsSection', () => {
+  it('lista los ocho problemas frecuentes traducidos al día a día del dueño sin porcentajes', () => {
+    const { container } = render(<ProblemsSection />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /problemas frecuentes/i })
+    ).toBeInTheDocument();
+    expect(container.querySelectorAll('article')).toHaveLength(8);
+    expect(
+      screen.getByText(/vendo menos que el año pasado/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/cada uno usa chatgpt como quiere/i)
+    ).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/%/);
+  });
+});
 
 describe('ServicesSection', () => {
-  it('renderiza las 3 mejoras numeradas y los 3 pasos de trabajo sin botones WhatsApp duplicados', () => {
-    render(<ServicesSection />);
+  it('presenta las ocho soluciones por caso con problema, solución, entregable y medición', () => {
+    const { container } = render(<ServicesSection />);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: /menos planillas sueltas/i })
+      screen.getByRole('heading', { level: 2, name: /soluciones por caso/i })
+    ).toBeInTheDocument();
+    expect(container.querySelectorAll('article')).toHaveLength(8);
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: /diagnóstico de datos del negocio/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /cómo trabajamos en 3 pasos simples/i })
+      screen.getByRole('heading', { level: 3, name: /tablero de rentabilidad y ventas/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /proyección de demanda y reposición de stock/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /automatización de tareas repetitivas/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /clientes y seguimiento ordenado/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /diagnóstico y orden de ia en la pyme/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /sistemas web simples/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /capacitación práctica para el equipo/i })
+    ).toBeInTheDocument();
+
+    expect(screen.getAllByText('Problema')).toHaveLength(8);
+    expect(screen.getAllByText('Solución')).toHaveLength(8);
+    expect(screen.getAllByText('Entregable')).toHaveLength(8);
+    expect(screen.getAllByText('Cómo se mide')).toHaveLength(8);
+
+    expect(
+      screen.getByRole('link', { name: /ver servicio: tablero de rentabilidad y ventas/i })
+    ).toHaveAttribute('href', '/servicios/dashboard');
+    expect(
+      screen.getByRole('link', { name: /ver servicio: proyección de demanda y reposición de stock/i })
+    ).toHaveAttribute('href', '/servicios/prediccion');
+    expect(
+      screen.getByRole('link', { name: /ver servicio: automatización de tareas repetitivas/i })
+    ).toHaveAttribute('href', '/servicios/automations');
+    expect(
+      screen.getByRole('link', { name: /ver catálogo completo/i })
+    ).toHaveAttribute('href', '/servicios');
+
+    expect(screen.queryByText(/ejemplo real/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /whatsapp/i })).not.toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/%/);
+  });
+});
+
+describe('ProcessSection', () => {
+  it('muestra los cuatro pasos honestos de trabajo', () => {
+    render(<ProcessSection />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /cómo trabajo/i })
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
+    expect(
+      screen.getByRole('heading', { level: 3, name: /charla inicial/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /diagnóstico con línea base/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /implementación/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /medición y ajuste/i })
+    ).toBeInTheDocument();
   });
 });
 
 describe('AboutSection', () => {
-  it('muestra formación en ISFDyT N.º 57 y el propósito sobre Argentina y la humanidad', () => {
-    render(<AboutSection />);
+  it('presenta el título Técnico Superior en Ciencia de Datos e IA y el propósito sobre Argentina y la humanidad', () => {
+    const { container } = render(<AboutSection />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: /trabajo con datos, no con suposiciones/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Técnico Superior en Ciencia de Datos e IA/, { selector: 'strong' })
+    ).toBeInTheDocument();
     expect(screen.getByText(/ISFDyT N\.º 57/i, { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByText(/futuro de argentina y la humanidad/i)).toBeInTheDocument();
-  });
-});
-
-describe('SkillsSection', () => {
-  it('expone las fichas de capacidades y enlaza al catálogo /servicios', () => {
-    render(<SkillsSection />);
-
-    expect(
-      screen.getByRole('heading', { level: 2, name: /qué puedo resolver con lo que sé/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /ver catálogo completo de soluciones/i })
-    ).toHaveAttribute('href', '/servicios');
+    expect(container.textContent).toMatch(/desarrollo software full-stack/i);
   });
 });
 
 describe('FAQSection', () => {
-  it('renderiza las preguntas frecuentes en formato acordeón nativo sin mención a reparación de PC', () => {
+  it('responde las dudas del nuevo enfoque en formato acordeón nativo con datos estructurados', () => {
     const { container } = render(<FAQSection />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: /preguntas frecuentes/i })
     ).toBeInTheDocument();
-    expect(container.querySelectorAll('details').length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('details')).toHaveLength(FAQ_DATA.length);
+
+    const questions = FAQ_DATA.map((item) => item.question);
+    expect(questions).toEqual(
+      expect.arrayContaining([
+        '¿Qué necesito tener para empezar?',
+        '¿Cuánto tarda?',
+        '¿Cómo se mide el resultado?',
+        '¿Trabajás fuera de Chascomús?',
+      ])
+    );
+
+    for (const question of questions) {
+      expect(screen.getByText(question)).toBeInTheDocument();
+    }
+
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeTruthy();
     expect(container.textContent?.toLowerCase()).not.toMatch(/reparaci[oó]n de pc/);
+    expect(container.textContent).not.toMatch(/%/);
   });
 });

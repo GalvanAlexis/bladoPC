@@ -8,9 +8,10 @@ import ContactSection from '@/components/home/ContactSection';
 import FAQSection from '@/components/home/FAQSection';
 import RevealObserver from '@/components/home/RevealObserver';
 
+const ProblemsSection = dynamic(() => import('@/components/home/ProblemsSection'));
 const ServicesSection = dynamic(() => import('@/components/home/ServicesSection'));
+const ProcessSection = dynamic(() => import('@/components/home/ProcessSection'));
 const AboutSection = dynamic(() => import('@/components/home/AboutSection'));
-const SkillsSection = dynamic(() => import('@/components/home/SkillsSection'));
 
 export default function HomeLayout() {
   return (
@@ -36,16 +37,20 @@ export default function HomeLayout() {
       >
         <HeroSection />
 
+        <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
+          <ProblemsSection />
+        </Suspense>
+
         <Suspense fallback={<div style={{ minHeight: '480px' }} />}>
           <ServicesSection />
         </Suspense>
 
-        <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
-          <AboutSection />
+        <Suspense fallback={<div style={{ minHeight: '320px' }} />}>
+          <ProcessSection />
         </Suspense>
 
         <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
-          <SkillsSection />
+          <AboutSection />
         </Suspense>
 
         <FAQSection />
