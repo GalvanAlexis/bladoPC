@@ -4,7 +4,7 @@ import ServiciosCatalogo from '@/components/servicios/ServiciosCatalogo';
 export const metadata = {
   title: 'Servicios — Ciencia de Datos e IA para PyMEs',
   description:
-    'Análisis de datos, tableros de decisión, automatización con IA, modelos predictivos y sistemas web a medida para PyMEs de Chascomús y toda Argentina.',
+    'Soluciones de Ciencia de Datos e IA para ordenar datos, armar tableros, proyectar demanda, automatizar tareas, ordenar clientes y usar IA con criterio. Sistemas web como vehículo. Chascomús y remoto en Argentina y Sudamérica hispana.',
 };
 
 export default function ServiciosPage() {

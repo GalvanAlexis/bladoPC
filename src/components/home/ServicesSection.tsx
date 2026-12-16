@@ -22,7 +22,7 @@ const SOLUTIONS: Solution[] = [
       'Informe de diagnóstico de 2 a 4 páginas, matriz de oportunidades y propuesta de un primer piloto acotado.',
     measure:
       'Cantidad de fuentes relevadas, problemas de calidad documentados y decisiones tomadas a partir del informe.',
-    href: '/servicios',
+    href: '/servicios/diagnostico-datos',
   },
   {
     code: 'S2',
@@ -71,7 +71,7 @@ const SOLUTIONS: Solution[] = [
       'Base de clientes unificada, tablero de clientes y flujo de seguimiento.',
     measure:
       'Clientes inactivos identificados, contactos recuperados y cambios en la frecuencia de recompra contra la línea base, luego de 60 a 90 días.',
-    href: '/servicios',
+    href: '/servicios/seguimiento-clientes',
   },
   {
     code: 'S6',
@@ -84,7 +84,7 @@ const SOLUTIONS: Solution[] = [
       'Informe de diagnóstico de IA, política mínima de uso de una página y piloto implementado.',
     measure:
       'Impacto del piloto contra la línea base, adopción de las pautas por el equipo y tiempo ahorrado en tareas concretas.',
-    href: '/servicios',
+    href: '/servicios/diagnostico-ia',
   },
   {
     code: 'S7',
@@ -97,7 +97,7 @@ const SOLUTIONS: Solution[] = [
       'Aplicación web o sitio con panel de métricas conectado a los datos reales.',
     measure:
       'Uso real de la herramienta (visitas, consultas o pedidos registrados) con analítica propia, sin porcentajes prometidos de antemano.',
-    href: '/servicios',
+    href: '/servicios/sistemas-web',
   },
   {
     code: 'S8',
@@ -109,7 +109,7 @@ const SOLUTIONS: Solution[] = [
       'Taller, guía de una página y ejercicios armados con datos propios.',
     measure:
       'Tareas y herramientas adoptadas por el equipo después del taller, medidas en el uso cotidiano.',
-    href: '/servicios',
+    href: '/servicios/capacitacion',
   },
 ];
 
