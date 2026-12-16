@@ -61,6 +61,14 @@ describe('Sidebar — navegación sin Chat IA', () => {
     await userEvent.click(screen.getByText('Catálogo de Servicios'));
     expect(mockPush).toHaveBeenCalledWith('/servicios');
   });
+
+  it('muestra "Iniciar sesión" en lugar de "Panel Admin" y navega a /login', async () => {
+    renderSidebar();
+    expect(screen.queryByText(/panel admin/i)).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+    expect(mockPush).toHaveBeenCalledWith('/login');
+  });
 });
 
 describe('Sidebar — toggles de preferencias', () => {

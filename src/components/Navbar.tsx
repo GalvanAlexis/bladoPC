@@ -48,6 +48,7 @@ export default function Navbar() {
           <button
             type="button"
             popoverTarget="mobile-menu"
+            popoverTargetAction="toggle"
             aria-label="Abrir menú de navegación"
             aria-controls="mobile-menu"
             className="md:hidden inline-flex items-center gap-2 px-3 rounded-lg border text-sm font-semibold cursor-pointer"
@@ -83,6 +84,7 @@ export default function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 className="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
                 style={{
                   minHeight: '44px',
@@ -112,6 +114,18 @@ export default function Navbar() {
               Inicio
             </button>
           )}
+
+          <Link
+            href="/login"
+            aria-current={pathname === '/login' ? 'page' : undefined}
+            className="hidden md:inline-flex items-center px-3 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
+            style={{
+              minHeight: '44px',
+              color: pathname === '/login' ? 'var(--accent)' : 'var(--foreground-2)',
+            }}
+          >
+            Iniciar sesión
+          </Link>
 
           <button
             type="button"

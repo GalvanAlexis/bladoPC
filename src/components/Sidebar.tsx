@@ -11,9 +11,10 @@ import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const HOME_SECTIONS = [
   { id: 'hero', label: 'Inicio' },
-  { id: 'servicios', label: 'Qué mejoro en tu negocio' },
-  { id: 'about', label: 'Sobre mí y visión' },
-  { id: 'skills', label: 'Capacidades' },
+  { id: 'problemas', label: 'Problemas frecuentes' },
+  { id: 'servicios', label: 'Soluciones por caso' },
+  { id: 'como-trabajo', label: 'Cómo trabajo' },
+  { id: 'about', label: 'Sobre mí' },
   { id: 'faq', label: 'Preguntas frecuentes' },
   { id: 'contacto', label: 'Contacto' },
 ];
@@ -179,8 +180,11 @@ export default function Sidebar() {
           ))}
         </section>
 
-        {/* Admin */}
+        {/* Cuenta */}
         <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
+          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
+            Tu cuenta
+          </p>
           <button
             type="button"
             onClick={() => {
@@ -195,14 +199,15 @@ export default function Sidebar() {
               minHeight: '48px',
               textAlign: 'left',
               padding: '10px 20px',
-              fontSize: '15px',
-              color: 'var(--foreground-2)',
+              fontSize: '16px',
+              fontWeight: 500,
+              color: 'var(--foreground)',
               background: 'transparent',
               border: 'none',
               cursor: 'pointer',
             }}
           >
-            Panel Admin
+            Iniciar sesión
           </button>
         </section>
 
