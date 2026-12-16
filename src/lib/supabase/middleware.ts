@@ -31,17 +31,10 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Proteger la ruta /admin
-  if (!user && request.nextUrl.pathname.startsWith('/admin')) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/login'
-    return NextResponse.redirect(url)
-  }
-
-  // Si el usuario ya está autenticado y quiere entrar al login, lo mandamos al dashboard
+  // Si el usuario ya está autenticado y quiere entrar al login, lo mandamos a su panel
   if (user && request.nextUrl.pathname.startsWith('/login')) {
     const url = request.nextUrl.clone()
-    url.pathname = '/admin'
+    url.pathname = '/mi-panel'
     return NextResponse.redirect(url)
   }
 

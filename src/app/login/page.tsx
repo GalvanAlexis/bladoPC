@@ -26,7 +26,7 @@ export default function LoginPage() {
       setError(error.message)
       setLoading(false)
     } else {
-      router.push('/admin')
+      router.push('/mi-panel')
       router.refresh()
     }
   }
@@ -35,8 +35,8 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] p-4">
       <div className="w-full max-w-md bg-[#111] border border-white/10 rounded-xl p-8 shadow-2xl">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-white mb-2">Panel de Administración</h1>
-          <p className="text-white/60">Inicia sesión para continuar</p>
+          <h1 className="text-2xl font-bold text-white mb-2">Iniciar sesión</h1>
+          <p className="text-white/60">Ingresá para ver tu panel personal</p>
         </div>
         
         <form onSubmit={handleLogin} className="space-y-4">
@@ -48,7 +48,7 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full px-4 py-2 bg-black border border-white/10 rounded-lg focus:outline-none focus:border-white/30 text-white transition-colors"
-              placeholder="admin@ejemplo.com"
+              placeholder="tu@correo.com"
             />
           </div>
           

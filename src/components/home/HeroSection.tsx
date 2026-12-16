@@ -1,5 +1,4 @@
 import React from 'react';
-import DataDecisionPreview from '@/components/home/DataDecisionPreview';
 import HeroHeadlineRotator from '@/components/home/HeroHeadlineRotator';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
@@ -12,8 +11,7 @@ export default function HeroSection() {
   return (
     <section id="hero" className="notebook-grid relative overflow-hidden">
       <div className="section-container py-12 sm:py-16 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="hero-stagger lg:col-span-6">
+        <div className="hero-stagger max-w-[68ch]">
             <p className="font-mono-tabular text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
               Ciencia de Datos · IA aplicada · Chascomús y toda Argentina
             </p>
@@ -52,11 +50,6 @@ export default function HeroSection() {
                 Ver qué puedo mejorar en tu negocio
               </a>
             </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <DataDecisionPreview />
-          </div>
         </div>
       </div>
     </section>

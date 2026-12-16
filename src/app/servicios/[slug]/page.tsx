@@ -32,7 +32,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   const category = findCategory(svc.category);
   const colors = getComplexityColors(svc.complexity);
-  const example = svc.examples?.[0];
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hola Alexis, me interesa el servicio de ${svc.title} para mi negocio. ¿Me contás cómo sería?`
   )}`;
@@ -96,33 +95,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         >
           Consultar por este servicio
         </a>
-
-        {example && (
-          <div className="mt-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
-              Ejemplo real
-            </p>
-            <h2 className="mt-2 text-xl font-semibold text-foreground">{example.title}</h2>
-            <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-[var(--foreground-2)]">
-              {example.desc}
-            </p>
-            <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
-                Resultado
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground">{example.benefit}</p>
-            </div>
-            {(svc.ejemploSlug || svc.ejemploUrl) && (
-              <a
-                href={svc.ejemploUrl ?? `/ejemplos/${svc.ejemploSlug}`}
-                {...(svc.ejemploUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent no-underline hover:underline"
-              >
-                Ver el ejemplo completo &rarr;
-              </a>
-            )}
-          </div>
-        )}
 
         <h2 className="mt-12 text-[clamp(1.25rem,3vw,1.6rem)] font-bold tracking-[-0.02em]">
           Cómo trabajamos

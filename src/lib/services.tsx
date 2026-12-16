@@ -1,11 +1,5 @@
 import React from 'react';
 
-export interface ServiceExample {
-  title: string;
-  desc: string;
-  benefit: string;
-}
-
 export type ServiceCategoryId = 'datos' | 'automatizacion' | 'prediccion' | 'sistemas';
 
 export interface ServiceCategory {
@@ -27,9 +21,6 @@ export interface ServiceItem {
   benefit: string;
   persona: string;
   complexity: 'simple' | 'media' | 'compleja';
-  examples?: ServiceExample[];
-  ejemploSlug?: string;
-  ejemploUrl?: string;
 }
 
 export const CATEGORIAS: ServiceCategory[] = [
@@ -172,7 +163,6 @@ export const CATALOGO: ServiceItem[] = [
       'Dejás de armar reportes a mano y ves la ganancia real por producto en una sola pantalla.',
     persona: 'Dueños y encargados de comercios y PyMEs que hoy deciden con planillas sueltas.',
     complexity: 'media',
-    ejemploSlug: 'dashboard',
   },
   {
     id: 'automations',
@@ -190,7 +180,6 @@ export const CATALOGO: ServiceItem[] = [
       'Cada automatización se mide en horas recuperadas por semana y en errores de carga que dejan de existir.',
     persona: 'PyMEs con tareas manuales repetitivas en administración, ventas o atención al cliente.',
     complexity: 'media',
-    ejemploSlug: 'automations',
   },
   {
     id: 'prediccion',
@@ -223,15 +212,7 @@ export const CATALOGO: ServiceItem[] = [
       'Una sola página enfocada en un objetivo: presentar un producto, recibir consultas o promocionar un lanzamiento. Rápida, clara y pensada para el celular.',
     benefit: 'Concentra la atención en una acción concreta y evita que el visitante se pierda.',
     persona: 'Emprendedores, comercios locales y lanzamientos que necesitan presencia rápida.',
-    complexity: 'simple',
-    ejemploSlug: 'landing',
-    examples: [
-      {
-        title: 'Lumina — Serum facial natural',
-        desc: 'Landing de producto con secciones de ingredientes, testimonios, preguntas frecuentes y compra integrada con Mercado Pago.',
-        benefit: '12% de conversión y 340 unidades vendidas en el primer mes.',
-      },
-    ],
+    complexity: 'simple'
   },
   {
     id: 'corporativa',
@@ -247,15 +228,7 @@ export const CATALOGO: ServiceItem[] = [
       'Sitio de varias secciones con servicios, equipo, casos y contacto. Transmite respaldo y responde las dudas típicas antes de la primera llamada.',
     benefit: 'Genera confianza en quien te busca por primera vez y filtra consultas que no encajan.',
     persona: 'Empresas, estudios profesionales, consultoras y organizaciones.',
-    complexity: 'simple',
-    ejemploSlug: 'contable',
-    examples: [
-      {
-        title: 'M&A — Estudio contable',
-        desc: 'Sitio institucional con servicios detallados, presentación del equipo, recursos y formulario de contacto.',
-        benefit: 'Más de 40 consultas en el primer mes y posicionamiento para búsquedas locales.',
-      },
-    ],
+    complexity: 'simple'
   },
   {
     id: 'blog',
@@ -271,15 +244,7 @@ export const CATALOGO: ServiceItem[] = [
       'Panel para publicar artículos, novedades o guías sin depender de un técnico. Categorías, búsqueda y estructura preparada para buscadores.',
     benefit: 'Mantenés el sitio actualizado y ganás visitas orgánicas con contenido propio.',
     persona: 'Creadores de contenido, medios, marcas personales y negocios que educan a su cliente.',
-    complexity: 'simple',
-    ejemploSlug: 'blog',
-    examples: [
-      {
-        title: 'Vortex Magazine — Medio digital',
-        desc: 'Revista digital con portada curada, lectura con progreso, categorías, búsqueda y panel de administración.',
-        benefit: 'Demuestra publicación, categorización y gestión de contenido sin conocimientos técnicos.',
-      },
-    ],
+    complexity: 'simple'
   },
   {
     id: 'ecommerce',
@@ -295,15 +260,7 @@ export const CATALOGO: ServiceItem[] = [
       'Catálogo, carrito, cobros, stock y pedidos en un solo lugar. Se conecta con los medios de pago que ya usás y avisa cuando queda poco stock.',
     benefit: 'Vendés sin depender del horario del local y ves qué producto deja margen real.',
     persona: 'Comercios, marcas y distribuidores que quieren sumar venta online.',
-    complexity: 'media',
-    ejemploSlug: 'delivery',
-    examples: [
-      {
-        title: 'Sabor Express — Delivery de comida',
-        desc: 'Pedidos por categoría, carrito, checkout y panel de administración con ventas y estado de cada pedido.',
-        benefit: 'Muestra el circuito completo de compra y la gestión diaria del negocio.',
-      },
-    ],
+    complexity: 'media'
   },
   {
     id: 'pwa',
@@ -320,7 +277,6 @@ export const CATALOGO: ServiceItem[] = [
     benefit: 'Tu cliente vuelve a abrirla desde el inicio del teléfono, sin descargar nada pesado.',
     persona: 'Negocios con uso intensivo del celular: pedidos, turnos, catálogos, fidelización.',
     complexity: 'media',
-    ejemploSlug: 'pwa',
   },
   {
     id: 'portal',
@@ -337,7 +293,6 @@ export const CATALOGO: ServiceItem[] = [
     benefit: 'Menos llamados y mensajes pidiendo información que ya existe, y todo queda registrado.',
     persona: 'Empresas con equipos, instituciones educativas, clubes y organizaciones.',
     complexity: 'media',
-    ejemploUrl: 'https://bts-arg.vercel.app/',
   },
   {
     id: 'webapp',
@@ -354,7 +309,6 @@ export const CATALOGO: ServiceItem[] = [
     benefit: 'Resuelve una tarea específica mejor que una planilla, sin instalar software pesado.',
     persona: 'Negocios con operaciones en tiempo real y equipos que necesitan una herramienta propia.',
     complexity: 'media',
-    ejemploSlug: 'webapp',
   },
   {
     id: 'marketplace',
@@ -371,7 +325,6 @@ export const CATALOGO: ServiceItem[] = [
     benefit: 'Reúne la oferta local y facilita que el cliente encuentre y compare opciones.',
     persona: 'Redes de servicios, clasificados, comunidades y hubs locales.',
     complexity: 'compleja',
-    ejemploUrl: 'https://profesional-a-domicilio.vercel.app/',
   },
   {
     id: 'elearning',
@@ -388,7 +341,6 @@ export const CATALOGO: ServiceItem[] = [
     benefit: 'Escalás la enseñanza sin sumar tareas administrativas por cada alumno nuevo.',
     persona: 'Academias, instructores y empresas de capacitación.',
     complexity: 'compleja',
-    ejemploSlug: 'elearning',
   },
   {
     id: 'erp',
@@ -434,7 +386,7 @@ export function findCategory(id: ServiceCategoryId): ServiceCategory {
 
 /** Servicios que tienen página propia en `/servicios/[slug]`. */
 export function getCatalogPages(): ServiceItem[] {
-  return CATALOGO.filter((svc) => svc.id !== 'dashboard' && svc.id !== 'automations');
+  return CATALOGO;
 }
 
 export function getComplexityLabel(level: string): string {

@@ -36,14 +36,14 @@ Eliminar definitivamente del repositorio los 9 demos de negocios ficticios, el c
 - [MODIFY] `src/__tests__/components/Sidebar.test.tsx` — mantener los tests coherentes con la sección de acceso (el texto final "Iniciar sesión" se define en ISS-219).
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-215-eliminacion-obsoletos`.
-- [ ] Verificar con búsqueda global que no queden imports a los archivos eliminados.
-- [ ] Borrar los archivos y carpetas listados en "Archivos a Eliminar".
-- [ ] Limpiar `sitemap.ts`, `services.tsx`, `ServiciosCatalogo.tsx` y `servicios/[slug]/page.tsx`.
-- [ ] Limpiar `HeroSection.tsx` y `HomeLayout.tsx` de referencias a componentes retirados.
-- [ ] Actualizar `middleware.ts` y `login/page.tsx` para redirigir a `/mi-panel`.
-- [ ] Actualizar tests afectados.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-215-eliminacion-obsoletos`.
+- [x] Verificar con búsqueda global que no queden imports a los archivos eliminados.
+- [x] Borrar los archivos y carpetas listados en "Archivos a Eliminar".
+- [x] Limpiar `sitemap.ts`, `services.tsx`, `ServiciosCatalogo.tsx` y `servicios/[slug]/page.tsx`.
+- [x] Limpiar `HeroSection.tsx` y `HomeLayout.tsx` de referencias a componentes retirados.
+- [x] Actualizar `middleware.ts` y `login/page.tsx` para redirigir a `/mi-panel`.
+- [x] Actualizar tests afectados.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
