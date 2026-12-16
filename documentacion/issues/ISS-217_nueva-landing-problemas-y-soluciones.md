@@ -32,17 +32,17 @@ Reescribir el contenido del home para hablar de problemáticas concretas de empr
 - [MODIFY] `src/__tests__/components/HomeEditorialSections.test.tsx` y `HeroSection.test.tsx`
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-217-landing-problemas-soluciones`.
-- [ ] Consultar `modern-web-guidance` antes de escribir componentes frontend.
-- [ ] Reescribir Hero y HeroHeadlineRotator con foco en el problema.
-- [ ] Crear la sección "Problemas frecuentes" con P1–P8 traducidas.
-- [ ] Reescribir "Soluciones por caso" con S1–S8.
-- [ ] Crear la sección "Cómo trabajo" con los 4 pasos.
-- [ ] Actualizar AboutSection con el título Técnico Superior en Ciencia de Datos e IA.
-- [ ] Actualizar FAQ, faq-data y ContactSection.
-- [ ] Revisar textos para eliminar cualquier porcentaje o métrica inventada.
-- [ ] Actualizar tests de home.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-217-landing-problemas-soluciones`.
+- [x] Consultar `modern-web-guidance` antes de escribir componentes frontend.
+- [x] Reescribir Hero y HeroHeadlineRotator con foco en el problema.
+- [x] Crear la sección "Problemas frecuentes" con P1–P8 traducidas.
+- [x] Reescribir "Soluciones por caso" con S1–S8.
+- [x] Crear la sección "Cómo trabajo" con los 4 pasos.
+- [x] Actualizar AboutSection con el título Técnico Superior en Ciencia de Datos e IA.
+- [x] Actualizar FAQ, faq-data y ContactSection.
+- [x] Revisar textos para eliminar cualquier porcentaje o métrica inventada.
+- [x] Actualizar tests de home.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`

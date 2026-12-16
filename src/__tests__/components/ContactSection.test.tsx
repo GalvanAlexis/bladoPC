@@ -24,6 +24,17 @@ describe('ContactSection', () => {
     expect(link.getAttribute('href')).toContain(`https://wa.me/${WHATSAPP_NUMBER}`);
   });
 
+  it('precarga un mensaje orientado a un problema del negocio', () => {
+    render(<ContactSection />);
+
+    const link = screen.getByRole('link', { name: /contame tu problema por whatsapp/i });
+    const href = link.getAttribute('href') ?? '';
+    const message = new URL(href).searchParams.get('text') ?? '';
+
+    expect(message).toMatch(/problema/i);
+    expect(message).toMatch(/negocio/i);
+  });
+
   it('enlaza al correo con el destinatario correcto', () => {
     render(<ContactSection />);
 

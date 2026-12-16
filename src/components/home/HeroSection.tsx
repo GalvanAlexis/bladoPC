@@ -3,7 +3,7 @@ import HeroHeadlineRotator from '@/components/home/HeroHeadlineRotator';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const WHATSAPP_MESSAGE =
-  'Hola Alexis, te cuento mi problema: quiero tomar mejores decisiones en mi negocio con datos e IA.';
+  'Hola Alexis, te cuento mi problema: quiero ordenar los datos de mi negocio y decidir con evidencia.';
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
@@ -13,18 +13,19 @@ export default function HeroSection() {
       <div className="section-container py-12 sm:py-16 lg:py-20">
         <div className="hero-stagger max-w-[68ch]">
             <p className="font-mono-tabular text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-              Ciencia de Datos · IA aplicada · Chascomús y toda Argentina
+              Ciencia de Datos · IA aplicada · Chascomús y remoto
             </p>
 
             <HeroHeadlineRotator />
 
             <p className="mt-4 max-w-[54ch] text-[clamp(1.1rem,2.4vw,1.3rem)] font-semibold leading-snug text-[var(--foreground)]">
-              Ciencia de Datos aplicada a tu negocio
+              Técnico Superior en Ciencia de Datos e IA
             </p>
 
-            <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--foreground-2)]">
-              Sin soluciones genéricas: cada caso requiere atención particular para
-              ordenar tus datos, armar tableros simples y automatizar tareas.
+            <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-[var(--foreground-2)]">
+              Ayudo a PyMEs, comercios y emprendedores a ordenar sus datos, automatizar
+              tareas repetitivas y usar IA con orden. Atiendo presencialmente en
+              Chascomús y de forma remota en toda Argentina y Sudamérica hispana.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -47,7 +48,7 @@ export default function HeroSection() {
               </a>
 
               <a href="#servicios" className="btn-secondary w-full sm:w-auto">
-                Ver qué puedo mejorar en tu negocio
+                Ver soluciones
               </a>
             </div>
         </div>

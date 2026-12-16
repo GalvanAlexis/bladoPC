@@ -31,10 +31,10 @@ export default function AboutSection() {
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-[var(--foreground-2)]">
-              Estudio la <strong>Tecnicatura Superior en Ciencia de Datos e IA</strong> en el
-              ISFDyT N.º 57: segundo año aprobado y último año en curso. En paralelo
-              desarrollo software en producción, con experiencia real en sistemas web,
-              automatizaciones y análisis de datos.
+              Soy{' '}
+              <strong>Técnico Superior en Ciencia de Datos e IA</strong> (ISFDyT N.º 57,
+              Chascomús). Además desarrollo software full-stack, una base que uso para
+              entregar sistemas simples que funcionan todos los días.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -83,9 +83,9 @@ export default function AboutSection() {
                 que ocurre en tus propios números.
               </p>
               <p className="text-[var(--muted)]">
-                Atiendo presencialmente en Chascomús y de forma remota en todo el país:
-                primero entendemos tu negocio, después construimos la solución más simple
-                que te genere resultados.
+                Atiendo presencialmente en Chascomús y de forma remota en toda Argentina y
+                Sudamérica hispana: primero entendemos tu negocio, después construimos la
+                solución más simple que te genere resultados.
               </p>
             </div>
           </div>

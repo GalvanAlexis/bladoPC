@@ -19,17 +19,22 @@ describe('HeroSection', () => {
     window.matchMedia = originalMatchMedia;
   });
 
-  it('renderiza el titular inicial, subtítulo, descripción y CTA secundario', () => {
+  it('renderiza el titular inicial orientado al problema, el rol, la descripción y el CTA secundario', () => {
     render(<HeroSection />);
 
+    expect(HEADLINE_PHRASES[0]).toBe(
+      'Ordená los datos de tu negocio y decidí con evidencia.'
+    );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       HEADLINE_PHRASES[0]
     );
-    expect(screen.getByText('Ciencia de Datos aplicada a tu negocio')).toBeInTheDocument();
-    expect(screen.getByText(/sin soluciones genéricas/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /ver qué puedo mejorar en tu negocio/i })
-    ).toHaveAttribute('href', '#servicios');
+    expect(screen.getByText('Técnico Superior en Ciencia de Datos e IA')).toBeInTheDocument();
+    expect(screen.getByText(/ordenar sus datos/i)).toBeInTheDocument();
+    expect(screen.getByText(/Chascomús y de forma remota/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /ver soluciones/i })).toHaveAttribute(
+      'href',
+      '#servicios'
+    );
   });
 
   it('rota por las 4 frases sin quedar bloqueado por hover o focus en el bloque', () => {

@@ -36,7 +36,7 @@ export default function FAQSection() {
               Preguntas frecuentes
             </h2>
             <p className="reveal mt-3 text-base leading-relaxed text-[var(--foreground-2)]">
-              Dudas habituales antes de empezar a ordenar los datos de un comercio o PyME.
+              Dudas habituales antes de ordenar los datos de tu negocio o PyME.
             </p>
           </div>
 
