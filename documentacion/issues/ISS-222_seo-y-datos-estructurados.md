@@ -8,20 +8,21 @@ Actualizar metadatos, sitemap, datos estructurados, Open Graph y robots para que
 - `sitemap.ts` puede conservar referencias a `/ejemplos/*` si ISS-215 no las quitó completas.
 - `structured-data.ts` debe listar los servicios vigentes sin URLs retiradas.
 
-## Archivos a Modificar
-- [MODIFY] `src/app/layout.tsx` — metadatos globales, Open Graph y descripción.
-- [MODIFY] `src/app/page.tsx` — metadatos del home si aplica.
-- [MODIFY] `src/app/sitemap.ts` — URLs vigentes únicamente.
-- [MODIFY] `src/lib/structured-data.ts` — `Person` y `Service` alineados al nuevo catálogo.
-- [MODIFY] `src/app/robots.ts` — verificar reglas vigentes.
+## Archivos a Modificar / Crear
+- [MODIFY] `src/app/layout.tsx` — metadatos globales, Open Graph, Twitter y keywords alineados.
+- [MODIFY] `src/app/page.tsx` — metadatos del home con `title.absolute` para evitar duplicación de sufijo.
+- [MODIFY] `src/app/sitemap.ts` — URLs vigentes únicamente con prioridad diferenciada para S1–S8.
+- [MODIFY] `src/lib/structured-data.ts` — `Person` (`Técnico Superior en Ciencia de Datos e IA`, `ISFDyT N.º 57`) y `ProfessionalService` derivados de `CATALOGO`.
+- [MODIFY] `src/app/robots.ts` — bloqueo explícito de `/api/` y `/mi-panel/`.
+- [CREATE] `src/__tests__/lib/seo.test.ts` — verificación de `sitemap`, `robots` y JSON-LD.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-222-seo-datos-estructurados`.
-- [ ] Revisar metadatos actuales de `layout.tsx` y `page.tsx`.
-- [ ] Actualizar `sitemap.ts` sin URLs muertas.
-- [ ] Actualizar `structured-data.ts` con el catálogo vigente.
-- [ ] Verificar `robots.ts` y Open Graph.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-222-seo-datos-estructurados`.
+- [x] Revisar metadatos actuales de `layout.tsx` y `page.tsx`.
+- [x] Actualizar `sitemap.ts` sin URLs muertas.
+- [x] Actualizar `structured-data.ts` con el catálogo vigente.
+- [x] Verificar `robots.ts` y Open Graph.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`

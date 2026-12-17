@@ -3,19 +3,24 @@ import AppShell from '@/components/AppShell';
 import HomeLayout from '@/components/home/HomeLayout';
 
 export const metadata: Metadata = {
-  title: 'BladoPC | Ciencia de Datos e IA para PyMEs',
+  title: {
+    absolute: 'BladoPC | Problemas reales de tu PyME, resueltos con datos e IA',
+  },
   description:
-    'BladoPC - Alexis Galván. Análisis de datos, tableros de control y automatizaciones con IA para PyMEs y comercios de Chascomús y toda Argentina.',
+    'Alexis Galván, Técnico Superior en Ciencia de Datos e IA. Ordenamos los datos de tu negocio, armamos tableros claros, automatizamos tareas y aplicamos IA con criterio en Chascomús, Argentina y Sudamérica hispana.',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'BladoPC | Ciencia de Datos e IA para PyMEs',
+    title: 'BladoPC | Problemas reales de tu PyME, resueltos con datos e IA',
     description:
-      'Decisiones basadas en datos reales, tableros simples y automatizaciones con IA para PyMEs en Chascomús y toda Argentina.',
+      'Problemas reales de tu PyME, resueltos con datos e IA: diagnóstico, tableros de rentabilidad, demanda, automatizaciones y sistemas simples.',
     url: 'https://bladopc.vercel.app',
   },
   twitter: {
-    title: 'BladoPC | Ciencia de Datos e IA para PyMEs',
+    title: 'BladoPC | Problemas reales de tu PyME, resueltos con datos e IA',
     description:
-      'Decisiones basadas en datos reales, tableros simples y automatizaciones con IA para PyMEs en Chascomús y toda Argentina.',
+      'Alexis Galván, Técnico Superior en Ciencia de Datos e IA. Soluciones con evidencia para PyMEs en Chascomús, Argentina y Sudamérica hispana.',
   },
 };
 

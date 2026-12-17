@@ -10,7 +10,6 @@
 
 | ID | Título | Estado |
 |---|---|---|
-| [ISS-222](./issues/ISS-222_seo-y-datos-estructurados.md) | SEO y datos estructurados del reenfoque | Abierta |
 | [ISS-223](./issues/ISS-223_qa-visual-y-accesibilidad.md) | QA visual y accesibilidad del reenfoque | Abierta |
 
 Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen de ISS-215; ISS-219 depende de ISS-215; ISS-220 depende de ISS-219; ISS-221 depende de ISS-218; ISS-222 depende de ISS-217 e ISS-218; ISS-223 cierra sobre ISS-217 a ISS-222.
@@ -23,6 +22,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-222](./issues/ISS-222_seo-y-datos-estructurados.md) | SEO y datos estructurados del reenfoque | 2026-12-16 |
 | [ISS-221](./issues/ISS-221_prisma-legacy-y-limpieza-documentacion.md) | Prisma legacy y limpieza de documentación | 2026-12-16 |
 | [ISS-220](./issues/ISS-220_dashboard-personal-vacio.md) | Dashboard personal vacío (`/mi-panel`) | 2026-12-16 |
 | [ISS-219](./issues/ISS-219_menu-hamburguesa-iniciar-sesion.md) | Menú hamburguesa con "Iniciar sesión" | 2026-12-16 |
@@ -89,6 +89,6 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
   ISS-219 Menú hamburguesa con "Iniciar sesión" (completada 2026-12-16)
   ISS-220 Dashboard personal vacío (/mi-panel) (completada 2026-12-16)
   ISS-221 Prisma legacy y limpieza de documentación (completada 2026-12-16)
-  ISS-222 SEO y datos estructurados del reenfoque
+  ISS-222 SEO y datos estructurados del reenfoque (completada 2026-12-16)
   ISS-223 QA visual y accesibilidad del reenfoque
 ```
