@@ -26,13 +26,13 @@ Quitar los modelos `ChatSession` y `Message` de `prisma/schema.prisma`, revisar 
 - [MODIFY] `Readme.md` — revisar y corregir si menciona dependencias o rutas retiradas.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-221-prisma-legacy-y-documentacion`.
-- [ ] Leer `.agents/skills/supabase/SKILL.md` antes de tocar el esquema.
-- [ ] Quitar `ChatSession` y `Message` de `prisma/schema.prisma` y regenerar el cliente.
-- [ ] Revisar `prisma/migration_add_pageview.sql` y decidir su destino con el skill.
-- [ ] Eliminar los archivos de documentación listados.
-- [ ] Actualizar `README.md`, `arquitectura.md`, `ISSUES.md` y `Readme.md`.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-221-prisma-legacy-y-documentacion`.
+- [x] Leer `.agents/skills/supabase/SKILL.md` antes de tocar el esquema.
+- [x] Quitar `ChatSession` y `Message` de `prisma/schema.prisma` y regenerar el cliente.
+- [x] Revisar `prisma/migration_add_pageview.sql` y decidir su destino con el skill (se conserva como referencia histórica endurecida con constraint idempotente y `ENABLE ROW LEVEL SECURITY` en `"Visitor"` y `"PageView"`).
+- [x] Eliminar los archivos de documentación listados.
+- [x] Actualizar `README.md`, `arquitectura.md`, `ISSUES.md` y `Readme.md`.
+- [x] Ejecutar `npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
