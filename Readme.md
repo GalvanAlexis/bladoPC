@@ -1,7 +1,8 @@
 # BladoPC — Alexis Galván
 
-Sitio profesional y comercial de Alexis Galván: ciencia de datos, IA aplicada y sistemas a
-medida para PyMEs de Chascomús y toda Argentina.
+Sitio profesional y comercial de Alexis Galván (**Técnico Superior en Ciencia de Datos e IA**,
+ISFDyT N.º 57, Chascomús): soluciones prácticas de datos, tableros, automatización e IA aplicada
+para comercios, emprendimientos y PyMEs de Chascomús, Argentina y Sudamérica hispana.
 
 El repositorio se puede leer desde dos lugares:
 
@@ -15,44 +16,30 @@ El repositorio se puede leer desde dos lugares:
 
 ### Qué se resuelve
 
-Cuatro líneas de trabajo, pensadas para negocios que ya tienen datos aunque hoy estén en
-planillas, en el sistema o en un cuaderno.
+Ocho soluciones concretas pensadas para negocios que ya registran información aunque hoy esté
+repartida entre planillas, el sistema de facturación, cuadernos o mensajes:
 
-| Pilar | Resultado que busca | Para quién |
-|---|---|---|
-| **Análisis de datos y tableros de decisión** | Ver qué se vende más, dónde está la ganancia real y qué decidir esta semana sin abrir diez planillas. | Comercios y PyMEs que ya registran datos desordenados. |
-| **Automatización de procesos e IA** | Recuperar horas por semana que hoy se van en cargar datos, armar reportes o responder siempre lo mismo. | Equipos chicos con tareas repetitivas y procesos que dependen de la memoria. |
-| **Modelos predictivos y ciencia de datos aplicada** | Anticipar demanda, stock y comportamiento de clientes con método y datos propios. | PyMEs con historial de ventas que quieren planificar compras y producción. |
-| **Plataformas y sistemas web a medida** | Reemplazar planillas sueltas y papeles por un sistema que ordena la operación. | Comercios, distribuidoras, estudios y prestadores de servicios. |
+1. **Diagnóstico de datos del negocio (`S1`):** relevamiento de fuentes, calidad de datos y hoja de ruta con un primer piloto recomendado.
+2. **Tablero de rentabilidad y ventas (`S2`):** base ordenada y tablero simple para ver ventas, costos y márgenes por producto.
+3. **Proyección de demanda y stock (`S3`):** estimaciones con supuestos y margen de error explícitos, más alertas de reposición.
+4. **Automatización de tareas repetitivas (`S4`):** flujos que cargan datos, arman reportes o clasifican consultas con revisión humana.
+5. **Clientes y seguimiento ordenado (`S5`):** base unificada de clientes, frecuencia de compra y seguimiento comercial.
+6. **Diagnóstico y orden de IA en la PyME (`S6`):** pautas prácticas de uso y un piloto acotado y medible.
+7. **Sistemas web simples (`S7`):** sitio, catálogo o portal conectado a datos reales del negocio cuando hace falta una herramienta propia.
+8. **Capacitación práctica para el equipo (`S8`):** talleres sobre tus propios datos para usar planillas, tableros e IA con criterio.
 
 ### Cómo se trabaja
 
-1. **Revisamos qué datos tenés.** Planillas, tickets, el sistema del negocio y lo que se anota a mano.
-2. **Ordenamos la información.** Limpiamos duplicados, unificamos criterios y dejamos una base confiable.
-3. **Construimos lo mínimo que resuelve.** Un tablero, una automatización o un sistema, sin funciones de más.
-4. **Medimos y ajustamos.** Comparamos antes y después, documentamos el proceso y acompañamos las primeras semanas.
-
-### Demos
-
-El sitio incluye demos funcionales de negocios reales para mostrar el enfoque:
-
-| Ruta | Demo |
-|---|---|
-| `/ejemplos/landing` | Landing de producto con carrito y checkout. |
-| `/ejemplos/contable` | Sitio de estudio contable con panel de administración. |
-| `/ejemplos/blog` | Blog con listado, detalle y administración. |
-| `/ejemplos/dashboard` | Tablero de métricas de negocio. |
-| `/ejemplos/delivery` | Pedidos, detalle y checkout. |
-| `/ejemplos/elearning` | Plataforma de cursos con panel de administración. |
-| `/ejemplos/pwa` | Catálogo de aplicaciones web instalables. |
-| `/ejemplos/webapp` | Catálogo de aplicaciones web interactivas. |
-| `/ejemplos/automations` | Ejemplos de automatizaciones con IA. |
+1. **Charla inicial:** me contás qué te preocupa de tu negocio, sin tecnicismos.
+2. **Diagnóstico con línea base:** revisamos tus datos y acordamos cómo vamos a medir la mejora antes de implementar.
+3. **Implementación:** construimos la solución más simple que resuelva el problema.
+4. **Medición y ajuste:** comparamos contra la línea base y dejamos documentado el uso diario.
 
 ### Contacto
 
 - WhatsApp: [+54 9 2241 567142](https://wa.me/5492241567142)
 - Correo: [alexisvladimirgalvan@gmail.com](mailto:alexisvladimirgalvan@gmail.com)
-- Ubicación: Chascomús, Buenos Aires, Argentina. Presencial en Chascomús, remoto en todo el país.
+- Ubicación: Chascomús, Buenos Aires, Argentina. Presencial en Chascomús y remoto en Argentina y Sudamérica hispana.
 
 ---
 
@@ -62,30 +49,26 @@ El sitio incluye demos funcionales de negocios reales para mostrar el enfoque:
 
 | Área | Tecnología |
 |---|---|
-| Framework | Next.js 16.2.6 (App Router, Turbopack) |
+| Framework | Next.js 16.2.6 (App Router, Turbopack, Proxy) |
 | UI | React 19.2.4, TypeScript 5 |
 | Estilos | Tailwind CSS 4 con design tokens propios |
 | Base de datos | PostgreSQL en Supabase, Prisma 7 con `@prisma/adapter-pg` |
-| Autenticación admin | bcrypt + JWT en cookie `httpOnly`, sesión Supabase SSR |
-| Gráficos | Recharts 3 |
-| Carruseles | Embla Carousel 8 |
-| Drag and drop | `@hello-pangea/dnd` 18 |
+| Autenticación | Supabase Auth SSR (`@supabase/ssr` + `@supabase/supabase-js`) |
 | Tests | Jest 30, Testing Library, jsdom |
 
 ### Arquitectura en una línea
 
-App Router de Next.js con páginas mayormente estáticas, un shell cliente que registra analítica y
-gestiona preferencias visuales, y dos endpoints dinámicos: login de administración y tracking de
-visitas. El detalle completo está en [`documentacion/arquitectura.md`](documentacion/arquitectura.md).
+App Router de Next.js con landing y catálogo estáticos/SSG, proxy de sesión Supabase en `src/proxy.ts`,
+un shell cliente que registra analítica anónima en `POST /api/analytics/track`, y un panel
+personal protegido en `/mi-panel`. El detalle completo está en [`documentacion/arquitectura.md`](documentacion/arquitectura.md).
 
 ### Rutas principales
 
-- `/` — home con hero, servicios, about, skills, FAQ y contacto.
-- `/servicios` y `/servicios/[slug]` — catálogo y páginas de cada pilar.
-- `/ejemplos/*` — demos de negocio.
-- `/admin`, `/admin/clientes`, `/admin/kanban` — panel de administración protegido.
-- `/api/admin/login` — login por POST, devuelve cookie JWT.
-- `/api/analytics/track` — tracking de visitas.
+- `/` — home orientado a problemáticas frecuentes PyME (`P1`–`P8`), soluciones (`S1`–`S8`), método de trabajo, perfil, FAQ y contacto.
+- `/servicios` y `/servicios/[slug]` — catálogo completo con eje principal en Ciencia de Datos e IA y bloque secundario de sistemas web.
+- `/login` — inicio de sesión con Supabase Auth.
+- `/mi-panel` — dashboard personal protegido por sesión (estado vacío en construcción).
+- `/api/analytics/track` — tracking anónimo de visitas.
 
 ### Cómo correrlo
 
@@ -94,14 +77,12 @@ Requisitos: Node.js 20 o superior y una base PostgreSQL (Supabase o local).
 ```bash
 npm install
 cp .env.local.example .env.local   # completar variables
-npx prisma migrate dev             # aplicar el esquema
+npx prisma generate                # generar cliente Prisma
 npm run dev                        # http://localhost:3000
 ```
 
-Variables de entorno necesarias: `DATABASE_URL`, `DIRECT_URL`, `ADMIN_USER`,
-`ADMIN_PASS_HASH_B64`, `JWT_SECRET`, `NEXT_PUBLIC_SUPABASE_URL` y
-`NEXT_PUBLIC_SUPABASE_ANON_KEY`. El detalle y cómo generar el hash están en
-[`.env.local.example`](.env.local.example).
+Variables de entorno necesarias: `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SUPABASE_URL` y
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
 ### Calidad
 
@@ -113,13 +94,6 @@ npm run build    # TypeScript y build de producción
 
 Los tres comandos deben pasar antes de cualquier commit. El workflow obligatorio del proyecto
 está en [`documentacion/README.md`](documentacion/README.md).
-
-### Deuda técnica conocida
-
-- El esquema de Prisma conserva los modelos `ChatSession` y `Message` del asistente retirado en
-  ISS-202. No tienen consumidores en producción y su eliminación requiere una migración.
-- `src/proxy.ts` refresca la sesión de Supabase en cada request; las variables
-  `NEXT_PUBLIC_SUPABASE_*` son obligatorias para que el middleware no falle.
 
 ---
 
