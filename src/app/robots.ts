@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/'],
+      disallow: ['/api/', '/mi-panel/'],
     },
     sitemap: 'https://bladopc.vercel.app/sitemap.xml',
   };
