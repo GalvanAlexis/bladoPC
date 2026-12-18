@@ -39,6 +39,7 @@ export default async function MiPanelPage() {
       <Sidebar />
       <main
         id="main-content"
+        tabIndex={-1}
         role="main"
         className="notebook-grid min-h-screen"
         style={{

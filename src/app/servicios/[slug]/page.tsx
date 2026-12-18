@@ -1,5 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import AppShell from '@/components/AppShell';
+import Navbar from '@/components/Navbar';
+import Sidebar from '@/components/Sidebar';
 import {
   findCategory,
   findServiceBySlug,
@@ -18,9 +21,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const svc = findServiceBySlug(slug);
-  if (!svc) return { title: 'Servicio no encontrado — BladoPC' };
+  if (!svc) return { title: 'Servicio no encontrado' };
   return {
-    title: `${svc.title} — BladoPC`,
+    title: svc.title,
     description: svc.description,
   };
 }
@@ -37,8 +40,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   )}`;
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-foreground">
-      <div className="section-container py-20 sm:py-28">
+    <AppShell>
+      <Navbar />
+      <Sidebar />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        role="main"
+        className="min-h-screen bg-[var(--background)] text-foreground"
+      >
+        <div className="section-container py-24 sm:py-28">
         <Link
           href="/servicios"
           className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted no-underline transition-colors hover:text-foreground"
@@ -181,7 +192,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             Hablar por WhatsApp
           </a>
         </div>
-      </div>
-    </div>
+        </div>
+      </main>
+    </AppShell>
   );
 }
