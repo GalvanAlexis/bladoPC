@@ -97,7 +97,7 @@ export default function MiPanelEmptyState({
           <footer className="mt-8 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-6">
             <Link
               href="/servicios"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-[var(--accent-hover)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-fg)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
             >
               Volver a las soluciones
             </Link>

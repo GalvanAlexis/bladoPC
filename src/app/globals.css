@@ -38,9 +38,21 @@
   /* Verde bosque técnico + ámbar cobre de anotación */
   --accent:        #1b4d3e;
   --accent-hover:  #13392e;
+  --accent-fg:     #ffffff;
   --accent-warm:   #b45309;
   --accent-dim:    rgba(27, 77, 62, 0.08);
   --accent-glow:   rgba(27, 77, 62, 0.16);
+
+  /* Badges de complejidad accesibles WCAG AA */
+  --badge-simple-bg:     rgba(22, 101, 52, 0.1);
+  --badge-simple-text:   #166534;
+  --badge-simple-border: rgba(22, 101, 52, 0.28);
+  --badge-media-bg:      rgba(146, 64, 14, 0.1);
+  --badge-media-text:    #92400e;
+  --badge-media-border:  rgba(146, 64, 14, 0.28);
+  --badge-compleja-bg:     rgba(153, 27, 27, 0.1);
+  --badge-compleja-text:   #991b1b;
+  --badge-compleja-border: rgba(153, 27, 27, 0.28);
 
   /* WhatsApp accesible WCAG AA sobre blanco */
   --whatsapp:       #15803d;
@@ -73,9 +85,21 @@
 
   --accent:        #34d399;
   --accent-hover:  #6ee7b7;
+  --accent-fg:     #090c10;
   --accent-warm:   #f59e0b;
   --accent-dim:    rgba(52, 211, 153, 0.14);
   --accent-glow:   rgba(52, 211, 153, 0.24);
+
+  /* Badges de complejidad accesibles WCAG AA (tema oscuro) */
+  --badge-simple-bg:     rgba(52, 211, 153, 0.14);
+  --badge-simple-text:   #6ee7b7;
+  --badge-simple-border: rgba(52, 211, 153, 0.28);
+  --badge-media-bg:      rgba(245, 158, 11, 0.14);
+  --badge-media-text:    #fcd34d;
+  --badge-media-border:  rgba(245, 158, 11, 0.28);
+  --badge-compleja-bg:     rgba(248, 113, 113, 0.14);
+  --badge-compleja-text:   #fca5a5;
+  --badge-compleja-border: rgba(248, 113, 113, 0.28);
 
   --whatsapp:       #15803d;
   --whatsapp-hover: #166534;
@@ -126,6 +150,11 @@ img, video {
 
 :where(a, code) {
   overflow-wrap: anywhere;
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (pointer: coarse) {
@@ -329,7 +358,7 @@ p, li {
   min-block-size: var(--target-size);
   padding: 12px 24px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-fg);
   font-weight: 600;
   font-size: 16px;
   border-radius: 10px;
@@ -1016,11 +1045,22 @@ p, li {
   .servicio-card,
   .servicio-modal,
   .servicio-modal-overlay,
-  .complexity-badge {
+  .complexity-badge,
+  .whatsapp-sticky-wrap,
+  .btn-primary,
+  .btn-secondary,
+  .btn-whatsapp,
+  .hero-stagger > *,
+  .chart-bar,
+  .chart-line {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .whatsapp-sticky-wrap[data-visible="false"] {
+    opacity: 0 !important;
   }
 }
 

@@ -1,4 +1,6 @@
 import AppShell from '@/components/AppShell';
+import Navbar from '@/components/Navbar';
+import Sidebar from '@/components/Sidebar';
 import ServiciosCatalogo from '@/components/servicios/ServiciosCatalogo';
 
 export const metadata = {
@@ -10,7 +12,11 @@ export const metadata = {
 export default function ServiciosPage() {
   return (
     <AppShell>
-      <ServiciosCatalogo />
+      <Navbar />
+      <Sidebar />
+      <main id="main-content" tabIndex={-1} role="main">
+        <ServiciosCatalogo />
+      </main>
     </AppShell>
   );
 }

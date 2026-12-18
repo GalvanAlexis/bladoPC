@@ -628,8 +628,20 @@ export function getComplexityLabel(level: string): string {
 
 export function getComplexityColors(level: string) {
   return {
-    simple: { bg: 'rgba(34,197,94,0.1)', text: '#22c55e', border: 'rgba(34,197,94,0.2)' },
-    media: { bg: 'rgba(234,179,8,0.1)', text: '#eab308', border: 'rgba(234,179,8,0.2)' },
-    compleja: { bg: 'rgba(239,68,68,0.1)', text: '#ef4444', border: 'rgba(239,68,68,0.2)' },
+    simple: {
+      bg: 'var(--badge-simple-bg)',
+      text: 'var(--badge-simple-text)',
+      border: 'var(--badge-simple-border)',
+    },
+    media: {
+      bg: 'var(--badge-media-bg)',
+      text: 'var(--badge-media-text)',
+      border: 'var(--badge-media-border)',
+    },
+    compleja: {
+      bg: 'var(--badge-compleja-bg)',
+      text: 'var(--badge-compleja-text)',
+      border: 'var(--badge-compleja-border)',
+    },
   }[level] || { bg: 'var(--surface-2)', text: 'var(--muted-light)', border: 'var(--border)' };
 }
