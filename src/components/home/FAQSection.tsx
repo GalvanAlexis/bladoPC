@@ -14,11 +14,16 @@ const faqSchema = {
   })),
 };
 
-export default function FAQSection() {
+interface FAQSectionProps {
+  showHeading?: boolean;
+}
+
+export default function FAQSection({ showHeading = true }: FAQSectionProps) {
   return (
     <section
       id="faq"
-      aria-labelledby="faq-heading"
+      aria-labelledby={showHeading ? 'faq-heading' : undefined}
+      aria-label={showHeading ? undefined : 'Preguntas frecuentes'}
       className="notebook-grid section-padding border-t border-[var(--border)]"
     >
       <script
@@ -28,19 +33,25 @@ export default function FAQSection() {
 
       <div className="section-container">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2
-              id="faq-heading"
-              className="reveal text-[clamp(1.7rem,4vw,2.6rem)] font-bold tracking-[-0.025em] text-[var(--foreground)]"
-            >
-              Preguntas frecuentes
-            </h2>
-            <p className="reveal mt-3 text-base leading-relaxed text-[var(--foreground-2)]">
-              Dudas habituales antes de ordenar los datos de tu negocio o PyME.
-            </p>
-          </div>
+          {showHeading && (
+            <div className="lg:col-span-4">
+              <h2
+                id="faq-heading"
+                className="reveal text-[clamp(1.7rem,4vw,2.6rem)] font-bold tracking-[-0.025em] text-[var(--foreground)]"
+              >
+                Preguntas frecuentes
+              </h2>
+              <p className="reveal mt-3 text-base leading-relaxed text-[var(--foreground-2)]">
+                Dudas habituales antes de ordenar los datos de tu negocio o PyME.
+              </p>
+            </div>
+          )}
 
-          <div className="lg:col-span-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <div
+            className={`${
+              showHeading ? 'lg:col-span-8' : ''
+            } divide-y divide-[var(--border)] border-y border-[var(--border)]`}
+          >
             {FAQ_DATA.map((item, index) => (
               <details key={index} className="reveal group">
                 <summary
