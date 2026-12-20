@@ -1,17 +1,15 @@
-import React, { Suspense } from 'react';
-import dynamic from 'next/dynamic';
+import React from 'react';
 import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
 import WhatsAppStickyCTA from '@/components/WhatsAppStickyCTA';
 import HeroSection from '@/components/home/HeroSection';
-import ContactSection from '@/components/home/ContactSection';
+import ProblemsSection from '@/components/home/ProblemsSection';
+import ServicesSection from '@/components/home/ServicesSection';
+import ProcessSection from '@/components/home/ProcessSection';
+import AboutSection from '@/components/home/AboutSection';
 import FAQSection from '@/components/home/FAQSection';
+import ContactSection from '@/components/home/ContactSection';
 import RevealObserver from '@/components/home/RevealObserver';
-
-const ProblemsSection = dynamic(() => import('@/components/home/ProblemsSection'));
-const ServicesSection = dynamic(() => import('@/components/home/ServicesSection'));
-const ProcessSection = dynamic(() => import('@/components/home/ProcessSection'));
-const AboutSection = dynamic(() => import('@/components/home/AboutSection'));
 
 export default function HomeLayout() {
   return (
@@ -37,40 +35,49 @@ export default function HomeLayout() {
         }}
       >
         <HeroSection />
-
-        <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
-          <ProblemsSection />
-        </Suspense>
-
-        <Suspense fallback={<div style={{ minHeight: '480px' }} />}>
-          <ServicesSection />
-        </Suspense>
-
-        <Suspense fallback={<div style={{ minHeight: '320px' }} />}>
-          <ProcessSection />
-        </Suspense>
-
-        <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
-          <AboutSection />
-        </Suspense>
-
+        <ProblemsSection />
+        <ServicesSection />
+        <ProcessSection />
+        <AboutSection />
         <FAQSection />
         <ContactSection />
 
         <footer
           style={{
             borderTop: '1px solid var(--border)',
-            padding: '28px 20px',
+            padding: '20px',
             textAlign: 'center',
           }}
         >
-          <p style={{ fontSize: '14px', color: 'var(--muted)', margin: 0 }}>
-            &copy; {new Date().getFullYear()} BladoPC &middot; Alexis Galván &middot;{' '}
+          <p
+            style={{
+              fontSize: '14px',
+              color: 'var(--muted)',
+              margin: 0,
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0 8px',
+            }}
+          >
+            <span>
+              &copy; {new Date().getFullYear()} BladoPC &middot; Alexis Galván
+            </span>
             <a
               href="https://github.com/GalvanAlexis/bladoPC"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--accent)', textDecoration: 'underline' }}
+              style={{
+                color: 'var(--accent)',
+                textDecoration: 'underline',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: '44px',
+                minWidth: '44px',
+                padding: '0 8px',
+              }}
             >
               GitHub
             </a>
