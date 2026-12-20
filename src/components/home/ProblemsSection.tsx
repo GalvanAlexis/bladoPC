@@ -56,7 +56,7 @@ export default function ProblemsSection() {
     <section
       id="problemas"
       aria-labelledby="problemas-heading"
-      className="section-padding section-lazy border-t border-[var(--border)]"
+      className="section-padding border-t border-[var(--border)]"
     >
       <div className="section-container">
         <div className="max-w-[64ch]">

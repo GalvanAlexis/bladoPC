@@ -28,7 +28,7 @@ export default function ProcessSection() {
     <section
       id="como-trabajo"
       aria-labelledby="proceso-heading"
-      className="band-ink section-padding section-lazy"
+      className="band-ink section-padding"
     >
       <div className="section-container">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">

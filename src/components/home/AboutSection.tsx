@@ -15,7 +15,7 @@ const SOCIAL_LINKS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="section-padding section-lazy">
+    <section id="about" aria-labelledby="about-heading" className="section-padding">
       <div className="section-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Ficha personal concisa */}

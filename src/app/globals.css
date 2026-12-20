@@ -276,26 +276,26 @@ p, li {
   padding-bottom: clamp(48px, 7vh, 88px);
 }
 
-/* ─── Scroll Reveal (sutil, sin saltos bruscos) ─── */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
+/* ─── Scroll Reveal progresivo ───
+   Visible por defecto. Solo se oculta cuando el script de arranque agrega
+   .reveal-enabled (hay JavaScript, IntersectionObserver y no hay movimiento
+   reducido), de modo que el contenido nunca queda invisible si algo falla. */
+.reveal,
+.reveal-fade {
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .reveal-fade {
-  opacity: 0;
   transition: opacity 0.45s ease;
 }
 
-/* Estado activo cuando entra en el viewport */
-.reveal.in-view {
-  opacity: 1;
-  transform: translateY(0);
+.reveal-enabled .reveal:not(.in-view) {
+  opacity: 0;
+  transform: translateY(18px);
 }
 
-.reveal-fade.in-view {
-  opacity: 1;
+.reveal-enabled .reveal-fade:not(.in-view) {
+  opacity: 0;
 }
 
 /* Stagger delays for grid children */
@@ -305,12 +305,6 @@ p, li {
 .reveal:nth-child(4) { transition-delay: 180ms; }
 .reveal:nth-child(5) { transition-delay: 240ms; }
 .reveal:nth-child(6) { transition-delay: 300ms; }
-
-/* ─── content-visibility para secciones below-fold (performance) ─── */
-.section-lazy {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 520px;
-}
 
 /* ─── Tarjetas editoriales limpias (sin glassmorphism) ─── */
 .skill-card {

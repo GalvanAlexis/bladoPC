@@ -39,7 +39,7 @@ export default function ContactSection() {
     <section
       id="contacto"
       aria-labelledby="contacto-heading"
-      className="section-padding section-lazy bg-[var(--surface)] border-t-2 border-[var(--accent)]"
+      className="section-padding bg-[var(--surface)] border-t-2 border-[var(--accent)]"
     >
       <div className="section-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">

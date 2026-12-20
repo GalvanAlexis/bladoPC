@@ -19,7 +19,7 @@ export default function FAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="section-padding section-lazy border-t border-[var(--border)]"
+      className="section-padding border-t border-[var(--border)]"
     >
       <script
         type="application/ld+json"
