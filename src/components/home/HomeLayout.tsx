@@ -62,7 +62,7 @@ export default function HomeLayout() {
             }}
           >
             <span>
-              &copy; {new Date().getFullYear()} BladoPC &middot; Alexis Galván
+              &copy; {new Date().getFullYear()} BladoPC &middot; Blado
             </span>
             <a
               href="https://github.com/GalvanAlexis/bladoPC"

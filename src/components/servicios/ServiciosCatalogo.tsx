@@ -66,7 +66,7 @@ function ServiceCard({ svc }: { svc: ServiceItem }) {
 
       <a
         href={whatsappLink(
-          `Hola Alexis, me interesa la solución de ${svc.title} para mi negocio. ¿Me contás cómo sería?`
+          `Hola Blado, me interesa la solución de ${svc.title} para mi negocio. ¿Me contás cómo sería?`
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -109,7 +109,7 @@ export default function ServiciosCatalogo() {
 
       <a
         href={whatsappLink(
-          'Hola Alexis, tengo un problema en mi negocio y quiero ordenar mis datos. Te cuento qué me pasa:'
+          'Hola Blado, tengo un problema en mi negocio y quiero ordenar mis datos. Te cuento qué me pasa:'
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -164,7 +164,7 @@ export default function ServiciosCatalogo() {
         </p>
         <a
           href={whatsappLink(
-            'Hola Alexis, no sé bien por dónde empezar. Te cuento cómo trabajo hoy en mi negocio:'
+            'Hola Blado, no sé bien por dónde empezar. Te cuento cómo trabajo hoy en mi negocio:'
           )}
           target="_blank"
           rel="noopener noreferrer"

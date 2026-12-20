@@ -38,7 +38,7 @@ export default function MiPanelEmptyState({
   const greetingTarget = displayName || displayEmail || 'bienvenido a tu panel';
 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hola Alexis, ingresé a mi panel personal y quería hacerte una consulta sobre mi proyecto.'
+    'Hola Blado, ingresé a mi panel personal y quería hacerte una consulta sobre mi proyecto.'
   )}`;
 
   return (

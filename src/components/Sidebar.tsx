@@ -45,7 +45,7 @@ export default function Sidebar() {
     closePopover();
   };
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Alexis, quiero consultar sobre análisis de datos para mi negocio.')}`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Blado, quiero consultar sobre análisis de datos para mi negocio.')}`;
 
   return (
     <div

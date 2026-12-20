@@ -2,8 +2,8 @@
 
 /* =====================================================
    BLADOPC — Design System: Cuaderno Científico (Opción A)
-   Paleta acotada: Papel técnico (#F5F2EB), Blanco (#FFFFFF),
-   Tinta (#131A22), Carbón (#15181C), Verde Bosque (#1B4D3E),
+   Paleta acotada: Blanco (#FFFFFF), Blanco nube (#F3F6F9),
+   Tinta (#10161D), Banda tinta (#101820), Verde Bosque (#1B4D3E),
    Ámbar Cobre (#B45309) y WhatsApp AA (#15803D)
    ===================================================== */
 
@@ -22,18 +22,18 @@
 }
 
 :root, .blado-light {
-  --background:    #f5f2eb;
+  --background:    #ffffff;
   --surface:       #ffffff;
-  --surface-2:     #ebe6da;
-  --border:        #d7d0c1;
-  --border-subtle: #e8e3d6;
-  --ink-band:      #131a22;
-  --ink-band-fg:   #f4f1ea;
-  --ink-band-muted:#b8c1cc;
-  --muted:         #4d5664;
-  --muted-light:   #374151;
-  --foreground:    #15181c;
-  --foreground-2:  #333b46;
+  --surface-2:     #f3f6f9;
+  --border:        #d6dde6;
+  --border-subtle: #e6ecf2;
+  --ink-band:      #101820;
+  --ink-band-fg:   #f6f9fc;
+  --ink-band-muted:#b8c4d2;
+  --muted:         #445060;
+  --muted-light:   #2f3a47;
+  --foreground:    #10161d;
+  --foreground-2:  #2b3542;
 
   /* Verde bosque técnico + ámbar cobre de anotación */
   --accent:        #1b4d3e;
@@ -64,8 +64,9 @@
   --overlay-bg:              rgba(19, 26, 34, 0.48);
   --overlay-bg-light:        rgba(19, 26, 34, 0.35);
   --card-shadow-lg:          0 12px 32px rgba(19, 26, 34, 0.08);
-  --nav-bg-to:               rgba(245, 242, 235, 0.92);
-  --grid-line:               rgba(21, 24, 28, 0.045);
+  --nav-bg-to:               rgba(255, 255, 255, 0.92);
+  --grid-line:               rgba(16, 28, 42, 0.055);
+  --grid-line-major:         rgba(16, 28, 42, 0.10);
   --target-size:             44px;
 }
 
@@ -111,7 +112,8 @@
   --overlay-bg-light:        rgba(0, 0, 0, 0.6);
   --card-shadow-lg:          0 18px 42px rgba(0, 0, 0, 0.55);
   --nav-bg-to:               rgba(13, 17, 23, 0.92);
-  --grid-line:               rgba(243, 245, 248, 0.04);
+  --grid-line:               rgba(243, 245, 248, 0.045);
+  --grid-line-major:         rgba(243, 245, 248, 0.08);
   --target-size:             44px;
 }
 
@@ -192,11 +194,15 @@ h1, h2, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
+/* Cuadrícula científica de dos escalas: retícula menor cada 28 px
+   y ejes mayores cada 140 px. Solo CSS, sin imágenes ni JavaScript. */
 .notebook-grid {
   background-image:
+    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
 }
 
 .band-ink {

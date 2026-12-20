@@ -1,15 +1,14 @@
 import { CATALOGO } from '@/lib/services';
 
 const SITE_URL = 'https://bladopc.vercel.app';
-const SITE_NAME = 'BladoPC — Alexis Galván';
+const SITE_NAME = 'BladoPC · Blado';
 
 export function personSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Alexis Galván',
-    givenName: 'Alexis',
-    familyName: 'Galván',
+    name: 'Blado',
+    alternateName: 'BladoPC',
     jobTitle: 'Técnico Superior en Ciencia de Datos e IA',
     description:
       'Técnico Superior en Ciencia de Datos e IA (ISFDyT N.º 57, Chascomús) y desarrollador full-stack. Soluciones basadas en evidencia para PyMEs y emprendedores de Argentina y Sudamérica hispana.',

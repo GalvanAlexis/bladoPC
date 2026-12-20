@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const DEFAULT_MESSAGE =
-  'Hola Alexis, vi BladoPC y me gustaría consultar cómo mejorar la gestión y los datos de mi negocio.';
+  'Hola Blado, vi BladoPC y me gustaría consultar cómo mejorar la gestión y los datos de mi negocio.';
 
 export default function WhatsAppStickyCTA() {
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
