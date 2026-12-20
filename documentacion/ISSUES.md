@@ -22,6 +22,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-226](./issues/ISS-226_identidad-blado-visual-blanco-cuadriculado.md) | Identidad "Blado" y sistema visual blanco cuadriculado | 2026-12-20 |
 | [ISS-225](./issues/ISS-225_base-estable-render-anclas-accesibilidad.md) | Base estable de render, anclas y accesibilidad del home | 2026-12-20 |
 | [ISS-222](./issues/ISS-222_seo-y-datos-estructurados.md) | SEO y datos estructurados del reenfoque | 2026-12-16 |
 | [ISS-221](./issues/ISS-221_prisma-legacy-y-limpieza-documentacion.md) | Prisma legacy y limpieza de documentación | 2026-12-16 |

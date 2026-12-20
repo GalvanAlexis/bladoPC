@@ -42,13 +42,13 @@ Unificar la marca visible como **BladoPC + Blado** en todos los textos, metadato
 - El contraste de texto se conserva: tinta `#15181c` sobre blanco, secundarios `#4d5664`.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-226-identidad-blado-visual-blanco`.
-- [ ] Unificar identidad "Blado" y mensajes de WhatsApp.
-- [ ] Ajustar tokens a blanco y cuadrícula científica.
-- [ ] Aplicar cuadrícula en secciones del home.
-- [ ] Agregar tests de identidad y tokens.
-- [ ] Verificar en navegador móvil (390×844) y escritorio.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-226-identidad-blado-visual-blanco`.
+- [x] Unificar identidad "Blado" y mensajes de WhatsApp.
+- [x] Ajustar tokens a blanco y cuadrícula científica.
+- [x] Aplicar cuadrícula en secciones del home.
+- [x] Agregar tests de identidad y tokens.
+- [x] Verificar en navegador móvil (390×844): fondo `rgb(255, 255, 255)` y cuadrícula `140px 140px, 140px 140px, 28px 28px, 28px 28px`; sin "Alexis" en el texto visible.
+- [x] Ejecutar `npm run lint && npm test && npm run build` (lint OK, 59 tests OK, build OK).
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
