@@ -53,7 +53,7 @@ describe('RevealObserver', () => {
 
     act(() => {
       callback([
-        { isIntersecting: true, target: existing } as IntersectionObserverEntry,
+        { isIntersecting: true, target: existing } as unknown as IntersectionObserverEntry,
       ]);
     });
 
@@ -98,7 +98,7 @@ describe('RevealObserver', () => {
         {
           isIntersecting: true,
           target: dynamicSection,
-        } as IntersectionObserverEntry,
+        } as unknown as IntersectionObserverEntry,
       ]);
     });
 
