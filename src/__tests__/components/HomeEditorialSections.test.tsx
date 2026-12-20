@@ -13,18 +13,18 @@ import FAQSection from '@/components/home/FAQSection';
 import { FAQ_DATA } from '@/data/faq-data';
 
 describe('ProblemsSection', () => {
-  it('lista los ocho problemas frecuentes traducidos al día a día del dueño sin porcentajes', () => {
+  it('integra el buscador de casos en la sección de problemas sin porcentajes', () => {
     const { container } = render(<ProblemsSection />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: /problemas frecuentes/i })
     ).toBeInTheDocument();
-    expect(container.querySelectorAll('article')).toHaveLength(8);
+    expect(screen.getByLabelText(/contame tu caso/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/vendo menos que el año pasado/i)
+      screen.getByRole('button', { name: 'Vendo por redes o web' })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/cada uno usa chatgpt como quiere/i)
+      screen.getByRole('button', { name: /cada uno usa chatgpt como quiere/i })
     ).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/%/);
   });
