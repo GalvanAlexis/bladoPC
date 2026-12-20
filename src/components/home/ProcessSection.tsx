@@ -1,27 +1,5 @@
 import React from 'react';
-
-const STEPS = [
-  {
-    num: '01',
-    title: 'Charla inicial',
-    desc: 'Me contás qué te preocupa de tu negocio, sin tecnicismos. Vemos si puedo ayudarte y cuál sería el primer paso.',
-  },
-  {
-    num: '02',
-    title: 'Diagnóstico con línea base',
-    desc: 'Revisamos qué datos tenés, cómo se registran y qué números importan. Antes de tocar nada, acordamos cómo vamos a medir la mejora.',
-  },
-  {
-    num: '03',
-    title: 'Implementación',
-    desc: 'Armamos la solución más simple que resuelva el problema: tablero, automatización, proyección o sistema, con revisión humana donde corresponde.',
-  },
-  {
-    num: '04',
-    title: 'Medición y ajuste',
-    desc: 'Comparamos contra la línea base, ajustamos lo que haga falta y dejamos documentado cómo usarlo y qué mirar.',
-  },
-];
+import { PROCESS_STEPS } from '@/data/process-data';
 
 export default function ProcessSection() {
   return (
@@ -50,7 +28,7 @@ export default function ProcessSection() {
         </div>
 
         <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
-          {STEPS.map((step) => (
+          {PROCESS_STEPS.map((step) => (
             <li key={step.num} className="reveal border-t border-white/15 pt-5">
               <span className="font-mono-tabular text-sm font-bold text-[#f59e0b]">
                 Paso {step.num}

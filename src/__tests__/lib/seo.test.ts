@@ -15,7 +15,17 @@ describe('SEO, sitemap, robots y datos estructurados (ISS-222)', () => {
 
     expect(urls).toContain('https://bladopc.vercel.app');
     expect(urls).toContain('https://bladopc.vercel.app/servicios');
-    expect(entries).toHaveLength(2 + getCatalogPages().length);
+    for (const route of [
+      '/problemas',
+      '/como-trabajo',
+      '/sobre-mi',
+      '/tecnologias',
+      '/contacto',
+      '/preguntas-frecuentes',
+    ]) {
+      expect(urls).toContain(`https://bladopc.vercel.app${route}`);
+    }
+    expect(entries).toHaveLength(8 + getCatalogPages().length);
 
     for (const url of urls) {
       expect(url).not.toMatch(/\/ejemplos|\/admin|\/mi-panel/);

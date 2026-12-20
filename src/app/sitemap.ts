@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { url: BASE_URL, lastModified, changeFrequency: 'weekly' as const, priority: 1 },
     { url: `${BASE_URL}/servicios`, lastModified, changeFrequency: 'weekly' as const, priority: 0.9 },
+    { url: `${BASE_URL}/problemas`, lastModified, changeFrequency: 'weekly' as const, priority: 0.9 },
+    { url: `${BASE_URL}/como-trabajo`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/sobre-mi`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/tecnologias`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/contacto`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/preguntas-frecuentes`, lastModified, changeFrequency: 'monthly' as const, priority: 0.6 },
   ];
 
   return [...staticRoutes, ...serviceRoutes];
