@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: 'BladoPC | Problemas reales de tu PyME, resueltos con datos e IA',
   },
   description:
-    'Alexis Galván, Técnico Superior en Ciencia de Datos e IA. Ordenamos los datos de tu negocio, armamos tableros claros, automatizamos tareas y aplicamos IA con criterio en Chascomús, Argentina y Sudamérica hispana.',
+    'Blado, Técnico Superior en Ciencia de Datos e IA. Ordenamos los datos de tu negocio, armamos tableros claros, automatizamos tareas y aplicamos IA con criterio en Chascomús, Argentina y Sudamérica hispana.',
   alternates: {
     canonical: '/',
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     title: 'BladoPC | Problemas reales de tu PyME, resueltos con datos e IA',
     description:
-      'Alexis Galván, Técnico Superior en Ciencia de Datos e IA. Soluciones con evidencia para PyMEs en Chascomús, Argentina y Sudamérica hispana.',
+      'Blado, Técnico Superior en Ciencia de Datos e IA. Soluciones con evidencia para PyMEs en Chascomús, Argentina y Sudamérica hispana.',
   },
 };
 

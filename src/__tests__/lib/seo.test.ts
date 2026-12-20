@@ -39,6 +39,9 @@ describe('SEO, sitemap, robots y datos estructurados (ISS-222)', () => {
     const person = personSchema();
     expect(person.jobTitle).toBe('Técnico Superior en Ciencia de Datos e IA');
     expect(person.alumniOf.name).toBe('ISFDyT N.º 57');
+    expect(person.name).toBe('Blado');
+    expect(person).not.toHaveProperty('givenName');
+    expect(person).not.toHaveProperty('familyName');
 
     const business = localBusinessSchema();
     expect(business.areaServed).toContain('Sudamérica hispana');

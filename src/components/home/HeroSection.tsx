@@ -3,7 +3,7 @@ import HeroHeadlineRotator from '@/components/home/HeroHeadlineRotator';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const WHATSAPP_MESSAGE =
-  'Hola Alexis, te cuento mi problema: quiero ordenar los datos de mi negocio y decidir con evidencia.';
+  'Hola Blado, te cuento mi problema: quiero ordenar los datos de mi negocio y decidir con evidencia.';
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 

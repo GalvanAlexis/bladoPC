@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const category = findCategory(svc.category);
   const colors = getComplexityColors(svc.complexity);
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hola Alexis, me interesa la solución de ${svc.title} para mi negocio. Te cuento qué necesito:`
+    `Hola Blado, me interesa la solución de ${svc.title} para mi negocio. Te cuento qué necesito:`
   )}`;
 
   return (

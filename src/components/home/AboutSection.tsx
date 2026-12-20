@@ -15,13 +15,13 @@ const SOCIAL_LINKS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="section-padding">
+    <section id="about" aria-labelledby="about-heading" className="notebook-grid section-padding">
       <div className="section-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Ficha personal concisa */}
           <aside className="reveal rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 lg:col-span-5">
             <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-warm)]">
-              Alexis Galván · Chascomús
+              Blado · Chascomús
             </p>
             <h2
               id="about-heading"

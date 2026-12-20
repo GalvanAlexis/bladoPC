@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     default: "BladoPC | Problemas reales de tu PyME, resueltos con datos e IA",
   },
   description:
-    "Alexis Galván, Técnico Superior en Ciencia de Datos e IA. Ordenamos los datos de tu PyME, armamos tableros claros, automatizamos tareas y aplicamos IA con criterio en Chascomús, Argentina y Sudamérica hispana.",
+    "Blado, Técnico Superior en Ciencia de Datos e IA. Ordenamos los datos de tu PyME, armamos tableros claros, automatizamos tareas y aplicamos IA con criterio en Chascomús, Argentina y Sudamérica hispana.",
   keywords: [
     "Técnico Superior en Ciencia de Datos e IA",
     "ciencia de datos PyMEs Argentina",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     "ciencia de datos Sudamérica hispana",
     "sistemas web a medida",
   ],
-  authors: [{ name: "Alexis Galván", url: "https://github.com/GalvanAlexis" }],
-  creator: "Alexis Galván",
-  publisher: "Alexis Galván",
+  authors: [{ name: "Blado", url: "https://github.com/GalvanAlexis" }],
+  creator: "Blado",
+  publisher: "Blado",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   openGraph: {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BladoPC | Problemas reales de tu PyME, resueltos con datos e IA",
     description:
-      "Alexis Galván, Técnico Superior en Ciencia de Datos e IA. Soluciones con evidencia para PyMEs y emprendedores en Argentina y Sudamérica hispana.",
+      "Blado, Técnico Superior en Ciencia de Datos e IA. Soluciones con evidencia para PyMEs y emprendedores en Argentina y Sudamérica hispana.",
     images: ["https://bladopc.vercel.app/og-image.png"],
   },
   verification: {

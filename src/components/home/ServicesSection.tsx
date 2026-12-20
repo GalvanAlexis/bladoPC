@@ -118,7 +118,7 @@ export default function ServicesSection() {
     <section
       id="servicios"
       aria-labelledby="servicios-heading"
-      className="section-padding bg-[var(--surface)] border-y border-[var(--border)]"
+      className="notebook-grid section-padding bg-[var(--surface)] border-y border-[var(--border)]"
     >
       <div className="section-container">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

@@ -2,7 +2,7 @@ import React from 'react';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const WHATSAPP_MESSAGE =
-  'Hola Alexis, te cuento el problema de mi negocio: quiero ordenar mis datos y decidir con evidencia.';
+  'Hola Blado, te cuento el problema de mi negocio: quiero ordenar mis datos y decidir con evidencia.';
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const GMAIL_COMPOSE =
@@ -39,7 +39,7 @@ export default function ContactSection() {
     <section
       id="contacto"
       aria-labelledby="contacto-heading"
-      className="section-padding bg-[var(--surface)] border-t-2 border-[var(--accent)]"
+      className="notebook-grid section-padding bg-[var(--surface)] border-t-2 border-[var(--accent)]"
     >
       <div className="section-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
