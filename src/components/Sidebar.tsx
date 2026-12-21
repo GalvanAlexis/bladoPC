@@ -1,12 +1,14 @@
 "use client";
 
 /**
- * Sidebar — ISS-203
- * Panel lateral de navegación móvil accesible y cómodo para usuarios no técnicos.
+ * Sidebar — ISS-230
+ * Menú móvil en <dialog> modal nativo con navegación por rutas reales.
  */
-import React from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import React, { useCallback, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useAppContext } from '@/lib/AppContext';
+import { useMobileMenu } from '@/lib/MobileMenuContext';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const HOME_SECTIONS = [
@@ -16,56 +18,124 @@ const HOME_SECTIONS = [
 ];
 
 const NAV_ITEMS = [
+  { label: 'Inicio', path: '/' },
   { label: 'Catálogo de Servicios', path: '/servicios' },
+  { label: 'Problemas frecuentes', path: '/problemas' },
   { label: 'Cómo trabajo', path: '/como-trabajo' },
   { label: 'Sobre mí', path: '/sobre-mi' },
   { label: 'Preguntas frecuentes', path: '/preguntas-frecuentes' },
   { label: 'Tecnologías', path: '/tecnologias' },
+  { label: 'Contacto', path: '/contacto' },
 ];
 
+const sectionTitleStyle: React.CSSProperties = {
+  padding: '6px 20px 8px',
+  margin: 0,
+  fontSize: '12px',
+  fontWeight: 600,
+  color: 'var(--muted)',
+};
+
+const rowStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  width: '100%',
+  minHeight: '48px',
+  textAlign: 'left',
+  padding: '10px 20px',
+  fontSize: '16px',
+  fontWeight: 500,
+  background: 'transparent',
+  border: 'none',
+  cursor: 'pointer',
+};
+
 export default function Sidebar() {
-  const router = useRouter();
   const pathname = usePathname();
   const { animationsEnabled, setAnimationsEnabled, theme, toggleTheme } = useAppContext();
+  const { isOpen, close } = useMobileMenu();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const closePopover = () => {
-    try {
-      const el = document.getElementById('mobile-menu') as (HTMLElement & { hidePopover?: () => void }) | null;
-      el?.hidePopover?.();
-    } catch {}
+  const isHome = pathname === '/';
+  const isActive = (path: string) =>
+    pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
+
+  const closeDialog = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      try {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      } catch {
+        dialog.removeAttribute('open');
+      }
+    }
+    close();
+  }, [close]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      if (!dialog.open) {
+        try {
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
+        } catch {
+          dialog.setAttribute('open', '');
+        }
+      }
+      closeButtonRef.current?.focus();
+    } else if (dialog.open) {
+      try {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      } catch {
+        dialog.removeAttribute('open');
+      }
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    close();
+  }, [pathname, close]);
+
+  const handleDialogClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+    if (event.target === event.currentTarget) closeDialog();
   };
 
-  const scrollTo = (id: string) => {
-    if (pathname !== '/') {
-      closePopover();
-      router.push(`/#${id}`);
-      return;
-    }
+  const handleSectionClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    if (!isHome) return;
+    event.preventDefault();
+    closeDialog();
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    closePopover();
+    window.history.replaceState(null, '', `#${id}`);
   };
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Blado, quiero consultar sobre análisis de datos para mi negocio.')}`;
 
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       id="mobile-menu"
-      popover="auto"
-      role="dialog"
-      aria-label="Panel de navegacion"
-      style={{
-        margin: 0,
-        top: 0,
-        left: 0,
-        bottom: 0,
-        height: '100dvh',
-        width: 'min(85vw, 310px)',
-        background: 'var(--surface)',
-        color: 'var(--foreground)',
-        border: 'none',
-        borderRight: '1px solid var(--border)',
-        padding: 0,
-      }}
+      aria-label="Menú de navegación"
+      className="mobile-menu-dialog"
+      onClose={close}
+      onClick={handleDialogClick}
     >
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflowY: 'auto' }}>
         {/* Header */}
@@ -82,9 +152,10 @@ export default function Sidebar() {
             Menú BladoPC
           </span>
           <button
+            ref={closeButtonRef}
             type="button"
-            popoverTarget="mobile-menu"
-            popoverTargetAction="hide"
+            onClick={closeDialog}
+            autoFocus
             style={{
               minWidth: '44px',
               minHeight: '44px',
@@ -100,7 +171,7 @@ export default function Sidebar() {
             }}
             aria-label="Cerrar panel"
           >
-            ✕
+            {'\u2715'}
           </button>
         </div>
 
@@ -117,103 +188,93 @@ export default function Sidebar() {
           </a>
         </div>
 
-        {/* Secciones del home */}
-        <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
-            En esta página
-          </p>
-          {HOME_SECTIONS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => scrollTo(s.id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                width: '100%',
-                minHeight: '48px',
-                textAlign: 'left',
-                padding: '10px 20px',
-                fontSize: '16px',
-                fontWeight: 500,
-                color: 'var(--foreground)',
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              {s.label}
-            </button>
-          ))}
-        </section>
+        {/* Secciones del home: solo existen en la ruta / */}
+        {isHome && (
+          <section
+            aria-labelledby="mobile-menu-this-page"
+            style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}
+          >
+            <p id="mobile-menu-this-page" style={sectionTitleStyle}>
+              En esta página
+            </p>
+            {HOME_SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={(event) => handleSectionClick(event, s.id)}
+                style={{
+                  ...rowStyle,
+                  color: 'var(--foreground)',
+                  textDecoration: 'none',
+                }}
+              >
+                {s.label}
+              </a>
+            ))}
+          </section>
+        )}
 
-        {/* Otras páginas */}
-        <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
+        {/* Otras páginas: rutas reales */}
+        <section
+          aria-labelledby="mobile-menu-explore"
+          style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}
+        >
+          <p id="mobile-menu-explore" style={sectionTitleStyle}>
             Explorar
           </p>
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.path}
-              type="button"
-              onClick={() => {
-                closePopover();
-                router.push(item.path);
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                width: '100%',
-                minHeight: '48px',
-                textAlign: 'left',
-                padding: '10px 20px',
-                fontSize: '16px',
-                fontWeight: 500,
-                color: 'var(--foreground)',
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.path);
+            return (
+              <Link
+                key={item.path}
+                href={item.path}
+                aria-current={active ? 'page' : undefined}
+                onClick={closeDialog}
+                style={{
+                  ...rowStyle,
+                  color: active ? 'var(--accent)' : 'var(--foreground)',
+                  fontWeight: active ? 600 : 500,
+                  borderLeft: active ? '3px solid var(--accent)' : '3px solid transparent',
+                  textDecoration: 'none',
+                }}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </section>
 
         {/* Cuenta */}
-        <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
+        <section
+          aria-labelledby="mobile-menu-account"
+          style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}
+        >
+          <p id="mobile-menu-account" style={sectionTitleStyle}>
             Tu cuenta
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              closePopover();
-              router.push('/login');
-            }}
+          <Link
+            href="/login"
+            aria-current={isActive('/login') ? 'page' : undefined}
+            onClick={closeDialog}
             style={{
-              display: 'flex',
-              alignItems: 'center',
+              ...rowStyle,
               gap: '10px',
-              width: '100%',
-              minHeight: '48px',
-              textAlign: 'left',
-              padding: '10px 20px',
-              fontSize: '16px',
-              fontWeight: 500,
-              color: 'var(--foreground)',
-              background: 'transparent',
-              border: 'none',
-              cursor: 'pointer',
+              color: isActive('/login') ? 'var(--accent)' : 'var(--foreground)',
+              fontWeight: isActive('/login') ? 600 : 500,
+              borderLeft: isActive('/login') ? '3px solid var(--accent)' : '3px solid transparent',
+              textDecoration: 'none',
             }}
           >
             Iniciar sesión
-          </button>
+          </Link>
         </section>
 
         {/* Preferencias */}
-        <section style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}>
-          <p style={{ padding: '6px 20px 8px', fontSize: '12px', fontWeight: 600, color: 'var(--muted)' }}>
+        <section
+          aria-labelledby="mobile-menu-preferences"
+          style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}
+        >
+          <p id="mobile-menu-preferences" style={sectionTitleStyle}>
             Preferencias
           </p>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 20px', minHeight: '48px' }}>
@@ -301,6 +362,6 @@ export default function Sidebar() {
           </div>
         </section>
       </div>
-    </div>
+    </dialog>
   );
 }
