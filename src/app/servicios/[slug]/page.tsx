@@ -12,6 +12,7 @@ import {
   getComplexityLabel,
   getRelatedServices,
 } from '@/lib/services';
+import { buildPageMetadata } from '@/lib/seo';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 export const dynamicParams = false;
@@ -24,10 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const svc = findServiceBySlug(slug);
   if (!svc) return { title: 'Servicio no encontrado' };
-  return {
+  return buildPageMetadata({
     title: svc.title,
     description: svc.description,
-  };
+    path: `/servicios/${svc.id}`,
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

@@ -50,6 +50,8 @@ describe('Páginas propias — metadata (ISS-227)', () => {
       expect(String(metadata.title)).toMatch(titlePattern);
       expect(metadata.description?.length ?? 0).toBeGreaterThan(40);
       expect(metadata.alternates?.canonical).toBe(route);
+      expect(metadata.openGraph?.url).toBe(`https://bladopc.vercel.app${route}`);
+      expect(String(metadata.openGraph?.title)).toContain('| BladoPC');
     }
   );
 });

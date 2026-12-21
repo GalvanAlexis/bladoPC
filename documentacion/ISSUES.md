@@ -22,6 +22,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-232](./issues/ISS-232_qa-visual-accesibilidad-textos.md) | QA visual, accesibilidad y textos del rediseño | 2026-12-21 |
 | [ISS-231](./issues/ISS-231_catalogo-detalle-movil.md) | Catálogo y detalle de servicio orientados a móvil | 2026-12-21 |
 | [ISS-230](./issues/ISS-230_navegacion-rutas-dialog-nativo.md) | Navegación por rutas con menú móvil en `<dialog>` nativo | 2026-12-21 |
 | [ISS-229](./issues/ISS-229_home-corto-teasers.md) | Home corto con teasers hacia páginas propias | 2026-12-21 |
@@ -105,6 +106,6 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
   ISS-229 Home corto con teasers hacia páginas propias (completada 2026-12-21)
   ISS-230 Navegación por rutas con menú móvil en dialog nativo (completada 2026-12-21)
   ISS-231 Catálogo y detalle de servicio orientados a móvil (completada 2026-12-21)
-  ISS-232 QA visual, accesibilidad y textos del rediseño (pendiente)
+  ISS-232 QA visual, accesibilidad y textos del rediseño (completada 2026-12-21)
   ISS-233 Tracking de eventos de interacción (opcional)
 ```

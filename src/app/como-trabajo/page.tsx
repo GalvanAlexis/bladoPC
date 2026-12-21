@@ -3,14 +3,15 @@ import PageShell from '@/components/PageShell';
 import PageHero from '@/components/PageHero';
 import PageCTA from '@/components/PageCTA';
 import { PROCESS_STEPS } from '@/data/process-data';
+import { buildPageMetadata } from '@/lib/seo';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Cómo trabajo',
   description:
     'Cuatro pasos claros para pasar de las dudas a decisiones medibles: charla inicial, diagnóstico con línea base, implementación por partes y medición con ajuste. Sin proyectos eternos.',
-  alternates: { canonical: '/como-trabajo' },
-};
+  path: '/como-trabajo',
+});
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Hola Blado, quiero coordinar una charla inicial para contarte el problema de mi negocio.'
