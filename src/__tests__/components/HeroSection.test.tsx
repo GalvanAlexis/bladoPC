@@ -33,7 +33,7 @@ describe('HeroSection', () => {
     expect(screen.getByText(/Chascomús y de forma remota/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /ver soluciones/i })).toHaveAttribute(
       'href',
-      '#servicios'
+      '/servicios'
     );
   });
 

@@ -45,7 +45,7 @@ describe('Navbar — ISS-219', () => {
   it('marca la página actual con aria-current cuando corresponde', () => {
     mockPathname = '/servicios';
     renderNavbar();
-    expect(screen.getByRole('link', { name: 'Catálogo' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute(
       'aria-current',
       'page'
     );

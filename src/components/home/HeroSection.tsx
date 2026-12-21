@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import HeroHeadlineRotator from '@/components/home/HeroHeadlineRotator';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
@@ -47,9 +48,9 @@ export default function HeroSection() {
                 Contame tu problema por WhatsApp
               </a>
 
-              <a href="#servicios" className="btn-secondary w-full sm:w-auto">
+              <Link href="/servicios" className="btn-secondary w-full sm:w-auto">
                 Ver soluciones
-              </a>
+              </Link>
             </div>
         </div>
       </div>

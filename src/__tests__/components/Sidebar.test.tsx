@@ -62,6 +62,15 @@ describe('Sidebar — navegación sin Chat IA', () => {
     expect(mockPush).toHaveBeenCalledWith('/servicios');
   });
 
+  it('navega a las páginas propias desde "Explorar" en lugar de anclas inexistentes', async () => {
+    renderSidebar();
+
+    await userEvent.click(screen.getByText('Cómo trabajo'));
+    expect(mockPush).toHaveBeenCalledWith('/como-trabajo');
+    await userEvent.click(screen.getByText('Tecnologías'));
+    expect(mockPush).toHaveBeenCalledWith('/tecnologias');
+  });
+
   it('muestra "Iniciar sesión" en lugar de "Panel Admin" y navega a /login', async () => {
     renderSidebar();
     expect(screen.queryByText(/panel admin/i)).not.toBeInTheDocument();

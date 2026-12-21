@@ -12,15 +12,15 @@ import { WHATSAPP_NUMBER } from '@/lib/constants';
 const HOME_SECTIONS = [
   { id: 'hero', label: 'Inicio' },
   { id: 'problemas', label: 'Problemas frecuentes' },
-  { id: 'servicios', label: 'Soluciones por caso' },
-  { id: 'como-trabajo', label: 'Cómo trabajo' },
-  { id: 'about', label: 'Sobre mí' },
-  { id: 'faq', label: 'Preguntas frecuentes' },
   { id: 'contacto', label: 'Contacto' },
 ];
 
 const NAV_ITEMS = [
   { label: 'Catálogo de Servicios', path: '/servicios' },
+  { label: 'Cómo trabajo', path: '/como-trabajo' },
+  { label: 'Sobre mí', path: '/sobre-mi' },
+  { label: 'Preguntas frecuentes', path: '/preguntas-frecuentes' },
+  { label: 'Tecnologías', path: '/tecnologias' },
 ];
 
 export default function Sidebar() {

@@ -6,11 +6,11 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useAppContext } from '@/lib/AppContext';
 
 const NAV_LINKS = [
-  { href: '/#servicios', label: 'Soluciones' },
-  { href: '/#about', label: 'Sobre mí' },
-  { href: '/#faq', label: 'Preguntas' },
-  { href: '/servicios', label: 'Catálogo' },
-  { href: '/#contacto', label: 'Contacto' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/problemas', label: 'Problemas' },
+  { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/preguntas-frecuentes', label: 'Preguntas' },
+  { href: '/contacto', label: 'Contacto' },
 ];
 
 export default function Navbar() {

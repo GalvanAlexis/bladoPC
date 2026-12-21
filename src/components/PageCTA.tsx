@@ -15,6 +15,7 @@ interface PageCTAProps {
   title: string;
   description: string;
   actions: CtaAction[];
+  compact?: boolean;
 }
 
 const VARIANT_CLASS: Record<CtaVariant, string> = {
@@ -23,11 +24,18 @@ const VARIANT_CLASS: Record<CtaVariant, string> = {
   whatsapp: 'btn-whatsapp',
 };
 
-export default function PageCTA({ id, title, description, actions }: PageCTAProps) {
+export default function PageCTA({
+  id,
+  title,
+  description,
+  actions,
+  compact = false,
+}: PageCTAProps) {
   return (
     <section
+      id={id}
       aria-labelledby={`${id}-heading`}
-      className="section-padding border-t border-[var(--border)]"
+      className={`${compact ? 'section-padding-compact' : 'section-padding'} border-t border-[var(--border)]`}
     >
       <div className="section-container">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 sm:p-8">
