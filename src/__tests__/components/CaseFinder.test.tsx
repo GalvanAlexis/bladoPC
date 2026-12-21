@@ -66,6 +66,38 @@ describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
     );
   });
 
+  it('el modo vista previa muestra 3 casos y permite desplegar todos', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CaseFinder previewCount={3} />);
+
+    expect(screen.getByText(`${CASE_ITEMS.length} casos disponibles · mostrando 3`)).toBeInTheDocument();
+    expect(container.querySelectorAll('li')).toHaveLength(3);
+    expect(
+      screen.getByRole('link', { name: 'Abrir buscador completo' })
+    ).toHaveAttribute('href', '/problemas');
+
+    await user.click(screen.getByRole('button', { name: `Ver los ${CASE_ITEMS.length} casos` }));
+    expect(screen.getByText(`${CASE_ITEMS.length} casos encontrados`)).toBeInTheDocument();
+    expect(container.querySelectorAll('li')).toHaveLength(CASE_ITEMS.length);
+    expect(
+      screen.queryByRole('button', { name: `Ver los ${CASE_ITEMS.length} casos` })
+    ).not.toBeInTheDocument();
+  });
+
+  it('al escribir una búsqueda en modo vista previa muestra todos los resultados que coinciden', async () => {
+    const user = userEvent.setup();
+    render(<CaseFinder previewCount={3} />);
+
+    const input = screen.getByLabelText(/contame tu caso/i);
+    await user.type(input, 'producto');
+
+    expect(screen.queryByText(/casos disponibles · mostrando/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/casos encontrados/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /no sé cuánto gano por producto/i })
+    ).toBeInTheDocument();
+  });
+
   it('muestra un estado vacío útil y permite limpiar filtros', async () => {
     const user = userEvent.setup();
     render(<CaseFinder />);

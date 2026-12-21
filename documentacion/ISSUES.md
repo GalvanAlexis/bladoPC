@@ -22,6 +22,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-229](./issues/ISS-229_home-corto-teasers.md) | Home corto con teasers hacia páginas propias | 2026-12-21 |
 | [ISS-227](./issues/ISS-227_paginas-propias-tecnologias.md) | Páginas propias por sección y apartado técnico `/tecnologias` | 2026-12-20 |
 | [ISS-228](./issues/ISS-228_buscador-contame-tu-caso.md) | Buscador interactivo "Contame tu caso" | 2026-12-20 |
 | [ISS-226](./issues/ISS-226_identidad-blado-visual-blanco-cuadriculado.md) | Identidad "Blado" y sistema visual blanco cuadriculado | 2026-12-20 |
@@ -99,7 +100,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
   ISS-226 Identidad "Blado" y sistema visual blanco cuadriculado (completada 2026-12-20)
   ISS-227 Páginas propias por sección y apartado técnico /tecnologias (completada 2026-12-20)
   ISS-228 Buscador interactivo "Contame tu caso" (completada 2026-12-20)
-  ISS-229 Home corto con teasers hacia páginas propias (pendiente)
+  ISS-229 Home corto con teasers hacia páginas propias (completada 2026-12-21)
   ISS-230 Navegación por rutas con menú móvil en dialog nativo (pendiente)
   ISS-231 Catálogo y detalle de servicio orientados a móvil (pendiente)
   ISS-232 QA visual, accesibilidad y textos del rediseño (pendiente)

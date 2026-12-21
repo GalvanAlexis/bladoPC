@@ -6,7 +6,7 @@ export default function ProblemsSection() {
     <section
       id="problemas"
       aria-labelledby="problemas-heading"
-      className="notebook-grid section-padding border-t border-[var(--border)]"
+      className="notebook-grid section-padding-compact border-t border-[var(--border)]"
     >
       <div className="section-container">
         <div className="max-w-[64ch]">
@@ -27,7 +27,7 @@ export default function ProblemsSection() {
         </div>
 
         <div className="mt-8 sm:mt-10">
-          <CaseFinder />
+          <CaseFinder previewCount={3} />
         </div>
       </div>
     </section>

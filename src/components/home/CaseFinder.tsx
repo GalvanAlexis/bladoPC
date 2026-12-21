@@ -29,12 +29,18 @@ function whatsappHrefFor(item: CaseItem): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export default function CaseFinder() {
+interface CaseFinderProps {
+  previewCount?: number;
+}
+
+export default function CaseFinder({ previewCount }: CaseFinderProps) {
   const [activeProfile, setActiveProfile] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const normalizedQuery = normalizeText(query);
+  const hasFilters = Boolean(activeProfile || normalizedQuery);
 
   const filtered = useMemo(
     () =>
@@ -45,8 +51,13 @@ export default function CaseFinder() {
     [activeProfile, normalizedQuery]
   );
 
+  const isPreviewing = Boolean(
+    previewCount && !hasFilters && !showAll && filtered.length > previewCount
+  );
+  const visible = isPreviewing ? filtered.slice(0, previewCount) : filtered;
+
   const selected =
-    filtered.find((item) => item.id === selectedId) ?? null;
+    visible.find((item) => item.id === selectedId) ?? null;
 
   const toggleProfile = (profileId: string) => {
     setActiveProfile((current) => (current === profileId ? null : profileId));
@@ -128,9 +139,11 @@ export default function CaseFinder() {
 
       <div className="mt-6" aria-live="polite">
         <p className="text-sm text-[var(--muted)]">
-          {filtered.length === 1
-            ? '1 caso encontrado'
-            : `${filtered.length} casos encontrados`}
+          {isPreviewing
+            ? `${filtered.length} casos disponibles · mostrando ${visible.length}`
+            : filtered.length === 1
+              ? '1 caso encontrado'
+              : `${filtered.length} casos encontrados`}
         </p>
 
         {filtered.length === 0 ? (
@@ -159,7 +172,7 @@ export default function CaseFinder() {
           </div>
         ) : (
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {filtered.map((item) => {
+            {visible.map((item) => {
               const isSelected = selected?.id === item.id;
               return (
                 <li key={item.id}>
@@ -186,6 +199,23 @@ export default function CaseFinder() {
           </ul>
         )}
       </div>
+
+      {previewCount && !hasFilters && filtered.length > previewCount && (
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          {!showAll && (
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="btn-secondary min-h-11 justify-center"
+            >
+              Ver los {filtered.length} casos
+            </button>
+          )}
+          <Link href="/problemas" className="btn-secondary min-h-11 justify-center">
+            Abrir buscador completo
+          </Link>
+        </div>
+      )}
 
       {selected && (
         <div

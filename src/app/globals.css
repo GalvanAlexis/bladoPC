@@ -282,6 +282,12 @@ p, li {
   padding-bottom: clamp(48px, 7vh, 88px);
 }
 
+/* Variante más compacta para el home hub (móvil primero). */
+.section-padding-compact {
+  padding-top: clamp(36px, 4.5vh, 64px);
+  padding-bottom: clamp(36px, 4.5vh, 64px);
+}
+
 /* ─── Scroll Reveal progresivo ───
    Visible por defecto. Solo se oculta cuando el script de arranque agrega
    .reveal-enabled (hay JavaScript, IntersectionObserver y no hay movimiento
