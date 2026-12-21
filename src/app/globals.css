@@ -1070,3 +1070,58 @@ p, li {
   }
 }
 
+/* Menú móvil en <dialog> nativo (ISS-230) */
+.mobile-menu-dialog {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  padding: 0;
+  width: min(85vw, 320px);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--surface);
+  color: var(--foreground);
+  border: 0;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.mobile-menu-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.mobile-menu-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu-dialog[open] {
+    animation: mobile-menu-slide-in 0.22s ease-out;
+  }
+
+  .mobile-menu-dialog[open]::backdrop {
+    animation: mobile-menu-fade-in 0.22s ease-out;
+  }
+}
+
+@keyframes mobile-menu-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mobile-menu-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+

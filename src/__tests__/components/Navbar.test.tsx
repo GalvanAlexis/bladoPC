@@ -1,7 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import Navbar from '@/components/Navbar';
 import { AppContext } from '@/lib/AppContext';
+import { MobileMenuProvider } from '@/lib/MobileMenuContext';
 
 let mockPathname = '/';
 
@@ -19,7 +21,9 @@ function renderNavbar() {
   };
   render(
     <AppContext.Provider value={ctx}>
-      <Navbar />
+      <MobileMenuProvider>
+        <Navbar />
+      </MobileMenuProvider>
     </AppContext.Provider>
   );
 }
@@ -28,12 +32,18 @@ beforeEach(() => {
   mockPathname = '/';
 });
 
-describe('Navbar — ISS-219', () => {
-  it('mantiene coherente el botón hamburguesa con el popover mobile-menu', () => {
+describe('Navbar — ISS-230', () => {
+  it('el botón hamburguesa abre el diálogo mobile-menu y sincroniza aria-expanded', async () => {
     renderNavbar();
     const trigger = screen.getByRole('button', { name: /abrir menú de navegación/i });
-    expect(trigger).toHaveAttribute('popovertarget', 'mobile-menu');
+
+    expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
     expect(trigger).toHaveAttribute('aria-controls', 'mobile-menu');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(trigger).not.toHaveAttribute('popovertarget');
+
+    await userEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('ofrece "Iniciar sesión" en escritorio con destino /login', () => {
@@ -42,8 +52,24 @@ describe('Navbar — ISS-219', () => {
     expect(link).toHaveAttribute('href', '/login');
   });
 
+  it('usa un enlace real a / para volver al inicio en subpáginas', () => {
+    mockPathname = '/servicios';
+    renderNavbar();
+    const link = screen.getByRole('link', { name: 'Inicio' });
+    expect(link).toHaveAttribute('href', '/');
+  });
+
   it('marca la página actual con aria-current cuando corresponde', () => {
     mockPathname = '/servicios';
+    renderNavbar();
+    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+  });
+
+  it('marca la sección activa en rutas hijas de /servicios', () => {
+    mockPathname = '/servicios/dashboard';
     renderNavbar();
     expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute(
       'aria-current',

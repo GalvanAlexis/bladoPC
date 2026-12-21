@@ -1,23 +1,35 @@
 /**
- * Tests para src/components/Sidebar.tsx
- * Cubre: atributos Popover API, navegación sin /chat, toggles de AppContext y link de GitHub
+ * Tests para src/components/Sidebar.tsx (ISS-230)
+ * Cubre: <dialog> nativo, apertura/cierre, backdrop, rutas reales con aria-current,
+ * "En esta página" solo en el home, toggles de AppContext y link de GitHub.
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Sidebar from '@/components/Sidebar';
 import { AppContext } from '@/lib/AppContext';
+import { MobileMenuProvider, useMobileMenu } from '@/lib/MobileMenuContext';
 
-const mockPush = jest.fn();
+let mockPathname = '/';
 
 jest.mock('next/navigation', () => ({
-  useRouter: () => ({
-    push: mockPush,
-  }),
-  usePathname: () => '/',
+  useRouter: () => ({ push: jest.fn() }),
+  usePathname: () => mockPathname,
 }));
 
-function renderSidebar(overrides: Partial<React.ContextType<typeof AppContext>> = {}) {
+function OpenTrigger() {
+  const { open, isOpen } = useMobileMenu();
+  return (
+    <button type="button" onClick={open}>
+      {isOpen ? 'Menú abierto' : 'Abrir menú de prueba'}
+    </button>
+  );
+}
+
+function renderSidebar(
+  overrides: Partial<React.ContextType<typeof AppContext>> = {},
+  options: { withTrigger?: boolean } = {}
+) {
   const ctx: React.ContextType<typeof AppContext> = {
     animationsEnabled: true,
     setAnimationsEnabled: jest.fn(),
@@ -25,78 +37,159 @@ function renderSidebar(overrides: Partial<React.ContextType<typeof AppContext>> 
     toggleTheme: jest.fn(),
     ...overrides,
   };
-  render(
+  const build = () => (
     <AppContext.Provider value={ctx}>
-      <Sidebar />
+      <MobileMenuProvider>
+        {options.withTrigger && <OpenTrigger />}
+        <Sidebar />
+      </MobileMenuProvider>
     </AppContext.Provider>
   );
-  return ctx;
+  const result = render(build());
+  return { ctx, rerender: () => result.rerender(build()) };
+}
+
+async function openSidebar() {
+  const rendered = renderSidebar({}, { withTrigger: true });
+  await userEvent.click(screen.getByRole('button', { name: 'Abrir menú de prueba' }));
+  const panel = screen.getByRole('dialog', { name: 'Menú de navegación' });
+  return { ...rendered, panel };
 }
 
 beforeEach(() => {
-  mockPush.mockClear();
+  mockPathname = '/';
 });
 
-describe('Sidebar — estructura Popover API', () => {
-  it('renderiza el panel de navegación con popover="auto"', () => {
-    renderSidebar();
-    const panel = screen.getByRole('dialog', { name: 'Panel de navegacion' });
-    expect(panel).toHaveAttribute('id', 'mobile-menu');
-    expect(panel).toHaveAttribute('popover', 'auto');
+describe('Sidebar — <dialog> nativo', () => {
+  it('renderiza un <dialog> con id mobile-menu sin atributos de Popover API', () => {
+    const { container } = render(
+      <AppContext.Provider
+        value={{
+          animationsEnabled: true,
+          setAnimationsEnabled: jest.fn(),
+          theme: 'dark',
+          toggleTheme: jest.fn(),
+        }}
+      >
+        <MobileMenuProvider>
+          <Sidebar />
+        </MobileMenuProvider>
+      </AppContext.Provider>
+    );
+    const panel = container.querySelector('dialog#mobile-menu');
+    expect(panel).toBeInTheDocument();
+    expect(panel?.tagName).toBe('DIALOG');
+    expect(panel).toHaveAttribute('aria-label', 'Menú de navegación');
+    expect(panel).not.toHaveAttribute('popover');
+    expect(panel).not.toHaveAttribute('role');
   });
 
-  it('el botón cerrar apunta al popover mobile-menu', () => {
-    renderSidebar();
-    const closeBtn = screen.getByLabelText('Cerrar panel');
-    expect(closeBtn).toHaveAttribute('popovertarget', 'mobile-menu');
-    expect(closeBtn).toHaveAttribute('popovertargetaction', 'hide');
+  it('abre el diálogo al activar el menú y cierra con el botón Cerrar', async () => {
+    const { panel } = await openSidebar();
+    expect(panel).toHaveAttribute('open');
+
+    const closeBtn = within(panel).getByRole('button', { name: 'Cerrar panel' });
+    expect(closeBtn).not.toHaveAttribute('popovertarget');
+    await userEvent.click(closeBtn);
+    expect(panel).not.toHaveAttribute('open');
+  });
+
+  it('cierra al hacer clic en el fondo del diálogo', async () => {
+    const { panel } = await openSidebar();
+    expect(panel).toHaveAttribute('open');
+    await userEvent.click(panel);
+    expect(panel).not.toHaveAttribute('open');
+  });
+
+  it('cierra al cambiar de ruta', async () => {
+    const { panel, rerender } = await openSidebar();
+    expect(panel).toHaveAttribute('open');
+    mockPathname = '/como-trabajo';
+    rerender();
+    expect(panel).not.toHaveAttribute('open');
   });
 });
 
-describe('Sidebar — navegación sin Chat IA', () => {
-  it('no muestra enlace a Chat Assistant y sí a Catálogo de Servicios', async () => {
-    renderSidebar();
+describe('Sidebar — navegación por rutas reales', () => {
+  it('no muestra Chat Assistant ni Panel Admin y ofrece enlaces reales', async () => {
+    await openSidebar();
     expect(screen.queryByText('Chat Assistant')).not.toBeInTheDocument();
-
-    await userEvent.click(screen.getByText('Catálogo de Servicios'));
-    expect(mockPush).toHaveBeenCalledWith('/servicios');
-  });
-
-  it('navega a las páginas propias desde "Explorar" en lugar de anclas inexistentes', async () => {
-    renderSidebar();
-
-    await userEvent.click(screen.getByText('Cómo trabajo'));
-    expect(mockPush).toHaveBeenCalledWith('/como-trabajo');
-    await userEvent.click(screen.getByText('Tecnologías'));
-    expect(mockPush).toHaveBeenCalledWith('/tecnologias');
-  });
-
-  it('muestra "Iniciar sesión" en lugar de "Panel Admin" y navega a /login', async () => {
-    renderSidebar();
     expect(screen.queryByText(/panel admin/i)).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
-    expect(mockPush).toHaveBeenCalledWith('/login');
+    const catalog = screen.getByRole('link', { name: 'Catálogo de Servicios' });
+    expect(catalog).toHaveAttribute('href', '/servicios');
+
+    const login = screen.getByRole('link', { name: 'Iniciar sesión' });
+    expect(login).toHaveAttribute('href', '/login');
+  });
+
+  it('enlaza las páginas propias desde "Explorar"', async () => {
+    await openSidebar();
+    const links: Array<[string, string]> = [
+      ['Problemas frecuentes', '/problemas'],
+      ['Cómo trabajo', '/como-trabajo'],
+      ['Sobre mí', '/sobre-mi'],
+      ['Preguntas frecuentes', '/preguntas-frecuentes'],
+      ['Tecnologías', '/tecnologias'],
+      ['Contacto', '/contacto'],
+    ];
+    for (const [name, href] of links) {
+      const link = screen
+        .getAllByRole('link', { name })
+        .find((el) => el.getAttribute('href') === href);
+      expect(link).toBeDefined();
+    }
+  });
+
+  it('marca la ruta actual con aria-current, incluidas rutas hijas', async () => {
+    mockPathname = '/servicios/dashboard';
+    await openSidebar();
+    const catalog = screen.getByRole('link', { name: 'Catálogo de Servicios' });
+    expect(catalog).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('muestra "En esta página" solo en el home con anclas reales', async () => {
+    mockPathname = '/';
+    const { panel } = await openSidebar();
+    expect(screen.getByText('En esta página')).toBeInTheDocument();
+    for (const anchor of ['#hero', '#problemas', '#contacto']) {
+      expect(panel.querySelector(`a[href="${anchor}"]`)).not.toBeNull();
+    }
+  });
+
+  it('oculta "En esta página" en subpáginas', async () => {
+    mockPathname = '/como-trabajo';
+    await openSidebar();
+    expect(screen.queryByText('En esta página')).not.toBeInTheDocument();
+  });
+
+  it('cierra el menú al elegir un enlace', async () => {
+    const { panel } = await openSidebar();
+    expect(panel).toHaveAttribute('open');
+    const link = screen.getByRole('link', { name: 'Cómo trabajo' });
+    link.addEventListener('click', (event) => event.preventDefault());
+    await userEvent.click(link);
+    expect(panel).not.toHaveAttribute('open');
   });
 });
 
 describe('Sidebar — toggles de preferencias', () => {
   it('llama setAnimationsEnabled con false cuando están activas', async () => {
-    const { setAnimationsEnabled } = renderSidebar({ animationsEnabled: true });
-    await userEvent.click(screen.getByRole('switch'));
-    expect(setAnimationsEnabled).toHaveBeenCalledWith(false);
+    const { ctx } = renderSidebar({ animationsEnabled: true });
+    await userEvent.click(screen.getByRole('switch', { hidden: true }));
+    expect(ctx.setAnimationsEnabled).toHaveBeenCalledWith(false);
   });
 
   it('llama setAnimationsEnabled con true cuando están inactivas', async () => {
-    const { setAnimationsEnabled } = renderSidebar({ animationsEnabled: false });
-    await userEvent.click(screen.getByRole('switch'));
-    expect(setAnimationsEnabled).toHaveBeenCalledWith(true);
+    const { ctx } = renderSidebar({ animationsEnabled: false });
+    await userEvent.click(screen.getByRole('switch', { hidden: true }));
+    expect(ctx.setAnimationsEnabled).toHaveBeenCalledWith(true);
   });
 
   it('llama toggleTheme al presionar el botón de tema', async () => {
-    const { toggleTheme } = renderSidebar({ theme: 'dark' });
-    await userEvent.click(screen.getByText('☀'));
-    expect(toggleTheme).toHaveBeenCalledTimes(1);
+    const { ctx } = renderSidebar({ theme: 'dark' });
+    await userEvent.click(screen.getByText('☀', { ignore: true }));
+    expect(ctx.toggleTheme).toHaveBeenCalledTimes(1);
   });
 });
 

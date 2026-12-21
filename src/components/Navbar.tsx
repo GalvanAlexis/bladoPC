@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useAppContext } from '@/lib/AppContext';
+import { useMobileMenu } from '@/lib/MobileMenuContext';
 
 const NAV_LINKS = [
   { href: '/servicios', label: 'Servicios' },
@@ -14,9 +15,9 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const router = useRouter();
   const pathname = usePathname();
   const { theme, toggleTheme } = useAppContext();
+  const { isOpen: isMenuOpen, open: openMenu } = useMobileMenu();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,6 +28,8 @@ export default function Navbar() {
   }, []);
 
   const isHome = pathname === '/';
+  const isActive = (href: string) =>
+    pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
   return (
     <header
@@ -47,9 +50,10 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            popoverTarget="mobile-menu"
-            popoverTargetAction="toggle"
+            onClick={openMenu}
             aria-label="Abrir menú de navegación"
+            aria-haspopup="dialog"
+            aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             className="md:hidden inline-flex items-center gap-2 px-3 rounded-lg border text-sm font-semibold cursor-pointer"
             style={{
@@ -84,11 +88,11 @@ export default function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={pathname === item.href ? 'page' : undefined}
+                aria-current={isActive(item.href) ? 'page' : undefined}
                 className="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
                 style={{
                   minHeight: '44px',
-                  color: pathname === item.href ? 'var(--accent)' : 'var(--foreground-2)',
+                  color: isActive(item.href) ? 'var(--accent)' : 'var(--foreground-2)',
                 }}
               >
                 {item.label}
@@ -100,10 +104,9 @@ export default function Navbar() {
         {/* Derecha: Tema + Volver en subpáginas */}
         <div className="flex items-center gap-2">
           {!isHome && (
-            <button
-              type="button"
-              onClick={() => router.push('/')}
-              className="hidden sm:inline-flex items-center px-3 rounded-lg text-sm font-medium border cursor-pointer"
+            <Link
+              href="/"
+              className="hidden sm:inline-flex items-center px-3 rounded-lg text-sm font-medium border no-underline"
               style={{
                 minHeight: '44px',
                 background: 'var(--surface)',
@@ -112,16 +115,16 @@ export default function Navbar() {
               }}
             >
               Inicio
-            </button>
+            </Link>
           )}
 
           <Link
             href="/login"
-            aria-current={pathname === '/login' ? 'page' : undefined}
+            aria-current={isActive('/login') ? 'page' : undefined}
             className="hidden md:inline-flex items-center px-3 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
             style={{
               minHeight: '44px',
-              color: pathname === '/login' ? 'var(--accent)' : 'var(--foreground-2)',
+              color: isActive('/login') ? 'var(--accent)' : 'var(--foreground-2)',
             }}
           >
             Iniciar sesión
