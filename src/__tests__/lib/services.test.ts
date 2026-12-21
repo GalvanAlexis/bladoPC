@@ -4,6 +4,7 @@ import {
   findCategory,
   findServiceBySlug,
   getCatalogPages,
+  getRelatedServices,
   type ServiceItem,
 } from '@/lib/services';
 
@@ -105,5 +106,28 @@ describe('Catálogo de servicios por solución (ISS-218)', () => {
     expect(findCategory('sistemas').id).toBe('sistemas');
     expect(findCategory('inexistente' as never).id).toBe('soluciones');
     expect(getCatalogPages()).toHaveLength(19);
+  });
+
+  it('devuelve servicios relacionados de la misma categoría ordenados por cercanía', () => {
+    expect(getRelatedServices('dashboard').map((item) => item.id)).toEqual([
+      'diagnostico-datos',
+      'prediccion',
+      'automations',
+    ]);
+    expect(getRelatedServices('capacitacion').map((item) => item.id)).toEqual([
+      'sistemas-web',
+      'diagnostico-ia',
+      'seguimiento-clientes',
+    ]);
+    expect(getRelatedServices('landing').map((item) => item.id)).toEqual([
+      'corporativa',
+      'blog',
+      'ecommerce',
+    ]);
+    expect(getRelatedServices('dashboard', 2)).toHaveLength(2);
+    expect(getRelatedServices('no-existe')).toEqual([]);
+    expect(getRelatedServices('dashboard')).not.toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: 'dashboard' })])
+    );
   });
 });

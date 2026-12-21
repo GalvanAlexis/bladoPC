@@ -622,6 +622,21 @@ export function getCatalogPages(): ServiceItem[] {
   return CATALOGO;
 }
 
+/** Servicios de la misma categoría, ordenados por cercanía al servicio actual. */
+export function getRelatedServices(slug: string, limit = 3): ServiceItem[] {
+  const current = findServiceBySlug(slug);
+  if (!current) return [];
+
+  return CATALOGO.filter(
+    (item) => item.category === current.category && item.id !== current.id
+  )
+    .sort((a, b) => {
+      const distance = Math.abs(a.order - current.order) - Math.abs(b.order - current.order);
+      return distance !== 0 ? distance : a.order - b.order;
+    })
+    .slice(0, Math.max(0, limit));
+}
+
 export function getComplexityLabel(level: string): string {
   return { simple: 'Sencillo', media: 'Medio', compleja: 'Complejo' }[level] || level;
 }
