@@ -3,14 +3,29 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CaseFinder from '@/components/home/CaseFinder';
 import { CASE_ITEMS, CASE_PROFILES } from '@/data/case-finder-data';
+import { CATALOGO } from '@/lib/services';
 
-describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
-  it('muestra todos los casos al inicio y cuenta los resultados', () => {
+describe('CaseFinder - carrusel lateral de casos y tarjeta desplegable (ISS-234)', () => {
+  it('incluye al menos 22 casos válidos vinculados a servicios existentes', () => {
+    expect(CASE_ITEMS.length).toBeGreaterThanOrEqual(22);
+
+    const validServiceIds = new Set(CATALOGO.map((service) => service.id));
+    for (const item of CASE_ITEMS) {
+      expect(validServiceIds.has(item.serviceId)).toBe(true);
+      expect(item.profiles.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('muestra todos los casos en carrusel lateral sin duplicar botones accesibles', () => {
     render(<CaseFinder />);
-    expect(screen.getByText(`${CASE_ITEMS.length} casos encontrados`)).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { pressed: false }).length).toBeGreaterThanOrEqual(
-      CASE_ITEMS.length + CASE_PROFILES.length
-    );
+
+    expect(screen.getByText(`${CASE_ITEMS.length} casos en carrusel`)).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', { name: /casos frecuentes/i })
+    ).toBeInTheDocument();
+
+    const cards = screen.getAllByRole('button', { name: /ver solución:/i });
+    expect(cards).toHaveLength(CASE_ITEMS.length);
   });
 
   it('filtra por tipo de negocio y permite desactivar el filtro', async () => {
@@ -23,11 +38,14 @@ describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
     expect(profileButton).toHaveAttribute('aria-pressed', 'true');
     const expected = CASE_ITEMS.filter((item) => item.profiles.includes('produce')).length;
     expect(screen.getByText(`${expected} casos encontrados`)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /instagram y whatsapp/i })).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole('button', { name: /ver solución:/i })
+    ).toHaveLength(expected);
 
     await user.click(profileButton);
     expect(profileButton).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText(`${CASE_ITEMS.length} casos encontrados`)).toBeInTheDocument();
+    expect(screen.getByText(`${CASE_ITEMS.length} casos en carrusel`)).toBeInTheDocument();
+    expect(CASE_PROFILES.length).toBe(5);
   });
 
   it('busca ignorando tildes y mayúsculas', async () => {
@@ -42,7 +60,7 @@ describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
     ).toBeInTheDocument();
   });
 
-  it('al seleccionar un caso muestra la solución, el enlace al servicio y WhatsApp contextual', async () => {
+  it('al hacer clic en una tarjeta abre el detalle con solución breve, WhatsApp contextual y cierre', async () => {
     const user = userEvent.setup();
     render(<CaseFinder />);
 
@@ -50,13 +68,17 @@ describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
       screen.getByRole('button', { name: /no sé cuánto gano por producto/i })
     );
 
-    const region = screen.getByRole('region', { name: 'Cómo se resuelve tu caso' });
-    expect(within(region).getByText(/Ordenamos ventas, costos y gastos/i)).toBeInTheDocument();
+    const dialog = document.querySelector('dialog.case-detail-dialog');
+    expect(dialog).not.toBeNull();
+    expect(dialog).toHaveAttribute('open');
 
-    const serviceLink = within(region).getByRole('link', { name: 'Ver servicio completo' });
-    expect(serviceLink).toHaveAttribute('href', '/servicios/dashboard');
+    const scoped = within(dialog as HTMLElement);
+    expect(
+      scoped.getByRole('heading', { name: /no sé cuánto gano por producto/i })
+    ).toBeInTheDocument();
+    expect(scoped.getByText(/Ordenamos ventas, costos y gastos/i)).toBeInTheDocument();
 
-    const whatsapp = within(region).getByRole('link', {
+    const whatsapp = scoped.getByRole('link', {
       name: 'Consultar este caso por WhatsApp',
     });
     const href = whatsapp.getAttribute('href') ?? '';
@@ -64,38 +86,25 @@ describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
     expect(decodeURIComponent(href)).toContain(
       'Hola Blado, te cuento mi caso: No sé cuánto gano por producto'
     );
+
+    const serviceLink = scoped.getByRole('link', { name: 'Ver servicio completo' });
+    expect(serviceLink).toHaveAttribute('href', '/servicios/dashboard');
+
+    await user.click(scoped.getByRole('button', { name: /cerrar detalle del caso/i }));
+    expect(dialog).not.toHaveAttribute('open');
   });
 
-  it('el modo vista previa muestra 3 casos y permite desplegar todos', async () => {
+  it('permite pausar y reanudar la rotación lateral del carrusel', async () => {
     const user = userEvent.setup();
-    const { container } = render(<CaseFinder previewCount={3} />);
+    render(<CaseFinder />);
 
-    expect(screen.getByText(`${CASE_ITEMS.length} casos disponibles · mostrando 3`)).toBeInTheDocument();
-    expect(container.querySelectorAll('li')).toHaveLength(3);
+    const toggle = screen.getByRole('button', { name: /pausar rotación/i });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(toggle);
     expect(
-      screen.getByRole('link', { name: 'Abrir buscador completo' })
-    ).toHaveAttribute('href', '/problemas');
-
-    await user.click(screen.getByRole('button', { name: `Ver los ${CASE_ITEMS.length} casos` }));
-    expect(screen.getByText(`${CASE_ITEMS.length} casos encontrados`)).toBeInTheDocument();
-    expect(container.querySelectorAll('li')).toHaveLength(CASE_ITEMS.length);
-    expect(
-      screen.queryByRole('button', { name: `Ver los ${CASE_ITEMS.length} casos` })
-    ).not.toBeInTheDocument();
-  });
-
-  it('al escribir una búsqueda en modo vista previa muestra todos los resultados que coinciden', async () => {
-    const user = userEvent.setup();
-    render(<CaseFinder previewCount={3} />);
-
-    const input = screen.getByLabelText(/contame tu caso/i);
-    await user.type(input, 'producto');
-
-    expect(screen.queryByText(/casos disponibles · mostrando/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/casos encontrados/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /no sé cuánto gano por producto/i })
-    ).toBeInTheDocument();
+      screen.getByRole('button', { name: /reanudar rotación/i })
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('muestra un estado vacío útil y permite limpiar filtros', async () => {
@@ -107,7 +116,7 @@ describe('CaseFinder - buscador "Contame tu caso" (ISS-228)', () => {
     expect(screen.getByText(/no encontramos ese caso/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Ver todos los casos' }));
-    expect(screen.getByText(`${CASE_ITEMS.length} casos encontrados`)).toBeInTheDocument();
+    expect(screen.getByText(`${CASE_ITEMS.length} casos en carrusel`)).toBeInTheDocument();
     expect(screen.getByLabelText(/contame tu caso/i)).toHaveValue('');
   });
 });

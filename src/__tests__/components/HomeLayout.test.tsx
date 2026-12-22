@@ -54,12 +54,12 @@ describe('HomeLayout — home corto con teasers (ISS-229)', () => {
     }
   });
 
-  it('el buscador del home muestra 3 casos sugeridos y el enlace al buscador completo', () => {
+  it('el buscador del home muestra todos los casos en carrusel y el enlace al buscador completo', () => {
     render(<HomeLayout />);
 
-    expect(screen.getByText(/14 casos disponibles · mostrando 3/i)).toBeInTheDocument();
+    expect(screen.getByText(/\d+ casos en carrusel/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Ver los 14 casos' })
+      screen.getByRole('region', { name: /casos frecuentes/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /abrir buscador completo/i })

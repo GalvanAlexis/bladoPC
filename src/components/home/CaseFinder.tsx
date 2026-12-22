@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CASE_ITEMS, CASE_PROFILES, type CaseItem } from '@/data/case-finder-data';
+import { useAppContext } from '@/lib/AppContext';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 function normalizeText(value: string): string {
@@ -30,14 +31,19 @@ function whatsappHrefFor(item: CaseItem): string {
 }
 
 interface CaseFinderProps {
-  previewCount?: number;
+  showFullPageLink?: boolean;
 }
 
-export default function CaseFinder({ previewCount }: CaseFinderProps) {
+export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps) {
+  const { animationsEnabled } = useAppContext();
   const [activeProfile, setActiveProfile] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const normalizedQuery = normalizeText(query);
   const hasFilters = Boolean(activeProfile || normalizedQuery);
@@ -51,13 +57,65 @@ export default function CaseFinder({ previewCount }: CaseFinderProps) {
     [activeProfile, normalizedQuery]
   );
 
-  const isPreviewing = Boolean(
-    previewCount && !hasFilters && !showAll && filtered.length > previewCount
+  const selected = useMemo(
+    () => filtered.find((item) => item.id === selectedId) ?? null,
+    [filtered, selectedId]
   );
-  const visible = isPreviewing ? filtered.slice(0, previewCount) : filtered;
 
-  const selected =
-    visible.find((item) => item.id === selectedId) ?? null;
+  const canRotate = filtered.length >= 2 && animationsEnabled;
+  const isRotating = canRotate && !isPaused && !selected;
+  const showLoopClone = filtered.length >= 2;
+  const durationSeconds = Math.max(28, Math.round(filtered.length * 3.5));
+
+  const closeDetail = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      try {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      } catch {
+        dialog.removeAttribute('open');
+      }
+    }
+    setSelectedId(null);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if ('closedBy' in dialog) {
+      (dialog as HTMLDialogElement & { closedBy?: string }).closedBy = 'any';
+    }
+
+    if (selected) {
+      if (!dialog.open) {
+        try {
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
+        } catch {
+          dialog.setAttribute('open', '');
+        }
+      }
+      closeButtonRef.current?.focus();
+    } else if (dialog.open) {
+      try {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      } catch {
+        dialog.removeAttribute('open');
+      }
+    }
+  }, [selected]);
 
   const toggleProfile = (profileId: string) => {
     setActiveProfile((current) => (current === profileId ? null : profileId));
@@ -70,6 +128,25 @@ export default function CaseFinder({ previewCount }: CaseFinderProps) {
     setSelectedId(null);
   };
 
+  const scrollCarouselBy = (direction: -1 | 1) => {
+    setIsPaused(true);
+    const viewport = viewportRef.current;
+    if (!viewport || typeof viewport.scrollBy !== 'function') return;
+    viewport.scrollBy({ left: direction * 300, behavior: 'smooth' });
+  };
+
+  const handleDialogBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+    if (event.target === event.currentTarget) {
+      closeDetail();
+    }
+  };
+
+  const countLabel = !hasFilters
+    ? `${filtered.length} casos en carrusel`
+    : filtered.length === 1
+      ? '1 caso encontrado'
+      : `${filtered.length} casos encontrados`;
+
   return (
     <div>
       <div className="reveal rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
@@ -80,7 +157,7 @@ export default function CaseFinder({ previewCount }: CaseFinderProps) {
           Contame tu caso en pocas palabras
         </label>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Escribí lo que te pasa o elegí tu tipo de negocio. Te muestro una forma concreta de resolverlo.
+          Escribí lo que te pasa o elegí tu tipo de negocio. Tocá cualquier tarjeta para ver cómo se resuelve.
         </p>
 
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -137,14 +214,43 @@ export default function CaseFinder({ previewCount }: CaseFinderProps) {
         </div>
       </div>
 
-      <div className="mt-6" aria-live="polite">
-        <p className="text-sm text-[var(--muted)]">
-          {isPreviewing
-            ? `${filtered.length} casos disponibles · mostrando ${visible.length}`
-            : filtered.length === 1
-              ? '1 caso encontrado'
-              : `${filtered.length} casos encontrados`}
-        </p>
+      <div className="mt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[var(--muted)]" aria-live="polite">
+            {countLabel}
+          </p>
+
+          {filtered.length >= 2 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {animationsEnabled && (
+                <button
+                  type="button"
+                  aria-pressed={isPaused}
+                  onClick={() => setIsPaused((prev) => !prev)}
+                  className="btn-secondary min-h-11 px-3 py-2 text-xs"
+                >
+                  {isPaused ? 'Reanudar rotación' : 'Pausar rotación'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => scrollCarouselBy(-1)}
+                aria-label="Desplazar casos a la izquierda"
+                className="btn-secondary min-h-11 min-w-11 justify-center px-3 py-2 text-sm"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarouselBy(1)}
+                aria-label="Desplazar casos a la derecha"
+                className="btn-secondary min-h-11 min-w-11 justify-center px-3 py-2 text-sm"
+              >
+                →
+              </button>
+            </div>
+          )}
+        </div>
 
         {filtered.length === 0 ? (
           <div className="mt-4 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-6 text-center">
@@ -171,110 +277,172 @@ export default function CaseFinder({ previewCount }: CaseFinderProps) {
             </div>
           </div>
         ) : (
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {visible.map((item) => {
-              const isSelected = selected?.id === item.id;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedId(item.id)}
-                    className="flex min-h-11 w-full flex-col items-start gap-1 rounded-xl border p-4 text-left transition-colors"
-                    style={{
-                      borderColor: isSelected ? 'var(--accent)' : 'var(--border)',
-                      background: isSelected ? 'var(--accent-dim)' : 'var(--surface)',
-                    }}
-                  >
-                    <span className="text-base font-semibold leading-snug text-[var(--foreground)]">
-                      {item.title}
-                    </span>
-                    <span className="font-mono-tabular text-[11px] uppercase tracking-[0.08em] text-[var(--muted)]">
-                      {item.serviceTitle}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Casos frecuentes"
+            className="mt-3"
+          >
+            <div
+              ref={viewportRef}
+              className="case-carousel-viewport"
+              data-rotating={isRotating ? 'true' : 'false'}
+              data-manual={!isRotating ? 'true' : 'false'}
+            >
+              <div
+                className="case-carousel-track"
+                style={
+                  {
+                    '--carousel-duration': `${durationSeconds}s`,
+                  } as React.CSSProperties
+                }
+              >
+                <ul className="case-carousel-list">
+                  {filtered.map((item) => {
+                    const isSelected = selected?.id === item.id;
+                    return (
+                      <li key={item.id} className="case-carousel-item">
+                        <button
+                          type="button"
+                          aria-pressed={isSelected}
+                          aria-label={`Ver solución: ${item.title}`}
+                          onClick={() => setSelectedId(item.id)}
+                          className="case-card-btn"
+                          data-selected={isSelected ? 'true' : 'false'}
+                        >
+                          <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+                            {item.serviceTitle}
+                          </span>
+                          <span className="text-base font-bold leading-snug text-[var(--foreground)]">
+                            {item.title}
+                          </span>
+                          <span className="mt-auto pt-2 text-xs font-semibold text-[var(--accent)]">
+                            Ver solución →
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {showLoopClone && (
+                  <ul className="case-carousel-list case-carousel-clone" aria-hidden="true">
+                    {filtered.map((item) => (
+                      <li key={`${item.id}-clone`} className="case-carousel-item">
+                        <button
+                          type="button"
+                          tabIndex={-1}
+                          onClick={() => setSelectedId(item.id)}
+                          className="case-card-btn"
+                        >
+                          <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent-warm)]">
+                            {item.serviceTitle}
+                          </span>
+                          <span className="text-base font-bold leading-snug text-[var(--foreground)]">
+                            {item.title}
+                          </span>
+                          <span className="mt-auto pt-2 text-xs font-semibold text-[var(--accent)]">
+                            Ver solución →
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
         )}
       </div>
 
-      {previewCount && !hasFilters && filtered.length > previewCount && (
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          {!showAll && (
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="btn-secondary min-h-11 justify-center"
-            >
-              Ver los {filtered.length} casos
-            </button>
-          )}
+      {showFullPageLink && (
+        <div className="mt-4 flex flex-wrap gap-2">
           <Link href="/problemas" className="btn-secondary min-h-11 justify-center">
             Abrir buscador completo
           </Link>
         </div>
       )}
 
-      {selected && (
-        <div
-          role="region"
-          aria-label="Cómo se resuelve tu caso"
-          className="mt-6 rounded-2xl border-2 border-[var(--accent)] bg-[var(--surface)] p-5 sm:p-7"
-        >
-          <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-            Cómo se resuelve
-          </p>
-          <h3 className="mt-1.5 text-xl sm:text-2xl font-bold leading-snug text-[var(--foreground)]">
-            {selected.title}
-          </h3>
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={selected ? 'case-dialog-title' : undefined}
+        className="case-detail-dialog"
+        onClose={closeDetail}
+        onClick={handleDialogBackdropClick}
+      >
+        {selected && (
+          <div className="p-5 sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+                  Cómo se resuelve · {selected.serviceTitle}
+                </p>
+                <h2
+                  id="case-dialog-title"
+                  className="mt-1.5 text-xl sm:text-2xl font-bold leading-snug text-[var(--foreground)]"
+                >
+                  {selected.title}
+                </h2>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeDetail}
+                autoFocus
+                aria-label="Cerrar detalle del caso"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-base font-semibold text-[var(--foreground)] hover:border-[var(--accent)]"
+              >
+                {'\u2715'}
+              </button>
+            </div>
 
-          <dl className="m-0 mt-4 grid gap-4 sm:grid-cols-2">
-            <div>
-              <dt className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
-                Qué te pasa
-              </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
-                {selected.problem}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
-                Qué hacemos
-              </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
-                {selected.solution}
-              </dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
-                Primer paso
-              </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
-                {selected.firstStep}
-              </dd>
-            </div>
-          </dl>
+            <dl className="m-0 mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
+                  Qué te pasa
+                </dt>
+                <dd className="m-0 mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
+                  {selected.problem}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
+                  Solución breve
+                </dt>
+                <dd className="m-0 mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
+                  {selected.solution}
+                </dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
+                  Primer paso
+                </dt>
+                <dd className="m-0 mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">
+                  {selected.firstStep}
+                </dd>
+              </div>
+            </dl>
 
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href={whatsappHrefFor(selected)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp w-full justify-center sm:w-auto"
-            >
-              Consultar este caso por WhatsApp
-            </a>
-            <Link
-              href={`/servicios/${selected.serviceId}`}
-              className="btn-secondary w-full justify-center sm:w-auto"
-            >
-              Ver servicio completo
-            </Link>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href={whatsappHrefFor(selected)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp w-full justify-center sm:w-auto"
+              >
+                Consultar este caso por WhatsApp
+              </a>
+              <Link
+                href={`/servicios/${selected.serviceId}`}
+                onClick={closeDetail}
+                className="btn-secondary w-full justify-center sm:w-auto"
+              >
+                Ver servicio completo
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </div>
   );
 }

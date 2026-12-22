@@ -23,7 +23,7 @@ describe('ProblemsSection', () => {
     expect(
       screen.getByRole('button', { name: /no sé cuánto gano por producto/i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/14 casos disponibles · mostrando 3/i)).toBeInTheDocument();
+    expect(screen.getByText(/\d+ casos en carrusel/i)).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/%/);
   });
 });

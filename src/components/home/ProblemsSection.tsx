@@ -27,7 +27,7 @@ export default function ProblemsSection() {
         </div>
 
         <div className="mt-8 sm:mt-10">
-          <CaseFinder previewCount={3} />
+          <CaseFinder showFullPageLink />
         </div>
       </div>
     </section>
