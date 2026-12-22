@@ -45,14 +45,14 @@ Ampliar el catálogo de casos frecuentes en `CaseFinder` y transformar la vista 
 - **Sin librerías externas:** implementar animación e interacción exclusivamente con CSS + React nativo.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-234-casos-carrusel-lateral`.
-- [ ] Consultar `modern-web-guidance` (`carousel`, `dialog`, `reduced-motion`).
-- [ ] Ampliar `CASE_ITEMS` en `src/data/case-finder-data.ts` manteniendo consistencia con `src/lib/services.tsx`.
-- [ ] Implementar el carrusel lateral en formato tarjeta y la apertura al clic en `CaseFinder.tsx` y `globals.css`.
-- [ ] Ajustar `ProblemsSection.tsx` para mostrar el carrusel completo en el home sin recorte vertical.
-- [ ] Actualizar `src/__tests__/components/CaseFinder.test.tsx`.
-- [ ] Verificar en móvil 390×844 y escritorio 1280×800 (sin desborde horizontal, rotación fluida, pausa al interactuar, apertura/cierre y foco visible).
-- [ ] Ejecutar `npx tsc --noEmit && npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-234-casos-carrusel-lateral`.
+- [x] Consultar `modern-web-guidance` (`carousel`, `dialog`, `reduced-motion`).
+- [x] Ampliar `CASE_ITEMS` en `src/data/case-finder-data.ts` manteniendo consistencia con `src/lib/services.tsx` (24 casos).
+- [x] Implementar el carrusel lateral en formato tarjeta y la apertura al clic en `CaseFinder.tsx` y `globals.css`.
+- [x] Ajustar `ProblemsSection.tsx` para mostrar el carrusel completo en el home sin recorte vertical.
+- [x] Actualizar `src/__tests__/components/CaseFinder.test.tsx`, `HomeEditorialSections.test.tsx` y `HomeLayout.test.tsx`.
+- [x] Verificar rotación, pausa, apertura/cierre de diálogo nativo, links contextuales y reglas CSS responsive/reduced-motion.
+- [x] Ejecutar `npx tsc --noEmit && npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npx tsc --noEmit && npm run lint && npm test && npm run build`

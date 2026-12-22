@@ -206,4 +206,134 @@ export const CASE_ITEMS: CaseItem[] = [
     profiles: ['redes', 'local', 'servicios', 'empresa', 'produce'],
     keywords: 'empezar comenzar no se por donde primero ayuda diagnostico',
   },
+  {
+    id: 'campana-sin-landing',
+    title: 'Hago pauta o promos y mando todo a un chat sin filtro',
+    problem:
+      'La gente pregunta precio por mensaje y se enfría antes de entender qué ofrezco ni dejar sus datos.',
+    solution:
+      'Armamos una página enfocada en una oferta clara, con preguntas frecuentes breves, contacto medido y salida ordenada a WhatsApp.',
+    firstStep: 'Definimos cuál es tu servicio o promoción principal y qué duda frena hoy la consulta.',
+    serviceId: 'landing',
+    serviceTitle: 'Landing page / One-page',
+    profiles: ['redes', 'servicios', 'local'],
+    keywords: 'publicidad pauta anuncios landing pagina consultas filtro whatsapp',
+  },
+  {
+    id: 'catalogo-desactualizado',
+    title: 'Paso precios y fotos a mano por WhatsApp cada día',
+    problem:
+      'Cada cliente pide la lista actualizada y perdemos tiempo enviando PDFs o respondiendo precios uno por uno.',
+    solution:
+      'Montamos una tienda o catálogo online propio con precios, stock y pedidos ordenados listos para medir qué se vende más.',
+    firstStep: 'Ordenamos tus categorías principales y la forma en que hoy tomás los pedidos.',
+    serviceId: 'ecommerce',
+    serviceTitle: 'Tienda online / E-commerce',
+    profiles: ['redes', 'local', 'produce'],
+    keywords: 'catalogo precios pdf pedidos tienda online carrito stock whatsapp',
+  },
+  {
+    id: 'clientes-piden-estado',
+    title: 'Me llaman todo el día para preguntar cómo va su pedido o trámite',
+    problem:
+      'El equipo frena el trabajo para responder estados, facturas o archivos por correo y teléfono.',
+    solution:
+      'Creamos un portal privado donde cada cliente entra con su usuario y ve el estado de sus pedidos, historial y documentos.',
+    firstStep: 'Listamos qué información te piden con más frecuencia tus clientes.',
+    serviceId: 'portal',
+    serviceTitle: 'Portal de clientes / intranet',
+    profiles: ['servicios', 'empresa', 'produce'],
+    keywords: 'portal clientes estado pedido facturas documentos intranet autogestion',
+  },
+  {
+    id: 'excel-se-rompe',
+    title: 'Nuestra planilla compartida se rompe o alguien borra fórmulas',
+    problem:
+      'Todo el negocio depende de un Excel gigante donde varios tocan al mismo tiempo y aparecen errores difíciles de rastrear.',
+    solution:
+      'Reemplazamos esa planilla frágil por un sistema de gestión a medida con roles, validaciones y base de datos ordenada.',
+    firstStep: 'Revisamos la planilla actual y los pasos críticos que no pueden fallar.',
+    serviceId: 'erp',
+    serviceTitle: 'Sistema de gestión a medida',
+    profiles: ['empresa', 'produce', 'local'],
+    keywords: 'excel planilla compartida formulas errores sistema gestion base datos',
+  },
+  {
+    id: 'turnos-agenda-caos',
+    title: 'Se superponen turnos o pierdo reservas por mensajes sueltos',
+    problem:
+      'Anotamos turnos entre WhatsApp, agenda de papel y recordatorios sueltos, y se escapan horarios.',
+    solution:
+      'Desarrollamos una aplicación web simple para tomar reservas, confirmar horarios y registrar asistencia sin cruces.',
+    firstStep: 'Mapeamos tus días, horarios y reglas de confirmación actuales.',
+    serviceId: 'webapp',
+    serviceTitle: 'Aplicación web interactiva',
+    profiles: ['servicios', 'local'],
+    keywords: 'turnos agenda reservas horarios clientes servicios cancelaciones',
+  },
+  {
+    id: 'sucursales-sin-comparar',
+    title: 'Tengo más de un local o vendedor y no sé cómo rinde cada uno',
+    problem:
+      'Veo el total al fin del mes, pero no puedo comparar sucursales, turnos ni vendedores a tiempo.',
+    solution:
+      'Centralizamos las ventas de cada punto en un tablero comparativo para detectar desvíos y productos fuertes por zona.',
+    firstStep: 'Revisamos qué sistema o planilla usa cada sucursal o vendedor hoy.',
+    serviceId: 'dashboard',
+    serviceTitle: 'Tablero de rentabilidad y ventas',
+    profiles: ['local', 'empresa'],
+    keywords: 'sucursales locales vendedores comparar rendimiento ventas equipo',
+  },
+  {
+    id: 'precios-desfasados',
+    title: 'Actualizo listas de precios tarde y vendo con margen viejo',
+    problem:
+      'Cuando cambian costos de proveedores o insumos, tardo días en recalcular listas y pierdo margen sin notarlo.',
+    solution:
+      'Automatizamos la actualización de costos y alertas de margen sobre tus listas y planillas con validación antes de publicar.',
+    firstStep: 'Vemos cómo recibís listas de proveedores y cómo calculás hoy tus precios.',
+    serviceId: 'automations',
+    serviceTitle: 'Automatización de tareas repetitivas',
+    profiles: ['local', 'produce', 'empresa'],
+    keywords: 'precios costos proveedores listas inflacion margen actualizar',
+  },
+  {
+    id: 'despacho-distribucion',
+    title: 'No tengo claro qué zona o cliente mayorista conviene priorizar',
+    problem:
+      'Repartimos en varias zonas y clientes, pero no medimos frecuencia de compra ni rentabilidad por recorrido.',
+    solution:
+      'Analizamos historial de entregas, ticket y frecuencia por cliente/zona para ordenar rutas, visitas y recompra.',
+    firstStep: 'Reunimos los remitos o ventas por cliente y localidad de los últimos meses.',
+    serviceId: 'seguimiento-clientes',
+    serviceTitle: 'Clientes y seguimiento ordenado',
+    profiles: ['produce', 'empresa'],
+    keywords: 'mayorista distribucion reparto zonas clientes frecuencia ticket',
+  },
+  {
+    id: 'imagen-profesional-b2b',
+    title: 'Cuando me buscan en Google no encuentran nada claro de mi empresa',
+    problem:
+      'Perdemos confianza frente a clientes más grandes porque solo tenemos un perfil de red social desordenado.',
+    solution:
+      'Construimos un sitio institucional claro con servicios, casos, preguntas frecuentes y vías directas de contacto medidas.',
+    firstStep: 'Definimos qué tiene que entender un cliente nuevo en los primeros segundos.',
+    serviceId: 'corporativa',
+    serviceTitle: 'Sitio corporativo / institucional',
+    profiles: ['servicios', 'empresa', 'produce'],
+    keywords: 'sitio web institucional empresa google confianza b2b presencia',
+  },
+  {
+    id: 'onboarding-equipo-rotacion',
+    title: 'Cada vez que entra alguien nuevo tengo que explicar todo de cero',
+    problem:
+      'Los procesos viven en la cabeza de dos personas y capacitar a alguien lleva semanas.',
+    solution:
+      'Ordenamos guías prácticas cortas o una plataforma interna de capacitación con los flujos y herramientas reales del equipo.',
+    firstStep: 'Identificamos las cinco tareas básicas que toda persona nueva necesita aprender.',
+    serviceId: 'elearning',
+    serviceTitle: 'Plataforma de cursos (LMS)',
+    profiles: ['empresa', 'servicios'],
+    keywords: 'capacitacion onboarding equipo procesos cursos internos rotacion',
+  },
 ];
