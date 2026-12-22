@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import ServicePage from '@/app/servicios/[slug]/page';
+import ServicePage, { generateMetadata } from '@/app/servicios/[slug]/page';
 import { findServiceBySlug, getRelatedServices } from '@/lib/services';
 
 let mockPathname = '/servicios/dashboard';
@@ -93,6 +93,19 @@ describe('/servicios/[slug] (ISS-231)', () => {
       });
       expect(link).toHaveAttribute('href', `/servicios/${item.id}`);
     }
+  });
+
+  it('genera metadata propia con canonical por slug y Open Graph del servicio', async () => {
+    const svc = findServiceBySlug('dashboard');
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ slug: 'dashboard' }),
+    });
+
+    expect(metadata.title).toBe(svc!.title);
+    expect(metadata.description).toBe(svc!.description);
+    expect(metadata.alternates?.canonical).toBe('/servicios/dashboard');
+    expect(metadata.openGraph?.url).toBe('https://bladopc.vercel.app/servicios/dashboard');
+    expect(String(metadata.openGraph?.title)).toContain(svc!.title);
   });
 
   it('no promete porcentajes ni expone el nombre real', async () => {

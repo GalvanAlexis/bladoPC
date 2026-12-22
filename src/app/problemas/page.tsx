@@ -4,14 +4,15 @@ import PageShell from '@/components/PageShell';
 import PageHero from '@/components/PageHero';
 import PageCTA from '@/components/PageCTA';
 import CaseFinder from '@/components/home/CaseFinder';
+import { buildPageMetadata } from '@/lib/seo';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Problemas frecuentes — Contame tu caso',
   description:
     'Elegí tu tipo de negocio o contá tu caso en pocas palabras y mirá cómo se resuelve con datos, automatización o IA aplicada. Soluciones concretas para emprendedores, comercios y PyMEs.',
-  alternates: { canonical: '/problemas' },
-};
+  path: '/problemas',
+});
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Hola Blado, te cuento mi caso: no encontré mi problema en el buscador y quiero ver cómo se puede resolver.'

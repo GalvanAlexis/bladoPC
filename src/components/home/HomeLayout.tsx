@@ -8,6 +8,7 @@ import HomeTeasers from '@/components/home/HomeTeasers';
 import PageCTA from '@/components/PageCTA';
 import RevealObserver from '@/components/home/RevealObserver';
 import SiteFooter from '@/components/SiteFooter';
+import SkipLink from '@/components/SkipLink';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -17,12 +18,7 @@ const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
 export default function HomeLayout() {
   return (
     <>
-      <a
-        href="#main-content"
-        className="fixed left-1/2 -translate-x-1/2 -top-[100%] focus:top-0 z-[9999] px-6 py-3 bg-[var(--accent)] text-[var(--accent-fg)] font-semibold text-sm rounded-b-lg no-underline transition-[top] duration-200"
-      >
-        Saltar al contenido principal
-      </a>
+      <SkipLink />
 
       <RevealObserver />
       <Navbar />

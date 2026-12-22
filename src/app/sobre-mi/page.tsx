@@ -3,13 +3,14 @@ import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import PageHero from '@/components/PageHero';
 import AboutSection from '@/components/home/AboutSection';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Sobre mí — Blado',
   description:
     'Blado, Técnico Superior en Ciencia de Datos e IA (ISFDyT N.º 57, Chascomús) y desarrollador full-stack. Trabajo con datos, no con suposiciones, para que PyMEs y emprendedores decidan con evidencia.',
-  alternates: { canonical: '/sobre-mi' },
-};
+  path: '/sobre-mi',
+});
 
 export default function SobreMiPage() {
   return (

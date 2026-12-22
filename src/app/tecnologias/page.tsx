@@ -8,13 +8,14 @@ import {
   TECH_EDUCATION,
   TECH_PROJECTS,
 } from '@/data/tech-stack-data';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Tecnologías y stack técnico',
   description:
     'Stack completo de BladoPC: Next.js 16, React 19, TypeScript, Tailwind 4, Prisma 7, PostgreSQL/Supabase, Sentry, Jest y GitHub Actions. Experiencia previa en Python, datos e IA, NestJS, FastAPI, Go y Laravel.',
-  alternates: { canonical: '/tecnologias' },
-};
+  path: '/tecnologias',
+});
 
 const PROFILE_LINKS = [
   { label: 'GitHub', href: 'https://github.com/GalvanAlexis' },

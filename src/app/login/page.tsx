@@ -6,7 +6,10 @@ import { useRouter } from 'next/navigation';
 import AppShell from '@/components/AppShell';
 import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
+import SiteFooter from '@/components/SiteFooter';
+import SkipLink from '@/components/SkipLink';
 import { createClient } from '@/lib/supabase/client';
+import { translateAuthError } from '@/lib/auth-errors';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -28,7 +31,7 @@ export default function LoginPage() {
       });
 
       if (authError) {
-        setError(authError.message);
+        setError(translateAuthError(authError.message));
         setLoading(false);
       } else {
         router.push('/mi-panel');
@@ -42,15 +45,18 @@ export default function LoginPage() {
 
   return (
     <AppShell>
+      <SkipLink />
       <Navbar />
       <Sidebar />
       <main
         id="main-content"
         tabIndex={-1}
         role="main"
-        className="notebook-grid min-h-screen flex items-center justify-center px-4 py-24"
+        className="notebook-grid flex min-h-screen flex-col"
+        style={{ paddingTop: '64px' }}
       >
-        <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-1 items-center justify-center px-4 py-12">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
           <div className="mb-6">
             <Link
               href="/"
@@ -89,7 +95,7 @@ export default function LoginPage() {
                 htmlFor="login-email"
                 className="block text-sm font-semibold text-[var(--foreground-2)] mb-1.5"
               >
-                Email
+                Correo electrónico
               </label>
               <input
                 id="login-email"
@@ -103,6 +109,8 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'login-error' : undefined}
                 className="w-full min-h-[48px] px-4 py-2.5 bg-[var(--background)] border border-[var(--border)] rounded-lg text-base text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors"
                 placeholder="tu@correo.com"
               />
@@ -124,6 +132,8 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? 'login-error' : undefined}
                 className="w-full min-h-[48px] px-4 py-2.5 bg-[var(--background)] border border-[var(--border)] rounded-lg text-base text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors"
                 placeholder="••••••••"
               />
@@ -131,6 +141,7 @@ export default function LoginPage() {
 
             {error ? (
               <div
+                id="login-error"
                 role="alert"
                 className="p-3 rounded-lg border border-[var(--badge-compleja-border)] bg-[var(--badge-compleja-bg)] text-[var(--badge-compleja-text)] text-sm"
               >
@@ -146,7 +157,9 @@ export default function LoginPage() {
               {loading ? 'Iniciando...' : 'Iniciar sesión'}
             </button>
           </form>
+          </div>
         </div>
+        <SiteFooter />
       </main>
     </AppShell>
   );

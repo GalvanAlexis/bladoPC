@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { AppProvider } from '@/lib/AppContext';
 import { MobileMenuProvider } from '@/lib/MobileMenuContext';
+import PrivacyNotice from '@/components/PrivacyNotice';
 
 function getOrCreateSessionId(): string {
   const key = 'blado_visitor_id';
@@ -55,41 +56,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {children}
 
         {showPrivacyNotice && (
-          <div
-            role="status"
-            aria-live="polite"
-            style={{
-              position: 'fixed',
-              bottom: 'calc(78px + env(safe-area-inset-bottom, 0px))',
-              left: '16px',
-              right: '16px',
-              zIndex: 50,
-              maxWidth: '340px',
-              padding: '12px 16px',
-              borderRadius: '10px',
-              border: '1px solid var(--border)',
-              background: 'var(--surface)',
-              color: 'var(--foreground-2)',
-              fontSize: '13px',
-              boxShadow: 'var(--card-shadow-lg)',
-            }}
-          >
-            Este sitio registra datos anonimos de visita (pagina, pais, dispositivo) con fines estadisticos.
-            <button
-              onClick={() => setShowPrivacyNotice(false)}
-              style={{
-                marginLeft: '8px',
-                background: 'none',
-                border: 'none',
-                color: 'var(--muted)',
-                cursor: 'pointer',
-                fontSize: '12px',
-              }}
-              aria-label="Cerrar aviso"
-            >
-              {'\u2715'}
-            </button>
-          </div>
+          <PrivacyNotice onClose={() => setShowPrivacyNotice(false)} />
         )}
       </MobileMenuProvider>
     </AppProvider>
