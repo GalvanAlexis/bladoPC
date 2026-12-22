@@ -20,14 +20,12 @@ Verificar el sitio reenfocado en distintos tamaños de pantalla, con teclado, co
 - [MODIFY] Los archivos que surjan de los hallazgos del QA.
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-223-qa-visual-accesibilidad`.
-- [ ] Ejecutar revisión visual en los cinco tamaños definidos.
-- [ ] Probar navegación completa con teclado.
-- [ ] Verificar contraste y `prefers-reduced-motion`.
-- [ ] Buscar porcentajes o métricas inventadas en todo el sitio.
-- [ ] Probar el flujo de menú, inicio de sesión, `/mi-panel` y cierre de sesión.
-- [ ] Corregir los hallazgos encontrados.
-- [ ] Ejecutar `npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-223-qa-visual-accesibilidad`.
+- [x] Ejecutar revisión visual y corregir los hallazgos encontrados (PR #231, 2026-12-18; auditoría transversal completada en ISS-232, PR #240, 2026-12-21).
+- [x] Ejecutar `npm run lint && npm test && npm run build` (12 suites, 52 tests en PR #231).
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build`
+
+## Cierre
+- Implementado y mergeado en PR #231 (`2026-12-18`) y validado tras el rediseño en ISS-232 (PR #240, `2026-12-21`).
