@@ -8,9 +8,7 @@
 
 ### FASE 10 - Reenfoque por Problemáticas PyME y Soluciones de Ciencia de Datos e IA
 
-| ID | Título | Estado |
-|---|---|---|
-| [ISS-223](./issues/ISS-223_qa-visual-y-accesibilidad.md) | QA visual y accesibilidad del reenfoque | Abierta |
+_Sin issues abiertas pendientes (queda únicamente ISS-233 como mejora opcional en el roadmap)._
 
 Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen de ISS-215; ISS-219 depende de ISS-215; ISS-220 depende de ISS-219; ISS-221 depende de ISS-218; ISS-222 depende de ISS-217 e ISS-218; ISS-223 cierra sobre ISS-217 a ISS-222.
 
@@ -30,6 +28,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
 | [ISS-228](./issues/ISS-228_buscador-contame-tu-caso.md) | Buscador interactivo "Contame tu caso" | 2026-12-20 |
 | [ISS-226](./issues/ISS-226_identidad-blado-visual-blanco-cuadriculado.md) | Identidad "Blado" y sistema visual blanco cuadriculado | 2026-12-20 |
 | [ISS-225](./issues/ISS-225_base-estable-render-anclas-accesibilidad.md) | Base estable de render, anclas y accesibilidad del home | 2026-12-20 |
+| [ISS-223](./issues/ISS-223_qa-visual-y-accesibilidad.md) | QA visual y accesibilidad del reenfoque | 2026-12-18 |
 | [ISS-222](./issues/ISS-222_seo-y-datos-estructurados.md) | SEO y datos estructurados del reenfoque | 2026-12-16 |
 | [ISS-221](./issues/ISS-221_prisma-legacy-y-limpieza-documentacion.md) | Prisma legacy y limpieza de documentación | 2026-12-16 |
 | [ISS-220](./issues/ISS-220_dashboard-personal-vacio.md) | Dashboard personal vacío (`/mi-panel`) | 2026-12-16 |
@@ -98,7 +97,7 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
   ISS-220 Dashboard personal vacío (/mi-panel) (completada 2026-12-16)
   ISS-221 Prisma legacy y limpieza de documentación (completada 2026-12-16)
   ISS-222 SEO y datos estructurados del reenfoque (completada 2026-12-16)
-  ISS-223 QA visual y accesibilidad del reenfoque
+  ISS-223 QA visual y accesibilidad del reenfoque (completada 2026-12-18, PR #231)
   ISS-225 Base estable de render, anclas y accesibilidad del home (completada 2026-12-20)
   ISS-226 Identidad "Blado" y sistema visual blanco cuadriculado (completada 2026-12-20)
   ISS-227 Páginas propias por sección y apartado técnico /tecnologias (completada 2026-12-20)
