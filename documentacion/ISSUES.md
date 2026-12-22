@@ -6,11 +6,14 @@
 
 ## OPEN — Pendientes
 
-### FASE 10 - Reenfoque por Problemáticas PyME y Soluciones de Ciencia de Datos e IA
+### FASE 11 - Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular
 
-_Sin issues abiertas pendientes (queda únicamente ISS-233 como mejora opcional en el roadmap)._
+| ID | Título | Estado |
+|---|---|---|
+| [ISS-234](./issues/ISS-234_casos-carrusel-lateral-tarjetas.md) | Ampliación de casos y carrusel lateral con tarjetas desplegables | Abierta |
+| [ISS-235](./issues/ISS-235_boton-whatsapp-circular-siempre-visible.md) | Botón flotante circular de WhatsApp siempre visible con mensaje estándar | Abierta |
 
-Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen de ISS-215; ISS-219 depende de ISS-215; ISS-220 depende de ISS-219; ISS-221 depende de ISS-218; ISS-222 depende de ISS-217 e ISS-218; ISS-223 cierra sobre ISS-217 a ISS-222.
+Notas: `ISS-234` e `ISS-235` son independientes entre sí (`ISS-233` permanece opcional en el roadmap de Fase 10).
 
 ---
 
@@ -107,4 +110,8 @@ Orden de dependencias: ISS-214 -> ISS-215 -> ISS-216; ISS-217 e ISS-218 dependen
   ISS-231 Catálogo y detalle de servicio orientados a móvil (completada 2026-12-21)
   ISS-232 QA visual, accesibilidad y textos del rediseño (completada 2026-12-21)
   ISS-233 Tracking de eventos de interacción (opcional)
+
+[FASE 11 — Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular — abierta]
+  ISS-234 Ampliación de casos y carrusel lateral con tarjetas desplegables (pendiente)
+  ISS-235 Botón flotante circular de WhatsApp siempre visible con mensaje estándar (pendiente)
 ```
