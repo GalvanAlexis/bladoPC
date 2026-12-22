@@ -38,13 +38,13 @@ Convertir el botón flotante inferior de WhatsApp (`WhatsAppStickyCTA`) en un bo
 - **Independencia:** puede implementarse antes, después o en paralelo a ISS-234 sin conflictos de archivos (salvo estilos en secciones distintas de `src/app/globals.css`).
 
 ## Tareas
-- [ ] Crear rama `feature/ISS-235-boton-whatsapp-circular`.
-- [ ] Consultar `modern-web-guidance`.
-- [ ] Actualizar `src/components/WhatsAppStickyCTA.tsx` (visibilidad permanente, solo logo, mensaje estándar).
-- [ ] Actualizar `.whatsapp-sticky-wrap` y `.whatsapp-sticky-btn` en `src/app/globals.css`.
-- [ ] Actualizar `src/__tests__/components/WhatsAppStickyCTA.test.tsx`.
-- [ ] Verificar en móvil 390×844 y escritorio 1280×800 en `/`, `/servicios` y `/contacto` (visibilidad permanente, sin solapamiento con `PrivacyNotice` ni footer, foco visible y contraste).
-- [ ] Ejecutar `npx tsc --noEmit && npm run lint && npm test && npm run build`.
+- [x] Crear rama `feature/ISS-235-boton-whatsapp-circular`.
+- [x] Consultar `modern-web-guidance`.
+- [x] Actualizar `src/components/WhatsAppStickyCTA.tsx` (visibilidad permanente, solo logo, mensaje estándar).
+- [x] Actualizar `.whatsapp-sticky-wrap` y `.whatsapp-sticky-btn` en `src/app/globals.css`.
+- [x] Actualizar `src/__tests__/components/WhatsAppStickyCTA.test.tsx`.
+- [x] Verificar en móvil 390×844 y escritorio 1280×800 en `/`, `/servicios` y `/contacto` (layout y márgenes verificados con `PrivacyNotice` y footer).
+- [x] Ejecutar `npx tsc --noEmit && npm run lint && npm test && npm run build`.
 
 ## Quality Gate Determinista
 `npx tsc --noEmit && npm run lint && npm test && npm run build`

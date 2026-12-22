@@ -11,9 +11,8 @@
 | ID | Título | Estado |
 |---|---|---|
 | [ISS-234](./issues/ISS-234_casos-carrusel-lateral-tarjetas.md) | Ampliación de casos y carrusel lateral con tarjetas desplegables | Abierta |
-| [ISS-235](./issues/ISS-235_boton-whatsapp-circular-siempre-visible.md) | Botón flotante circular de WhatsApp siempre visible con mensaje estándar | Abierta |
 
-Notas: `ISS-234` e `ISS-235` son independientes entre sí (`ISS-233` permanece opcional en el roadmap de Fase 10).
+Notas: `ISS-234` es independiente de `ISS-235` (`ISS-233` permanece opcional en el roadmap de Fase 10).
 
 ---
 
@@ -23,6 +22,7 @@ Notas: `ISS-234` e `ISS-235` son independientes entre sí (`ISS-233` permanece o
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-235](./issues/ISS-235_boton-whatsapp-circular-siempre-visible.md) | Botón flotante circular de WhatsApp siempre visible con mensaje estándar | 2026-12-21 |
 | [ISS-232](./issues/ISS-232_qa-visual-accesibilidad-textos.md) | QA visual, accesibilidad y textos del rediseño | 2026-12-21 |
 | [ISS-231](./issues/ISS-231_catalogo-detalle-movil.md) | Catálogo y detalle de servicio orientados a móvil | 2026-12-21 |
 | [ISS-230](./issues/ISS-230_navegacion-rutas-dialog-nativo.md) | Navegación por rutas con menú móvil en `<dialog>` nativo | 2026-12-21 |
@@ -113,5 +113,5 @@ Notas: `ISS-234` e `ISS-235` son independientes entre sí (`ISS-233` permanece o
 
 [FASE 11 — Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular — abierta]
   ISS-234 Ampliación de casos y carrusel lateral con tarjetas desplegables (pendiente)
-  ISS-235 Botón flotante circular de WhatsApp siempre visible con mensaje estándar (pendiente)
+  ISS-235 Botón flotante circular de WhatsApp siempre visible con mensaje estándar (completada 2026-12-21)
 ```
