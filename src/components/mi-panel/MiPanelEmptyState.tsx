@@ -106,7 +106,7 @@ export default function MiPanelEmptyState({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp inline-flex min-h-[44px] items-center justify-center px-4 py-2 text-sm"
+              className="link-whatsapp"
             >
               Escribir por WhatsApp
             </a>

@@ -8,7 +8,6 @@ import userEvent from '@testing-library/user-event';
 import HeroSection from '@/components/home/HeroSection';
 import { HEADLINE_PHRASES, ROTATION_INTERVAL_MS } from '@/components/home/HeroHeadlineRotator';
 import { AppContext } from '@/lib/AppContext';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 const originalMatchMedia = window.matchMedia;
 
@@ -19,7 +18,7 @@ describe('HeroSection', () => {
     window.matchMedia = originalMatchMedia;
   });
 
-  it('renderiza el titular inicial orientado al problema, el rol, la descripción y el CTA secundario', () => {
+  it('renderiza el titular inicial orientado al problema, el rol, la descripción y el CTA principal', () => {
     render(<HeroSection />);
 
     expect(HEADLINE_PHRASES[0]).toBe(
@@ -115,16 +114,16 @@ describe('HeroSection', () => {
     );
   });
 
-  it('enlaza al WhatsApp configurado con mensaje precargado', () => {
+  it('no ofrece botón grande de WhatsApp en el hero (ISS-237)', () => {
     render(<HeroSection />);
 
-    const link = screen.getByRole('link', { name: /contame tu problema por whatsapp/i });
-    const href = link.getAttribute('href') ?? '';
-
-    expect(href.startsWith(`https://wa.me/${WHATSAPP_NUMBER}`)).toBe(true);
-    expect(href).toContain('text=');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(
+      screen.queryByRole('link', { name: /contame tu problema por whatsapp/i })
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /ver soluciones/i })).toHaveAttribute(
+      'href',
+      '/servicios'
+    );
   });
 
   it('no conserva textos del servicio de reparación de PC', () => {

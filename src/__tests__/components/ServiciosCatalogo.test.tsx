@@ -51,14 +51,15 @@ describe('ServiciosCatalogo (ISS-218)', () => {
     expect(container.textContent).not.toMatch(/%/);
   });
 
-  it('ofrece contacto por WhatsApp para el problema del negocio', () => {
+  it('ofrece buscar por problema en lugar de botón grande de WhatsApp (ISS-237)', () => {
     render(<ServiciosCatalogo />);
 
-    const ctas = screen.getAllByRole('link', { name: /contame tu problema por whatsapp/i });
-    expect(ctas.length).toBeGreaterThan(0);
-    const href = ctas[0].getAttribute('href') ?? '';
-    expect(href).toContain('https://wa.me/');
-    expect(decodeURIComponent(href)).toMatch(/problema/i);
+    expect(
+      screen.queryByRole('link', { name: /contame tu problema por whatsapp/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole('link', { name: /buscar por problema/i }).length
+    ).toBeGreaterThan(0);
   });
 
   it('cada tarjeta es un único destino al detalle, sin botones extra', () => {

@@ -9,11 +9,6 @@ import PageCTA from '@/components/PageCTA';
 import RevealObserver from '@/components/home/RevealObserver';
 import SiteFooter from '@/components/SiteFooter';
 import SkipLink from '@/components/SkipLink';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
-
-const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hola Blado, te cuento el problema de mi negocio: quiero ordenar mis datos y decidir con evidencia.'
-)}`;
 
 export default function HomeLayout() {
   return (
@@ -43,15 +38,9 @@ export default function HomeLayout() {
           description="Contame qué te cuesta hoy en tu negocio, sin tecnicismos. Vemos si puedo ayudarte y cuál sería el primer paso posible."
           actions={[
             {
-              label: 'Contame tu caso por WhatsApp',
-              href: WHATSAPP_HREF,
-              variant: 'whatsapp',
-              external: true,
-            },
-            {
               label: 'Ir a contacto',
               href: '/contacto',
-              variant: 'secondary',
+              variant: 'primary',
             },
           ]}
         />

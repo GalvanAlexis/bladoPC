@@ -13,7 +13,6 @@ import {
   getRelatedServices,
 } from '@/lib/services';
 import { buildPageMetadata } from '@/lib/seo';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 export const dynamicParams = false;
 
@@ -40,9 +39,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const category = findCategory(svc.category);
   const colors = getComplexityColors(svc.complexity);
   const related = getRelatedServices(svc.id, 3);
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hola Blado, me interesa la solución de ${svc.title} para mi negocio. Te cuento qué necesito:`
-  )}`;
 
   return (
     <PageShell>
@@ -230,13 +226,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         title="¿Arrancamos?"
         description="Contame cómo trabaja hoy tu negocio y te digo si esta solución es la que necesitás, sin compromiso."
         actions={[
-          {
-            label: 'Hablar por WhatsApp',
-            href: whatsappHref,
-            variant: 'whatsapp',
-            external: true,
-          },
-          { label: 'Ver catálogo completo', href: '/servicios', variant: 'secondary' },
+          { label: 'Ver catálogo completo', href: '/servicios', variant: 'primary' },
         ]}
       />
     </PageShell>

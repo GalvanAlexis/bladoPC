@@ -1,10 +1,6 @@
 import React from 'react';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
-const WHATSAPP_MESSAGE =
-  'Hola Blado, te cuento el problema de mi negocio: quiero ordenar mis datos y decidir con evidencia.';
-
-const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const GMAIL_COMPOSE =
   'https://mail.google.com/mail/?view=cm&fs=1&to=alexisvladimirgalvan@gmail.com&su=Consulta%20sobre%20datos%20para%20mi%20negocio';
 
@@ -62,10 +58,12 @@ export default function ContactSection() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                href={WHATSAPP_HREF}
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                  'Hola Blado, te cuento el problema de mi negocio: quiero ordenar mis datos y decidir con evidencia.'
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp w-full sm:w-auto"
+                className="link-whatsapp"
               >
                 Contame tu problema por WhatsApp
               </a>

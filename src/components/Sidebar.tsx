@@ -181,7 +181,7 @@ export default function Sidebar() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-whatsapp"
+            className="link-whatsapp"
             style={{ width: '100%' }}
           >
             Consultar por WhatsApp
