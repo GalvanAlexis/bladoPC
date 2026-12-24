@@ -15,10 +15,10 @@ export const HOME_TEASERS: HomeTeaser[] = [
   },
   {
     href: '/problemas',
-    kicker: 'Buscador completo',
+    kicker: 'Problemas frecuentes',
     title: 'Todos los problemas frecuentes',
     description:
-      'Los 14 casos con su solución, primer paso y contacto directo por WhatsApp.',
+      'Los casos frecuentes con su solución, primer paso y contacto directo por WhatsApp.',
   },
   {
     href: '/como-trabajo',

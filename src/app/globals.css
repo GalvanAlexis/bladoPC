@@ -707,28 +707,7 @@ p, li {
   }
 }
 
-/* ─── Buscador de casos (ISS-237): campo táctil cómodo y ayuda de swipe ─── */
-.case-search-input {
-  min-height: 52px;
-  width: 100%;
-  flex: 1 1 auto;
-  border-radius: 12px;
-  border: 1px solid var(--border-strong);
-  background: var(--background);
-  padding: 14px 18px;
-  font-size: 16px; /* evita el zoom automático del teclado en iOS */
-  color: var(--foreground);
-  touch-action: manipulation;
-}
-.case-search-input::placeholder {
-  color: var(--muted);
-}
-.case-search-input:focus-visible {
-  border-color: var(--accent);
-  outline: 3px solid var(--accent-glow);
-  outline-offset: 0;
-}
-
+/* ─── Ayuda de swipe del carrusel de casos (ISS-237) ─── */
 .case-swipe-hint {
   display: none;
 }
@@ -783,16 +762,17 @@ p, li {
   scroll-snap-align: start;
 }
 
+/* Tarjetas protagonistas (ISS-238): más grandes, legibles y con asomo de la siguiente */
 .case-card-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  width: clamp(248px, 72vw, 304px);
-  min-height: 158px;
-  padding: 18px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
+  gap: 10px;
+  width: clamp(280px, 82vw, 380px);
+  min-height: clamp(196px, 24vw, 230px);
+  padding: 24px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   text-align: left;
   cursor: pointer;

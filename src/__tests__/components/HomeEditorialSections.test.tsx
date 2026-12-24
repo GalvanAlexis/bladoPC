@@ -10,20 +10,20 @@ import FAQSection from '@/components/home/FAQSection';
 import { FAQ_DATA } from '@/data/faq-data';
 
 describe('ProblemsSection', () => {
-  it('integra el buscador de casos en la sección de problemas sin porcentajes', () => {
+  it('muestra las tarjetas de problemas en carrusel, sin buscador ni porcentajes', () => {
     const { container } = render(<ProblemsSection />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: /problemas frecuentes/i })
     ).toBeInTheDocument();
-    expect(screen.getByLabelText(/contame tu caso/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Vendo por redes o web' })
-    ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /no sé cuánto gano por producto/i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/\d+ casos en carrusel/i)).toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByText(/contame tu caso/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /vendo por redes o web/i })
+    ).not.toBeInTheDocument();
     expect(container.textContent).not.toMatch(/%/);
   });
 });
