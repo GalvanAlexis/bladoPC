@@ -18,6 +18,7 @@ _Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de F
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-241](./issues/ISS-241_og-image-nuevo-favicon.md) | El nuevo favicon también se usa como og:image del link compartido | 2026-12-24 |
 | [ISS-240](./issues/ISS-240_titulo-explorar-profesional.md) | Título profesional en el bloque Explorar y tarjetas reducidas a Servicios y Preguntas frecuentes | 2026-12-24 |
 | [ISS-239](./issues/ISS-239-solo-logo-whatsapp-verde.md) | Solo el logo circular de WhatsApp conserva el verde de marca | 2026-12-24 |
 | [ISS-238](./issues/ISS-238_tarjetas-problemas-protagonistas.md) | Tarjetas de problemas protagonistas, sin buscador ni selector de tipo de negocio | 2026-12-24 |

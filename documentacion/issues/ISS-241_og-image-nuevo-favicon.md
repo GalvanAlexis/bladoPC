@@ -15,9 +15,9 @@ Reemplazar `public/og-image.png` por el nuevo favicon `public/icono.png`, de mod
 - `documentacion/ISSUES.md` - registro.
 
 ## Tareas
-- [ ] Crear rama `fix/ISS-241-og-image-nuevo-favicon`.
-- [ ] Consultar `modern-web-guidance` antes de codificar.
-- [ ] Reemplazar `public/og-image.png` por `public/icono.png`.
+- [x] Crear rama `fix/ISS-241-og-image-nuevo-favicon`.
+- [x] Consultar `modern-web-guidance` antes de codificar.
+- [x] Reemplazar `public/og-image.png` por `public/icono.png`.
 - [ ] `npm run lint && npm test && npm run build`.
 - [ ] Commit, PR, merge a `master` y `git pull`.
 - [ ] Registrar aprendizaje en ECC Memory Vault.
