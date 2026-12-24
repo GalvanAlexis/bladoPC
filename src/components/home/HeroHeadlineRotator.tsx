@@ -110,7 +110,7 @@ export default function HeroHeadlineRotator() {
               setUserPaused((prev) => !prev);
             }}
             aria-label={userPaused ? 'Reanudar titulares' : 'Pausar titulares'}
-            className="inline-flex items-center px-2 font-mono-tabular text-[11px] font-medium text-[var(--muted)] underline decoration-[var(--border)] underline-offset-4 hover:text-[var(--foreground)] cursor-pointer"
+            className="inline-flex items-center px-2 font-mono-tabular text-[11px] font-medium text-[var(--muted)] underline decoration-[var(--accent)] underline-offset-4 hover:text-[var(--foreground)] cursor-pointer"
             style={{ minHeight: '44px', background: 'transparent', border: 'none' }}
           >
             {userPaused ? 'Reanudar' : 'Pausar'}

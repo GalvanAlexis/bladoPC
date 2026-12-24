@@ -117,7 +117,7 @@ export default function ContactSection() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--foreground)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--foreground)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     style={{ minHeight: '44px' }}
                   >
                     <span aria-hidden="true" className="text-[var(--muted-light)]">

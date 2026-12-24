@@ -18,6 +18,7 @@ _Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de F
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-236](./issues/ISS-236_paleta-blanco-dorado-rojo-ui-ux.md) | Paleta acotada blanco, dorado y rojo con mejoras de UI/UX | 2026-12-24 |
 | [ISS-235](./issues/ISS-235_boton-whatsapp-circular-siempre-visible.md) | Botón flotante circular de WhatsApp siempre visible con mensaje estándar | 2026-12-21 |
 | [ISS-234](./issues/ISS-234_casos-carrusel-lateral-tarjetas.md) | Ampliación de casos y carrusel lateral con tarjetas desplegables | 2026-12-21 |
 | [ISS-232](./issues/ISS-232_qa-visual-accesibilidad-textos.md) | QA visual, accesibilidad y textos del rediseño | 2026-12-21 |

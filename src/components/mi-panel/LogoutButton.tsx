@@ -37,13 +37,13 @@ export default function LogoutButton() {
         type="button"
         onClick={handleLogout}
         disabled={loading}
-        className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+        className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
       >
         {loading ? 'Cerrando sesión...' : 'Cerrar sesión'}
       </button>
 
       {error ? (
-        <p role="alert" className="text-xs text-[var(--accent-warm)] m-0">
+        <p role="alert" className="text-xs text-[var(--red-text)] m-0">
           {error}
         </p>
       ) : null}
