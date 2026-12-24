@@ -57,7 +57,7 @@ describe('Páginas propias — metadata (ISS-227)', () => {
 });
 
 describe('/problemas', () => {
-  it('muestra el buscador Contame tu caso dentro del shell y con CTA contextual', () => {
+  it('muestra las tarjetas de problemas dentro del shell y con CTA contextual', () => {
     mockPathname = '/problemas';
     render(<ProblemasPage />);
 
@@ -68,10 +68,14 @@ describe('/problemas', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /empezá por lo que te pasa hoy/i })
     ).toBeInTheDocument();
-    expect(screen.getByLabelText(/contame tu caso/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Vendo por redes o web' })
+      screen.getByRole('button', { name: /no sé cuánto gano por producto/i })
     ).toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByText(/contame tu caso/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /vendo por redes o web/i })
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /ver catálogo completo/i })).toHaveAttribute(
       'href',
       '/servicios'

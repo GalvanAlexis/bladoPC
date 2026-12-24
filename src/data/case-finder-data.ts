@@ -1,8 +1,3 @@
-export interface CaseProfile {
-  id: string;
-  label: string;
-}
-
 export interface CaseItem {
   id: string;
   title: string;
@@ -14,14 +9,6 @@ export interface CaseItem {
   profiles: string[];
   keywords: string;
 }
-
-export const CASE_PROFILES: CaseProfile[] = [
-  { id: 'redes', label: 'Vendo por redes o web' },
-  { id: 'local', label: 'Tengo un local o comercio' },
-  { id: 'servicios', label: 'Doy servicios' },
-  { id: 'empresa', label: 'Tengo una empresa o equipo' },
-  { id: 'produce', label: 'Produzco o distribuyo' },
-];
 
 export const CASE_ITEMS: CaseItem[] = [
   {

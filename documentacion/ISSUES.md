@@ -8,7 +8,11 @@
 
 ### FASE 11 - Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular
 
-_Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
+| ID | Título | Estado |
+|---|---|---|
+| [ISS-238](./issues/ISS-238_tarjetas-problemas-protagonistas.md) | Tarjetas de problemas protagonistas, sin buscador ni selector de tipo de negocio | En curso (2026-12-24) |
+
+_Sin otras issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
 
 ---
 

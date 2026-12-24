@@ -20,9 +20,9 @@ export default function ProblemsSection() {
             Problemas frecuentes
           </h2>
           <p className="reveal mt-4 text-base sm:text-lg leading-relaxed text-[var(--foreground-2)]">
-            Situaciones que aparecen en comercios, PyMEs y emprendimientos. Buscá la
-            tuya o elegí tu tipo de negocio para ver cómo se resuelve con datos, sin
-            fórmulas mágicas.
+            Situaciones que aparecen en comercios, PyMEs y emprendimientos. Deslizá
+            entre las tarjetas y tocá la que se parezca a la tuya para ver cómo se
+            resuelve con datos, sin fórmulas mágicas.
           </p>
         </div>
 

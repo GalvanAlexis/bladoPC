@@ -7,9 +7,9 @@ import CaseFinder from '@/components/home/CaseFinder';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Problemas frecuentes - Contame tu caso',
+  title: 'Problemas frecuentes - Soluciones concretas con datos',
   description:
-    'Elegí tu tipo de negocio o contá tu caso en pocas palabras y mirá cómo se resuelve con datos, automatización o IA aplicada. Soluciones concretas para emprendedores, comercios y PyMEs.',
+    'Situaciones frecuentes en emprendimientos, comercios y PyMEs: deslizá entre las tarjetas y tocá tu problema para ver cómo se resuelve con datos, automatización o IA aplicada.',
   path: '/problemas',
 });
 
@@ -19,7 +19,7 @@ export default function ProblemasPage() {
       <PageHero
         kicker="Problemas frecuentes"
         title="Empezá por lo que te pasa hoy"
-        description="Buscá tu problema o elegí tu tipo de negocio. Te muestro cómo se puede resolver con datos, automatización o IA aplicada, sin fórmulas mágicas ni promesas infladas."
+        description="Deslizá entre los problemas más comunes y tocá la tarjeta que se parezca al tuyo. Te muestro cómo se puede resolver con datos, automatización o IA aplicada, sin fórmulas mágicas ni promesas infladas."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/servicios" className="btn-secondary w-full sm:w-auto">
@@ -32,7 +32,7 @@ export default function ProblemasPage() {
       </PageHero>
 
       <section
-        aria-label="Buscador de casos"
+        aria-label="Problemas frecuentes en carrusel"
         className="notebook-grid section-padding border-t border-[var(--border)]"
       >
         <div className="section-container">

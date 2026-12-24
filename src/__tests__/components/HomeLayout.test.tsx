@@ -54,15 +54,16 @@ describe('HomeLayout — home corto con teasers (ISS-229)', () => {
     }
   });
 
-  it('el buscador del home muestra todos los casos en carrusel y el enlace al buscador completo', () => {
+  it('la sección de problemas del home muestra las tarjetas en carrusel sin buscador', () => {
     render(<HomeLayout />);
 
-    expect(screen.getByText(/\d+ casos en carrusel/i)).toBeInTheDocument();
     expect(
       screen.getByRole('region', { name: /casos frecuentes/i })
     ).toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByText(/contame tu caso/i)).not.toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /abrir buscador completo/i })
+      screen.getByRole('link', { name: /ver todos los problemas/i })
     ).toHaveAttribute('href', '/problemas');
   });
 

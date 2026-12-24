@@ -1,63 +1,34 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CaseFinder from '@/components/home/CaseFinder';
-import { CASE_ITEMS, CASE_PROFILES } from '@/data/case-finder-data';
+import { CASE_ITEMS } from '@/data/case-finder-data';
 import { CATALOGO } from '@/lib/services';
 
-describe('CaseFinder - carrusel lateral de casos y tarjeta desplegable (ISS-234)', () => {
+describe('CaseFinder - carrusel lateral de casos y tarjeta desplegable (ISS-234, ISS-238)', () => {
   it('incluye al menos 22 casos válidos vinculados a servicios existentes', () => {
     expect(CASE_ITEMS.length).toBeGreaterThanOrEqual(22);
 
     const validServiceIds = new Set(CATALOGO.map((service) => service.id));
     for (const item of CASE_ITEMS) {
       expect(validServiceIds.has(item.serviceId)).toBe(true);
-      expect(item.profiles.length).toBeGreaterThan(0);
     }
   });
 
-  it('muestra todos los casos en carrusel lateral sin duplicar botones accesibles', () => {
+  it('muestra todos los casos en carrusel lateral sin buscador ni selector de tipo de negocio', () => {
     render(<CaseFinder />);
 
-    expect(screen.getByText(`${CASE_ITEMS.length} casos en carrusel`)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /casos frecuentes/i })).toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(
-      screen.getByRole('region', { name: /casos frecuentes/i })
-    ).toBeInTheDocument();
+      screen.queryByRole('button', { name: /vendo por redes o web/i })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/contame tu caso/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/casos en carrusel/i)).not.toBeInTheDocument();
 
     const cards = screen.getAllByRole('button', { name: /ver solución:/i });
     expect(cards).toHaveLength(CASE_ITEMS.length);
-  });
-
-  it('filtra por tipo de negocio y permite desactivar el filtro', async () => {
-    const user = userEvent.setup();
-    render(<CaseFinder />);
-
-    const profileButton = screen.getByRole('button', { name: 'Produzco o distribuyo' });
-    await user.click(profileButton);
-
-    expect(profileButton).toHaveAttribute('aria-pressed', 'true');
-    const expected = CASE_ITEMS.filter((item) => item.profiles.includes('produce')).length;
-    expect(screen.getByText(`${expected} casos encontrados`)).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('button', { name: /ver solución:/i })
-    ).toHaveLength(expected);
-
-    await user.click(profileButton);
-    expect(profileButton).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText(`${CASE_ITEMS.length} casos en carrusel`)).toBeInTheDocument();
-    expect(CASE_PROFILES.length).toBe(5);
-  });
-
-  it('busca ignorando tildes y mayúsculas', async () => {
-    const user = userEvent.setup();
-    render(<CaseFinder />);
-
-    await user.type(screen.getByLabelText(/contame tu caso/i), 'quedo sin stock');
-
-    expect(screen.getByText('1 caso encontrado')).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /compro de más o me quedo sin stock/i })
-    ).toBeInTheDocument();
   });
 
   it('al hacer clic en una tarjeta abre el detalle con solución breve, WhatsApp contextual y cierre', async () => {
@@ -107,16 +78,31 @@ describe('CaseFinder - carrusel lateral de casos y tarjeta desplegable (ISS-234)
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('muestra un estado vacío útil y permite limpiar filtros', async () => {
-    const user = userEvent.setup();
-    render(<CaseFinder />);
+  it('el primer contacto con el carrusel pausa la rotación y lo deja deslizable', () => {
+    const { container } = render(<CaseFinder />);
+    const viewport = container.querySelector('.case-carousel-viewport') as HTMLElement;
 
-    await user.type(screen.getByLabelText(/contame tu caso/i), 'zzzzz');
-    expect(screen.getByText('0 casos encontrados')).toBeInTheDocument();
-    expect(screen.getByText(/no encontramos ese caso/i)).toBeInTheDocument();
+    expect(viewport).toHaveAttribute('data-manual', 'false');
+    expect(viewport).toHaveAttribute('data-rotating', 'true');
 
-    await user.click(screen.getByRole('button', { name: 'Ver todos los casos' }));
-    expect(screen.getByText(`${CASE_ITEMS.length} casos en carrusel`)).toBeInTheDocument();
-    expect(screen.getByLabelText(/contame tu caso/i)).toHaveValue('');
+    fireEvent.pointerDown(viewport, { pointerType: 'touch' });
+
+    expect(viewport).toHaveAttribute('data-manual', 'true');
+    expect(viewport).toHaveAttribute('data-rotating', 'false');
+    expect(
+      screen.getByRole('button', { name: /reanudar rotación/i })
+    ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('muestra el enlace a la página completa solo cuando se solicita', () => {
+    const { rerender } = render(<CaseFinder />);
+    expect(
+      screen.queryByRole('link', { name: /ver todos los problemas/i })
+    ).not.toBeInTheDocument();
+
+    rerender(<CaseFinder showFullPageLink />);
+    expect(
+      screen.getByRole('link', { name: /ver todos los problemas/i })
+    ).toHaveAttribute('href', '/problemas');
   });
 });
