@@ -59,7 +59,7 @@ export default function Navbar() {
             style={{
               minHeight: '44px',
               background: 'var(--surface)',
-              borderColor: 'var(--border)',
+              borderColor: 'var(--border-strong)',
               color: 'var(--foreground)',
             }}
           >
@@ -89,7 +89,7 @@ export default function Navbar() {
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                className="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
+                className="nav-link inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
                 style={{
                   minHeight: '44px',
                   color: isActive(item.href) ? 'var(--accent)' : 'var(--foreground-2)',
@@ -110,7 +110,7 @@ export default function Navbar() {
               style={{
                 minHeight: '44px',
                 background: 'var(--surface)',
-                borderColor: 'var(--border)',
+                borderColor: 'var(--border-strong)',
                 color: 'var(--foreground-2)',
               }}
             >
@@ -121,7 +121,7 @@ export default function Navbar() {
           <Link
             href="/login"
             aria-current={isActive('/login') ? 'page' : undefined}
-            className="hidden md:inline-flex items-center px-3 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
+            className="nav-link hidden md:inline-flex items-center px-3 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
             style={{
               minHeight: '44px',
               color: isActive('/login') ? 'var(--accent)' : 'var(--foreground-2)',
@@ -139,7 +139,7 @@ export default function Navbar() {
               minWidth: '44px',
               minHeight: '44px',
               background: 'var(--surface)',
-              borderColor: 'var(--border)',
+              borderColor: 'var(--border-strong)',
               color: 'var(--foreground-2)',
             }}
           >

@@ -135,12 +135,7 @@ export default function ServiciosCatalogo() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setActiveFilter(filter.id)}
-                  className="min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors"
-                  style={{
-                    borderColor: active ? 'var(--accent)' : 'var(--border)',
-                    background: active ? 'var(--accent)' : 'var(--surface-2)',
-                    color: active ? 'var(--accent-fg)' : 'var(--foreground)',
-                  }}
+                  className="catalog-filter-btn"
                 >
                   {filter.label} ({count})
                 </button>

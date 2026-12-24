@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 /* =====================================================
-   BLADOPC — Design System: Cuaderno Científico (Opción A)
-   Paleta acotada: Blanco (#FFFFFF), Blanco nube (#F3F6F9),
-   Tinta (#10161D), Banda tinta (#101820), Verde Bosque (#1B4D3E),
-   Ámbar Cobre (#B45309) y WhatsApp AA (#15803D)
+   BLADOPC — Design System: Cuaderno Científico
+   Paleta acotada de tres colores (ISS-236):
+   - Blanco primario (60 %): fondo, superficies y tarjetas.
+   - Dorado secundario (30 %): acento estructural, navegación y retícula.
+   - Rojo terciario (10 %): acciones de conversión, énfasis y errores.
+   Tema claro y oscuro con contraste WCAG AA.
    ===================================================== */
 
 @theme inline {
@@ -22,99 +24,123 @@
 }
 
 :root, .blado-light {
+  /* Blanco primario y neutros cálidos de tinta */
   --background:    #ffffff;
   --surface:       #ffffff;
-  --surface-2:     #f3f6f9;
-  --border:        #d6dde6;
-  --border-subtle: #e6ecf2;
-  --ink-band:      #101820;
-  --ink-band-fg:   #f6f9fc;
-  --ink-band-muted:#b8c4d2;
-  --muted:         #445060;
-  --muted-light:   #2f3a47;
-  --foreground:    #10161d;
-  --foreground-2:  #2b3542;
+  --surface-2:     #faf6ec;
+  --border:        #e2d8c2;
+  --border-subtle: #efe8d8;
+  --border-strong: #9c8138;
+  --muted:         #6b5f4d;
+  --muted-light:   #4a4034;
+  --foreground:    #1a1612;
+  --foreground-2:  #3d342a;
 
-  /* Verde bosque técnico + ámbar cobre de anotación */
-  --accent:        #1b4d3e;
-  --accent-hover:  #13392e;
+  /* Dorado: acento estructural y de navegación (AA sobre blanco) */
+  --accent:        #8a6a0a;
+  --accent-hover:  #6f5506;
   --accent-fg:     #ffffff;
-  --accent-warm:   #b45309;
-  --accent-dim:    rgba(27, 77, 62, 0.08);
-  --accent-glow:   rgba(27, 77, 62, 0.16);
+  --accent-warm:   #8f5e00;
+  --accent-dim:    rgba(138, 106, 10, 0.08);
+  --accent-glow:   rgba(138, 106, 10, 0.18);
 
-  /* Badges de complejidad accesibles WCAG AA */
-  --badge-simple-bg:     rgba(22, 101, 52, 0.1);
-  --badge-simple-text:   #166534;
-  --badge-simple-border: rgba(22, 101, 52, 0.28);
-  --badge-media-bg:      rgba(146, 64, 14, 0.1);
-  --badge-media-text:    #92400e;
-  --badge-media-border:  rgba(146, 64, 14, 0.28);
-  --badge-compleja-bg:     rgba(153, 27, 27, 0.1);
-  --badge-compleja-text:   #991b1b;
-  --badge-compleja-border: rgba(153, 27, 27, 0.28);
+  /* Rojo: acción, énfasis y errores (AA sobre blanco) */
+  --red:           #b91c1c;
+  --red-hover:     #991b1b;
+  --red-fg:        #ffffff;
+  --red-text:      #b91c1c;
+  --red-dim:       rgba(185, 28, 28, 0.08);
+  --red-border:    rgba(185, 28, 28, 0.30);
 
-  /* WhatsApp accesible WCAG AA sobre blanco */
-  --whatsapp:       #15803d;
-  --whatsapp-hover: #166534;
+  /* Badges de complejidad accesibles (siempre con etiqueta textual) */
+  --badge-simple-bg:       rgba(138, 106, 10, 0.10);
+  --badge-simple-text:     #6f5506;
+  --badge-simple-border:   rgba(138, 106, 10, 0.35);
+  --badge-media-bg:        #8a6a0a;
+  --badge-media-text:      #ffffff;
+  --badge-media-border:    #8a6a0a;
+  --badge-compleja-bg:     #b91c1c;
+  --badge-compleja-text:   #ffffff;
+  --badge-compleja-border: #b91c1c;
 
-  /* Theme-aware overlays & shadows */
-  --hero-overlay-bg:         none;
-  --services-video-overlay:  none;
-  --overlay-bg:              rgba(19, 26, 34, 0.48);
-  --overlay-bg-light:        rgba(19, 26, 34, 0.35);
-  --card-shadow-lg:          0 12px 32px rgba(19, 26, 34, 0.08);
-  --nav-bg-to:               rgba(255, 255, 255, 0.92);
-  --grid-line:               rgba(16, 28, 42, 0.055);
-  --grid-line-major:         rgba(16, 28, 42, 0.10);
-  --target-size:             44px;
+  /* Mensajes de error */
+  --error-bg:      #fdecec;
+  --error-text:    #991b1b;
+  --error-border:  #b91c1c;
+
+  /* Acción de contacto (WhatsApp) en rojo terciario */
+  --whatsapp:       #b91c1c;
+  --whatsapp-hover: #991b1b;
+
+  /* Sombras, overlays y retícula dorada */
+  --overlay-bg:      rgba(26, 22, 18, 0.5);
+  --card-shadow:     0 1px 3px rgba(26, 22, 18, 0.08);
+  --card-shadow-hover: 0 12px 32px rgba(26, 22, 18, 0.14);
+  --card-shadow-lg:  0 18px 44px rgba(26, 22, 18, 0.18);
+  --nav-bg-to:       rgba(255, 255, 255, 0.92);
+  --grid-line:       rgba(138, 106, 10, 0.06);
+  --grid-line-major: rgba(138, 106, 10, 0.13);
+  --target-size:     44px;
 }
 
 .blado-dark {
-  --background:    #0d1117;
-  --surface:       #141b24;
-  --surface-2:     #1c2531;
-  --border:        #283344;
-  --border-subtle: #1c2531;
-  --ink-band:      #090c10;
-  --ink-band-fg:   #f3f5f8;
-  --ink-band-muted:#94a3b8;
-  --muted:         #94a3b8;
-  --muted-light:   #cbd5e1;
-  --foreground:    #f3f5f8;
-  --foreground-2:  #d5dde8;
+  /* Blanco cálido invertido: fondos oscuros con tinta clara */
+  --background:    #12100c;
+  --surface:       #1b1712;
+  --surface-2:     #241f17;
+  --border:        #3d3425;
+  --border-subtle: #2c251b;
+  --border-strong: #a38a4f;
+  --muted:         #b5a88f;
+  --muted-light:   #d8cdb6;
+  --foreground:    #fbf7ee;
+  --foreground-2:  #e3d9c4;
 
-  --accent:        #34d399;
-  --accent-hover:  #6ee7b7;
-  --accent-fg:     #090c10;
-  --accent-warm:   #f59e0b;
-  --accent-dim:    rgba(52, 211, 153, 0.14);
-  --accent-glow:   rgba(52, 211, 153, 0.24);
+  /* Dorado: acento estructural y de navegación */
+  --accent:        #e8c56a;
+  --accent-hover:  #f0d68a;
+  --accent-fg:     #12100c;
+  --accent-warm:   #d9b45a;
+  --accent-dim:    rgba(232, 197, 106, 0.14);
+  --accent-glow:   rgba(232, 197, 106, 0.24);
 
-  /* Badges de complejidad accesibles WCAG AA (tema oscuro) */
-  --badge-simple-bg:     rgba(52, 211, 153, 0.14);
-  --badge-simple-text:   #6ee7b7;
-  --badge-simple-border: rgba(52, 211, 153, 0.28);
-  --badge-media-bg:      rgba(245, 158, 11, 0.14);
-  --badge-media-text:    #fcd34d;
-  --badge-media-border:  rgba(245, 158, 11, 0.28);
-  --badge-compleja-bg:     rgba(248, 113, 113, 0.14);
-  --badge-compleja-text:   #fca5a5;
-  --badge-compleja-border: rgba(248, 113, 113, 0.28);
+  /* Rojo: acción, énfasis y errores */
+  --red:           #c81e1e;
+  --red-hover:     #dc2626;
+  --red-fg:        #ffffff;
+  --red-text:      #fca5a5;
+  --red-dim:       rgba(200, 30, 30, 0.18);
+  --red-border:    rgba(200, 30, 30, 0.45);
 
-  --whatsapp:       #15803d;
-  --whatsapp-hover: #166534;
+  /* Badges de complejidad accesibles (tema oscuro) */
+  --badge-simple-bg:       rgba(232, 197, 106, 0.14);
+  --badge-simple-text:     #f0d68a;
+  --badge-simple-border:   rgba(232, 197, 106, 0.35);
+  --badge-media-bg:        #e8c56a;
+  --badge-media-text:      #12100c;
+  --badge-media-border:    #e8c56a;
+  --badge-compleja-bg:     #c81e1e;
+  --badge-compleja-text:   #ffffff;
+  --badge-compleja-border: #c81e1e;
 
-  /* Theme-aware overlays & shadows */
-  --hero-overlay-bg:         none;
-  --services-video-overlay:  none;
-  --overlay-bg:              rgba(0, 0, 0, 0.72);
-  --overlay-bg-light:        rgba(0, 0, 0, 0.6);
-  --card-shadow-lg:          0 18px 42px rgba(0, 0, 0, 0.55);
-  --nav-bg-to:               rgba(13, 17, 23, 0.92);
-  --grid-line:               rgba(243, 245, 248, 0.045);
-  --grid-line-major:         rgba(243, 245, 248, 0.08);
-  --target-size:             44px;
+  /* Mensajes de error */
+  --error-bg:      #3a211b;
+  --error-text:    #fca5a5;
+  --error-border:  rgba(248, 113, 113, 0.5);
+
+  /* Acción de contacto (WhatsApp) en rojo terciario */
+  --whatsapp:       #c81e1e;
+  --whatsapp-hover: #dc2626;
+
+  /* Sombras, overlays y retícula dorada */
+  --overlay-bg:      rgba(0, 0, 0, 0.72);
+  --card-shadow:     0 1px 3px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.6);
+  --card-shadow-lg:  0 18px 42px rgba(0, 0, 0, 0.55);
+  --nav-bg-to:       rgba(18, 16, 12, 0.92);
+  --grid-line:       rgba(232, 197, 106, 0.05);
+  --grid-line-major: rgba(232, 197, 106, 0.10);
+  --target-size:     44px;
 }
 
 /* ─── Reset & Base ─── */
@@ -165,16 +191,12 @@ img, video {
   }
 }
 
-.skill-card,
 .btn-primary,
 .btn-secondary,
 .btn-whatsapp,
-.tech-badge,
-.lum-btn,
-.lum-nav-link,
-.lum-footer-link,
-.lum-back-link {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+.catalog-filter-btn,
+.tech-badge {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 /* ─── Tipografía ─── */
@@ -205,11 +227,6 @@ h1, h2, .font-display {
   background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
 }
 
-.band-ink {
-  background: var(--ink-band);
-  color: var(--ink-band-fg);
-}
-
 h1, h2, h3 {
   text-wrap: balance;
 }
@@ -227,46 +244,32 @@ p, li {
   background: var(--surface);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-strong);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
 
-/* ─── Custom Scrollbar (chat panel) ─── */
-.custom-scrollbar::-webkit-scrollbar       { width: 4px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+/* ─── Navegación principal ─── */
+.nav-link {
+  position: relative;
+}
 
-/* ─── Utility ─── */
-.surface         { background: var(--surface); }
-.surface-2       { background: var(--surface-2); }
+.nav-link[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
 
-/* ─── Red dot indicator ─── */
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
   background: var(--accent);
-  box-shadow: 0 0 6px var(--accent-glow);
-  animation: status-pulse 2s ease-in-out infinite;
-}
-
-@keyframes status-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--accent-glow); }
-  50%       { opacity: 0.6; box-shadow: 0 0 12px var(--accent-glow); }
-}
-
-/* ─── Fade in utility ─── */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.3s ease-out both;
 }
 
 /* ─── Home Layout tokens ─── */
@@ -317,28 +320,6 @@ p, li {
 .reveal:nth-child(4) { transition-delay: 180ms; }
 .reveal:nth-child(5) { transition-delay: 240ms; }
 .reveal:nth-child(6) { transition-delay: 300ms; }
-
-/* ─── Tarjetas editoriales limpias (sin glassmorphism) ─── */
-.skill-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: clamp(20px, 4vw, 28px);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-  cursor: default;
-  position: relative;
-}
-.skill-card:hover {
-  border-color: var(--accent);
-}
-
-.blado-dark .skill-card {
-  background: var(--surface);
-  border-color: var(--border);
-}
-.blado-dark .skill-card:hover {
-  border-color: var(--accent);
-}
 
 /* ─── Tech badge ─── */
 .tech-badge {
@@ -393,7 +374,7 @@ p, li {
   font-weight: 600;
   font-size: 16px;
   border-radius: 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   text-decoration: none;
@@ -408,7 +389,7 @@ p, li {
   outline-offset: 2px;
 }
 
-/* ─── WhatsApp button (alto contraste AA) ─── */
+/* ─── Botón de contacto WhatsApp (rojo terciario AA) ─── */
 .btn-whatsapp {
   display: inline-flex;
   align-items: center;
@@ -417,7 +398,7 @@ p, li {
   min-block-size: 48px;
   padding: 13px 24px;
   background: var(--whatsapp);
-  color: #fff;
+  color: var(--red-fg);
   font-weight: 600;
   font-size: 16px;
   border-radius: 10px;
@@ -430,7 +411,48 @@ p, li {
   background: var(--whatsapp-hover);
 }
 .btn-whatsapp:focus-visible {
-  outline: 3px solid var(--whatsapp);
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ─── Chips de filtro (catálogo y casos) ─── */
+.catalog-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.catalog-filter-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.catalog-filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.catalog-filter-btn[aria-pressed="true"]:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-fg);
+}
+
+.catalog-filter-btn:focus-visible {
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -454,10 +476,10 @@ p, li {
   padding: 0;
   border-radius: 9999px;
   background: var(--whatsapp);
-  color: #ffffff;
+  color: var(--red-fg);
   text-decoration: none;
   touch-action: manipulation;
-  box-shadow: 0 6px 20px rgba(20, 24, 31, 0.24);
+  box-shadow: var(--card-shadow-lg);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .whatsapp-sticky-btn:hover {
@@ -465,157 +487,13 @@ p, li {
   transform: translateY(-2px);
 }
 .whatsapp-sticky-btn:focus-visible {
-  outline: 3px solid var(--foreground);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 @media (min-width: 768px) {
   .whatsapp-sticky-wrap {
     right: 24px;
     bottom: 24px;
-  }
-}
-
-/* ─── Parallax Background Hero ─── */
-@keyframes parallax-hero-video {
-  from { transform: translateY(0); }
-  to { transform: translateY(25%); }
-}
-
-@supports (animation-timeline: view()) {
-  .hero-video-parallax {
-    animation: parallax-hero-video linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
-/* ─── Section separator ─── */
-.section-divider {
-  width: 40px;
-  height: 2px;
-  background: var(--accent);
-  margin: 0 0 24px;
-}
-
-/* ─── Hero animated gradient line ─── */
-@keyframes line-expand {
-  from { width: 0; opacity: 0; }
-  to   { width: 100%; opacity: 1; }
-}
-
-/* ─── Service page back link hover ─── */
-.back-link:hover {
-  color: var(--foreground) !important;
-}
-
-/* ─── Service page CTA button hover ─── */
-.cta-button:hover {
-  opacity: 0.85 !important;
-}
-
-/* ─── Lumina product page button hover ─── */
-.lum-btn:hover {
-  background: #8a5252 !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 8px 24px rgba(184,118,118,0.45) !important;
-}
-
-.lum-nav-link {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.lum-nav-link:hover {
-  color: #b87676 !important;
-}
-
-.lum-footer-link {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.lum-footer-link:hover {
-  color: #8a5252 !important;
-}
-
-.lum-back-link:hover {
-  color: #b87676 !important;
-}
-
-@media (max-width: 768px) {
-  .lum-hero {
-    min-height: auto !important;
-    padding: 90px 20px 40px !important;
-    gap: 32px !important;
-    justify-content: center;
-  }
-  .lum-hero-img-wrap {
-    width: 180px !important;
-    height: 260px !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .lum-hero {
-    padding: 80px 16px 32px !important;
-    gap: 24px !important;
-  }
-  .lum-hero-img-wrap {
-    width: 150px !important;
-    height: 220px !important;
-  }
-}
-
-/* ─── Landing section scroll-reveal utility ─── */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .lum-section-reveal {
-      view-timeline-name: --lum-section;
-      view-timeline-axis: block;
-      animation: lum-section-scroll both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 100%, exit 0% exit 100%;
-    }
-  }
-}
-@keyframes lum-section-scroll {
-  entry 0%   { opacity: 0.1; transform: translateY(40px); }
-  entry 100% { opacity: 1;   transform: translateY(0); }
-  exit 0%    { opacity: 1;   transform: translateY(0); }
-  exit 100%  { opacity: 0.1; transform: translateY(-30px); }
-}
-
-/* ─── Landing reading progress bar ─── */
-.lum-progress, .blado-progress {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 3px;
-  z-index: 200;
-  transform-origin: 0 50%;
-  animation: lum-progress-grow auto linear;
-  animation-timeline: scroll();
-}
-.lum-progress {
-  background: linear-gradient(90deg, #b87676, #d49494);
-}
-.blado-progress {
-  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
-}
-@media (prefers-reduced-motion: reduce) {
-  .lum-progress, .blado-progress { display: none; }
-}
-@keyframes lum-progress-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* ─── Parallax decor layers (scroll-driven) ─── */
-@keyframes blado-parallax-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(40vh); }
-}
-
-@supports (animation-timeline: scroll()) {
-  .blado-parallax-layer {
-    animation: blado-parallax-drift linear both;
-    animation-timeline: scroll(root block);
   }
 }
 
@@ -632,188 +510,7 @@ p, li {
   border: 0;
 }
 
-/* ─────────────────────────────────────────────────────────
-   ANIMISTA — Keyframes integrados (animista.net)
-   slide-in-bottom, scale-in-center, shake-horizontal
-   ───────────────────────────────────────────────────────── */
-
-@keyframes slide-in-bottom {
-  0%   { transform: translateY(40px); opacity: 0; }
-  100% { transform: translateY(0);    opacity: 1; }
-}
-
-@keyframes scale-in-center {
-  0%   { transform: scale(0.6); opacity: 0; }
-  100% { transform: scale(1);   opacity: 1; }
-}
-
-@keyframes shake-horizontal {
-  0%, 100% { transform: translateX(0); }
-  10%, 30%, 50%, 70% { transform: translateX(-4px); }
-  20%, 40%, 60% { transform: translateX(4px); }
-  80% { transform: translateX(3px); }
-  90% { transform: translateX(-3px); }
-}
-
-/* ─── Catalogo Servicios — Grid + Cards + Modal ─── */
-
-/* Filtros pill */
-.servicios-filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 40px;
-}
-
-@media (max-width: 480px) {
-  .servicios-filters {
-    gap: 6px;
-    margin-bottom: 28px;
-  }
-  .servicios-filter-btn {
-    padding: 5px 14px;
-    font-size: 11px;
-  }
-}
-
-.servicios-filter-btn {
-  padding: 6px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted-light);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.servicios-filter-btn:hover {
-  border-color: var(--accent);
-  color: var(--foreground);
-}
-
-.servicios-filter-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  box-shadow: 0 4px 14px var(--accent-glow);
-}
-
-.servicios-filter-btn.active-simple {
-  background: rgba(34,197,94,0.15);
-  border-color: rgba(34,197,94,0.4);
-  color: #22c55e;
-  box-shadow: 0 4px 14px rgba(34,197,94,0.2);
-}
-
-.servicios-filter-btn.active-media {
-  background: rgba(234,179,8,0.15);
-  border-color: rgba(234,179,8,0.4);
-  color: #eab308;
-  box-shadow: 0 4px 14px rgba(234,179,8,0.2);
-}
-
-.servicios-filter-btn.active-compleja {
-  background: rgba(239,68,68,0.12);
-  border-color: rgba(239,68,68,0.35);
-  color: #ef4444;
-  box-shadow: 0 4px 14px rgba(239,68,68,0.18);
-}
-
-/* Grid de servicios */
-.servicios-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-
-@media (max-width: 480px) {
-  .servicios-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-}
-
-/* Card de servicio */
-.servicio-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  cursor: pointer;
-  overflow: hidden;
-
-  /* Animista slide-in-bottom staggered via CSS custom property */
-  animation: slide-in-bottom 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  animation-delay: var(--card-delay, 0ms);
-
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@media (min-width: 481px) {
-  .servicio-card {
-    padding: 24px;
-    gap: 16px;
-  }
-}
-
-/* Accent line top */
-.servicio-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--card-accent-color, var(--accent));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  border-radius: 16px 16px 0 0;
-}
-
-.servicio-card:hover::before {
-  opacity: 1;
-}
-
-.servicio-card:hover {
-  border-color: rgba(225, 29, 72, 0.25);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px var(--accent-glow);
-  transform: translateY(-6px) scale(1.01);
-}
-
-/* Variantes de hover por complejidad */
-.servicio-card[data-complexity="simple"]:hover {
-  border-color: rgba(34, 197, 94, 0.25);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 24px rgba(34,197,94,0.12);
-}
-
-.servicio-card[data-complexity="media"]:hover {
-  border-color: rgba(234, 179, 8, 0.25);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 24px rgba(234,179,8,0.12);
-}
-
-.servicio-card[data-complexity="compleja"]:hover {
-  border-color: rgba(239, 68, 68, 0.25);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 24px rgba(239,68,68,0.12);
-}
-
-/* Light mode overrides */
-.blado-light .servicio-card {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.blado-light .servicio-card:hover {
-  box-shadow: 0 12px 40px rgba(0,0,0,0.08), 0 0 24px var(--accent-glow);
-}
-
-/* Ícono de card */
+/* ─── Ícono de Servicio ─── */
 .servicio-card-icon {
   width: 48px;
   height: 48px;
@@ -824,144 +521,6 @@ p, li {
   flex-shrink: 0;
   background: var(--accent-dim);
   color: var(--accent);
-  transition: transform 0.3s ease;
-}
-
-.servicio-card:hover .servicio-card-icon {
-  transform: scale(1.1) rotate(-3deg);
-}
-
-/* Descripción truncada */
-.servicio-card-desc {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--foreground-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  line-clamp: 3;
-  overflow: hidden;
-  margin: 0;
-  flex: 1;
-}
-
-/* CTA de card */
-.servicio-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  padding-top: 4px;
-}
-
-.servicio-card:hover .servicio-card-cta {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* En touch (sin hover real) el CTA siempre visible */
-@media (hover: none) {
-  .servicio-card-cta {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ─── Modal de detalle ─── */
-.servicio-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--overlay-bg);
-  z-index: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  animation: fade-in 0.2s ease-out both;
-}
-
-.servicio-modal {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  max-height: 90dvh;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 40px rgba(0,0,0,0.4);
-  animation: scale-in-center 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
-/* Mobile: centrado y optimizado para 16:9 portrait */
-@media (max-width: 640px) {
-  .servicio-modal-overlay {
-    align-items: center;
-    padding: 16px;
-  }
-  .servicio-modal {
-    max-height: 85dvh;
-    border-radius: 20px;
-    padding: 24px 20px;
-    animation: scale-in-center 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-    background-image: none;
-  }
-  .servicio-modal-close {
-    top: 16px;
-    right: 16px;
-  }
-}
-
-.blado-light .servicio-modal {
-  background: #fff;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.15), 0 0 40px rgba(0,0,0,0.06);
-}
-
-.servicio-modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--muted-light);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.servicio-modal-close:hover {
-  background: var(--accent-dim);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Badge de complejidad animado */
-.complexity-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 999px;
-  animation: scale-in-center 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
 /* ─── Hero & Chart GPU micro-animations (opt-in motion) ─── */
@@ -976,26 +535,6 @@ p, li {
   }
 }
 
-@keyframes bar-grow {
-  from {
-    transform: scaleY(0.15);
-    opacity: 0.4;
-  }
-  to {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
-@keyframes line-draw {
-  from {
-    stroke-dashoffset: 420;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-stagger > * {
     animation: hero-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1005,18 +544,6 @@ p, li {
   .hero-stagger > *:nth-child(3) { animation-delay: 120ms; }
   .hero-stagger > *:nth-child(4) { animation-delay: 180ms; }
   .hero-stagger > *:nth-child(5) { animation-delay: 240ms; }
-
-  .chart-bar {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    animation: bar-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--bar-delay, 0ms);
-  }
-
-  .chart-line {
-    stroke-dasharray: 420;
-    animation: line-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-  }
 }
 
 /* ─── prefers-reduced-motion ─── */
@@ -1027,23 +554,16 @@ p, li {
     animation: none !important;
   }
 
-  .status-dot,
-  .animate-fade-in,
   .reveal,
   .reveal-fade,
-  .servicio-card,
-  .servicio-modal,
-  .servicio-modal-overlay,
-  .complexity-badge,
   .case-carousel-track,
   .whatsapp-sticky-wrap,
   .whatsapp-sticky-btn,
   .btn-primary,
   .btn-secondary,
   .btn-whatsapp,
-  .hero-stagger > *,
-  .chart-bar,
-  .chart-line {
+  .catalog-filter-btn,
+  .hero-stagger > * {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
@@ -1073,7 +593,7 @@ p, li {
 }
 
 .mobile-menu-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.45);
+  background: var(--overlay-bg);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -1222,17 +742,19 @@ p, li {
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: var(--card-shadow);
-  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .case-card-btn:hover {
   border-color: var(--accent);
+  box-shadow: var(--card-shadow-hover);
   transform: translateY(-2px);
 }
 
 .case-card-btn[data-selected="true"] {
   border-color: var(--accent);
   background: var(--accent-dim);
+  box-shadow: inset 3px 0 0 var(--accent), var(--card-shadow);
 }
 
 .case-card-btn:focus-visible {
@@ -1299,7 +821,7 @@ p, li {
 }
 
 .case-detail-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.5);
+  background: var(--overlay-bg);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -1309,4 +831,3 @@ p, li {
     animation: mobile-menu-fade-in 0.18s ease-out;
   }
 }
-

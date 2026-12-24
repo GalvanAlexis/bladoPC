@@ -31,7 +31,7 @@ export default function HomeTeasers() {
             <li key={teaser.href} className="reveal">
               <Link
                 href={teaser.href}
-                className="group block h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 no-underline transition-colors hover:border-[var(--accent)]"
+                className="group block h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 no-underline transition-[border-color,box-shadow] hover:border-[var(--accent)] hover:shadow-[var(--card-shadow-hover)]"
               >
                 <article className="flex h-full flex-col">
                   <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">

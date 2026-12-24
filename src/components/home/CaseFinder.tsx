@@ -171,7 +171,7 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
             }}
             placeholder="Ej.: no sé cuánto gano por producto"
             autoComplete="off"
-            className="min-h-11 w-full flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+            className="min-h-11 w-full flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-4 py-3 text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
           />
           {(query || activeProfile) && (
             <button
@@ -200,12 +200,7 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleProfile(profile.id)}
-                className="min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors"
-                style={{
-                  borderColor: active ? 'var(--accent)' : 'var(--border)',
-                  background: active ? 'var(--accent)' : 'var(--surface-2)',
-                  color: active ? 'var(--accent-fg)' : 'var(--foreground)',
-                }}
+                className="catalog-filter-btn"
               >
                 {profile.label}
               </button>
@@ -390,7 +385,7 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
                 onClick={closeDetail}
                 autoFocus
                 aria-label="Cerrar detalle del caso"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-base font-semibold text-[var(--foreground)] hover:border-[var(--accent)]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] text-base font-semibold text-[var(--foreground)] hover:border-[var(--accent)]"
               >
                 {'\u2715'}
               </button>

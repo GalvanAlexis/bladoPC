@@ -111,7 +111,7 @@ export default function LoginPage() {
                 required
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? 'login-error' : undefined}
-                className="w-full min-h-[48px] px-4 py-2.5 bg-[var(--background)] border border-[var(--border)] rounded-lg text-base text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors"
+                className="w-full min-h-[48px] px-4 py-2.5 bg-[var(--background)] border border-[var(--border-strong)] rounded-lg text-base text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors"
                 placeholder="tu@correo.com"
               />
             </div>
@@ -134,7 +134,7 @@ export default function LoginPage() {
                 required
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? 'login-error' : undefined}
-                className="w-full min-h-[48px] px-4 py-2.5 bg-[var(--background)] border border-[var(--border)] rounded-lg text-base text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors"
+                className="w-full min-h-[48px] px-4 py-2.5 bg-[var(--background)] border border-[var(--border-strong)] rounded-lg text-base text-[var(--foreground)] placeholder:text-[var(--muted)] transition-colors"
                 placeholder="••••••••"
               />
             </div>
@@ -143,7 +143,7 @@ export default function LoginPage() {
               <div
                 id="login-error"
                 role="alert"
-                className="p-3 rounded-lg border border-[var(--badge-compleja-border)] bg-[var(--badge-compleja-bg)] text-[var(--badge-compleja-text)] text-sm"
+                className="p-3 rounded-lg border border-[var(--error-border)] bg-[var(--error-bg)] text-[var(--error-text)] text-sm"
               >
                 {error}
               </div>
