@@ -8,7 +8,11 @@
 
 ### FASE 11 - Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular
 
-_Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
+| ID | Título | Estado |
+|---|---|---|
+| [ISS-239](./issues/ISS-239-solo-logo-whatsapp-verde.md) | Solo el logo circular de WhatsApp conserva el verde de marca | En curso (2026-12-24) |
+
+_Sin otras issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
 
 ---
 

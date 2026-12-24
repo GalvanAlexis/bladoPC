@@ -80,7 +80,7 @@ describe('Paleta acotada blanco, dorado y rojo (ISS-236)', () => {
     expect(light['--red']).toBe('#b91c1c');
     expect(light['--whatsapp']).toBe('#25d366');
     expect(light['--whatsapp-hover']).toBe('#1ebe5b');
-    expect(light['--wa-text']).toBe('#0b7d39');
+    expect(light['--wa-text']).toBeUndefined();
   });
 
   it('declara la paleta cálida oscura con dorado y rojo legibles', () => {
@@ -88,15 +88,18 @@ describe('Paleta acotada blanco, dorado y rojo (ISS-236)', () => {
     expect(dark['--accent']).toBe('#e8c56a');
     expect(dark['--red']).toBe('#c81e1e');
     expect(dark['--whatsapp']).toBe('#25d366');
-    expect(dark['--wa-text']).toBe('#4ade80');
+    expect(dark['--wa-text']).toBeUndefined();
   });
 
-  it('la acción principal es roja y el contacto de WhatsApp queda como enlace contextual (ISS-237)', () => {
+  it('la acción principal y el enlace contextual son rojos; el verde queda solo en el logo (ISS-237, ISS-239)', () => {
     expect(globalsCss).toMatch(/\.btn-primary\s*\{[^}]*background:\s*var\(--red\)/);
     expect(globalsCss).not.toContain('.btn-whatsapp');
-    expect(globalsCss).toMatch(/\.link-whatsapp\s*\{/);
-    expect(globalsCss).toContain('color: var(--wa-text)');
+    expect(globalsCss).toMatch(/\.link-whatsapp\s*\{[^}]*color:\s*var\(--red-text\)/);
+    expect(globalsCss).not.toContain('--wa-text');
     expect(globalsCss).toMatch(/\.whatsapp-sticky-btn\s*\{[^}]*background:\s*var\(--whatsapp\)/);
+    expect(globalsCss.indexOf('var(--whatsapp)')).toBe(
+      globalsCss.lastIndexOf('var(--whatsapp)')
+    );
   });
 
   it('no conserva colores heredados fuera de la tríada', () => {
@@ -116,7 +119,7 @@ describe('Paleta acotada blanco, dorado y rojo (ISS-236)', () => {
     expect(contrast(light['--accent'], light['--background'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(light['--accent-fg'], light['--accent'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(light['--red-fg'], light['--red'])).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(light['--wa-text'], light['--background'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(light['--red-text'], light['--background'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(light['--error-text'], light['--error-bg'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(light['--badge-simple-text'], light['--surface-2'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(light['--badge-media-text'], light['--badge-media-bg'])).toBeGreaterThanOrEqual(4.5);
@@ -130,8 +133,8 @@ describe('Paleta acotada blanco, dorado y rojo (ISS-236)', () => {
     expect(contrast(dark['--accent'], dark['--background'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(dark['--accent-fg'], dark['--accent'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(dark['--red-fg'], dark['--red'])).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(dark['--wa-text'], dark['--surface-2'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(dark['--red-text'], dark['--surface'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(dark['--red-text'], dark['--surface-2'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(dark['--error-text'], dark['--error-bg'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(dark['--badge-media-text'], dark['--badge-media-bg'])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(dark['--badge-compleja-text'], dark['--badge-compleja-bg'])).toBeGreaterThanOrEqual(4.5);

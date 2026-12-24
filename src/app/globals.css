@@ -68,11 +68,9 @@
   --error-text:    #991b1b;
   --error-border:  #b91c1c;
 
-  /* Acción de contacto (WhatsApp): verde de marca (ISS-237).
-     --wa-text es el verde de texto con contraste AA sobre fondos claros. */
+  /* Logo flotante de WhatsApp: único uso del verde de marca (ISS-239). */
   --whatsapp:       #25d366;
   --whatsapp-hover: #1ebe5b;
-  --wa-text:        #0b7d39;
 
   /* Sombras, overlays y retícula dorada (más presente en tema claro, ISS-237) */
   --overlay-bg:      rgba(26, 22, 18, 0.5);
@@ -130,11 +128,9 @@
   --error-text:    #fca5a5;
   --error-border:  rgba(248, 113, 113, 0.5);
 
-  /* Acción de contacto (WhatsApp): verde de marca (ISS-237).
-     --wa-text es el verde de texto con contraste AA sobre fondos oscuros. */
+  /* Logo flotante de WhatsApp: único uso del verde de marca (ISS-239). */
   --whatsapp:       #25d366;
   --whatsapp-hover: #1ebe5b;
-  --wa-text:        #4ade80;
 
   /* Sombras, overlays y retícula dorada */
   --overlay-bg:      rgba(0, 0, 0, 0.72);
@@ -394,9 +390,9 @@ p, li {
   outline-offset: 2px;
 }
 
-/* ─── Enlace contextual de WhatsApp (en diálogos y estados vacíos, ISS-237) ───
-   El contacto principal es el logo circular flotante; aquí solo queda un
-   enlace pequeño y accesible dentro de contextos puntuales. */
+/* ─── Enlace contextual de WhatsApp (en diálogos y estados vacíos, ISS-237/239) ───
+   El contacto principal es el logo circular flotante (único verde de marca);
+   este enlace pequeño usa el rojo de conversión de la paleta. */
 .link-whatsapp {
   display: inline-flex;
   align-items: center;
@@ -404,13 +400,13 @@ p, li {
   gap: 6px;
   min-block-size: var(--target-size);
   padding: 10px 4px;
-  color: var(--wa-text);
+  color: var(--red-text);
   font-weight: 600;
   font-size: 15px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--wa-text) 45%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--red-text) 45%, transparent);
   touch-action: manipulation;
   transition: text-decoration-color 0.2s ease, transform 0.15s ease;
 }
