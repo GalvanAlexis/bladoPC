@@ -33,8 +33,8 @@ Quitar la sección de búsqueda por texto y el selector de tipo de negocio del b
 - [x] Actualizar copy de home y `/problemas`.
 - [x] Actualizar tests y ampliar cobertura de la ausencia de buscador.
 - [x] `npm run lint && npm test && npm run build`.
-- [ ] Commit, PR, merge a `master` y `git pull`.
-- [ ] Registrar aprendizaje en ECC Memory Vault.
+- [x] Commit, PR, merge a `master` y `git pull`.
+- [x] Registrar aprendizaje en ECC Memory Vault.
 
 ## Restricciones
 - No usar Playwright hasta que Blado lo indique (pedido explícito durante esta issue).
