@@ -26,8 +26,8 @@ Reemplazar el título del bloque de teasers del home ("Seguí por donde te sirva
 - [x] Destacar la tarjeta de preguntas frecuentes con preview.
 - [x] Actualizar tests.
 - [x] `npm run lint && npm test && npm run build`.
-- [ ] Commit, PR, merge a `master` y `git pull`.
-- [ ] Registrar aprendizaje en ECC Memory Vault.
+- [x] Commit, PR, merge a `master` y `git pull`.
+- [x] Registrar aprendizaje en ECC Memory Vault.
 
 ## Restricciones
 - No usar Playwright hasta que Blado lo indique.

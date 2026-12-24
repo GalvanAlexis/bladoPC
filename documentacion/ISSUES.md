@@ -8,11 +8,7 @@
 
 ### FASE 11 - Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular
 
-| ID | Título | Estado |
-|---|---|---|
-| [ISS-240](./issues/ISS-240_titulo-explorar-profesional.md) | Título profesional en el bloque Explorar y tarjetas reducidas a Servicios y Preguntas frecuentes | En curso (2026-12-24) |
-
-_Sin otras issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
+_Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
 
 ---
 
@@ -22,6 +18,7 @@ _Sin otras issues abiertas pendientes (`ISS-233` permanece opcional en el roadma
 
 | ID | Título | Fecha cierre |
 |---|---|---|
+| [ISS-240](./issues/ISS-240_titulo-explorar-profesional.md) | Título profesional en el bloque Explorar y tarjetas reducidas a Servicios y Preguntas frecuentes | 2026-12-24 |
 | [ISS-239](./issues/ISS-239-solo-logo-whatsapp-verde.md) | Solo el logo circular de WhatsApp conserva el verde de marca | 2026-12-24 |
 | [ISS-238](./issues/ISS-238_tarjetas-problemas-protagonistas.md) | Tarjetas de problemas protagonistas, sin buscador ni selector de tipo de negocio | 2026-12-24 |
 | [ISS-237](./issues/ISS-237_personalidad-tactil-whatsapp-verde.md) | Personalidad visual, WhatsApp verde y táctil en el buscador de casos | 2026-12-24 |
