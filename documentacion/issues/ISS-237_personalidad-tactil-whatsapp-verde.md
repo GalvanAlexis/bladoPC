@@ -38,8 +38,8 @@ Rediseñar puntos de fricción detectados por Blado: logo circular de WhatsApp e
 - [x] Tema claro: dorado más visible y mayor uso del rojo.
 - [x] Auditoría UI/UX con Playwright en 9:16 vertical móvil.
 - [x] `npm run lint && npm test && npm run build`.
-- [ ] Commit, PR, merge a `master`, `git pull` y deploy a Vercel.
-- [ ] Registrar aprendizaje en ECC Memory Vault.
+- [x] Commit, PR, merge a `master`, `git pull` y deploy a Vercel.
+- [x] Registrar aprendizaje en ECC Memory Vault.
 
 ## Quality Gate Determinista
 `npm run lint && npm test && npm run build` + auditoría Playwright 9:16 sin desbordes horizontales críticos.
