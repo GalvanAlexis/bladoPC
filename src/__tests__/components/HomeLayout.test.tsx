@@ -72,10 +72,10 @@ describe('HomeLayout — home corto con teasers (ISS-229)', () => {
     const contactSection = container.querySelector('#contacto');
     expect(contactSection).not.toBeNull();
     expect(
-      within(contactSection as HTMLElement).getByRole('link', {
+      within(contactSection as HTMLElement).queryByRole('link', {
         name: /contame tu caso por whatsapp/i,
       })
-    ).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
+    ).not.toBeInTheDocument();
     expect(
       within(contactSection as HTMLElement).getByRole('link', { name: /ir a contacto/i })
     ).toHaveAttribute('href', '/contacto');

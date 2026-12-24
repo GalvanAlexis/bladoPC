@@ -4,7 +4,6 @@ import PageHero from '@/components/PageHero';
 import PageCTA from '@/components/PageCTA';
 import { PROCESS_STEPS } from '@/data/process-data';
 import { buildPageMetadata } from '@/lib/seo';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Cómo trabajo',
@@ -12,10 +11,6 @@ export const metadata: Metadata = buildPageMetadata({
     'Cuatro pasos claros para pasar de las dudas a decisiones medibles: charla inicial, diagnóstico con línea base, implementación por partes y medición con ajuste. Sin proyectos eternos.',
   path: '/como-trabajo',
 });
-
-const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hola Blado, quiero coordinar una charla inicial para contarte el problema de mi negocio.'
-)}`;
 
 const NEEDS = [
   'Los datos reales que ya usás, aunque estén desordenados: planillas, sistema del comercio, tickets, cuaderno o mensajes.',
@@ -38,15 +33,7 @@ export default function ComoTrabajoPage() {
         description="Cuatro pasos para pasar de las dudas a decisiones medibles, sin proyectos eternos ni promesas infladas. Primero entendemos tu negocio; después construimos la solución más simple que sirva."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href={WHATSAPP_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp w-full sm:w-auto"
-          >
-            Coordinar charla inicial
-          </a>
-          <a href="#pasos" className="btn-secondary w-full sm:w-auto">
+          <a href="#pasos" className="btn-primary w-full sm:w-auto">
             Ver los cuatro pasos
           </a>
         </div>
@@ -142,8 +129,7 @@ export default function ComoTrabajoPage() {
         title="¿Arrancamos por la charla inicial?"
         description="Me contás qué te preocupa de tu negocio, sin tecnicismos. Vemos si puedo ayudarte y cuál sería el primer paso."
         actions={[
-          { label: 'Escribir por WhatsApp', href: WHATSAPP_HREF, variant: 'whatsapp', external: true },
-          { label: 'Ver problemas frecuentes', href: '/problemas', variant: 'secondary' },
+          { label: 'Ver problemas frecuentes', href: '/problemas', variant: 'primary' },
         ]}
       />
     </PageShell>

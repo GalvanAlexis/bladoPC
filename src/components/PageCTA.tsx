@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 
-type CtaVariant = 'primary' | 'secondary' | 'whatsapp';
+type CtaVariant = 'primary' | 'secondary';
 
 export interface CtaAction {
   label: string;
@@ -21,7 +21,6 @@ interface PageCTAProps {
 const VARIANT_CLASS: Record<CtaVariant, string> = {
   primary: 'btn-primary',
   secondary: 'btn-secondary',
-  whatsapp: 'btn-whatsapp',
 };
 
 export default function PageCTA({

@@ -128,13 +128,6 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
     setSelectedId(null);
   };
 
-  const scrollCarouselBy = (direction: -1 | 1) => {
-    setIsPaused(true);
-    const viewport = viewportRef.current;
-    if (!viewport || typeof viewport.scrollBy !== 'function') return;
-    viewport.scrollBy({ left: direction * 300, behavior: 'smooth' });
-  };
-
   const handleDialogBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
     if (event.target === event.currentTarget) {
       closeDetail();
@@ -171,7 +164,8 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
             }}
             placeholder="Ej.: no sé cuánto gano por producto"
             autoComplete="off"
-            className="min-h-11 w-full flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--background)] px-4 py-3 text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+            enterKeyHint="search"
+            className="case-search-input"
           />
           {(query || activeProfile) && (
             <button
@@ -215,35 +209,15 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
             {countLabel}
           </p>
 
-          {filtered.length >= 2 && (
-            <div className="flex flex-wrap items-center gap-2">
-              {animationsEnabled && (
-                <button
-                  type="button"
-                  aria-pressed={isPaused}
-                  onClick={() => setIsPaused((prev) => !prev)}
-                  className="btn-secondary min-h-11 px-3 py-2 text-xs"
-                >
-                  {isPaused ? 'Reanudar rotación' : 'Pausar rotación'}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => scrollCarouselBy(-1)}
-                aria-label="Desplazar casos a la izquierda"
-                className="btn-secondary min-h-11 min-w-11 justify-center px-3 py-2 text-sm"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCarouselBy(1)}
-                aria-label="Desplazar casos a la derecha"
-                className="btn-secondary min-h-11 min-w-11 justify-center px-3 py-2 text-sm"
-              >
-                →
-              </button>
-            </div>
+          {filtered.length >= 2 && animationsEnabled && (
+            <button
+              type="button"
+              aria-pressed={isPaused}
+              onClick={() => setIsPaused((prev) => !prev)}
+              className="btn-secondary min-h-11 px-3 py-2 text-xs"
+            >
+              {isPaused ? 'Reanudar rotación' : 'Pausar rotación'}
+            </button>
           )}
         </div>
 
@@ -265,7 +239,7 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp justify-center"
+                className="link-whatsapp"
               >
                 Contarlo por WhatsApp
               </a>
@@ -283,6 +257,11 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
               className="case-carousel-viewport"
               data-rotating={isRotating ? 'true' : 'false'}
               data-manual={!isRotating ? 'true' : 'false'}
+              onPointerDown={() => {
+                // El primer contacto del dedo (o del puntero) toma el control:
+                // pausa la rotación para que el carrusel quede deslizable.
+                setIsPaused(true);
+              }}
             >
               <div
                 className="case-carousel-track"
@@ -346,6 +325,10 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
                 )}
               </div>
             </div>
+
+            <p className="case-swipe-hint" aria-hidden="true">
+              <span aria-hidden="true">↔</span> Deslizá con el dedo para ver más casos
+            </p>
           </div>
         )}
       </div>
@@ -423,7 +406,7 @@ export default function CaseFinder({ showFullPageLink = false }: CaseFinderProps
                 href={whatsappHrefFor(selected)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp w-full justify-center sm:w-auto"
+                className="link-whatsapp w-full justify-center sm:w-auto"
               >
                 Consultar este caso por WhatsApp
               </a>

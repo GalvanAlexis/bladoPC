@@ -8,7 +8,11 @@
 
 ### FASE 11 - Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular
 
-_Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
+| ID | Título | Estado |
+|---|---|---|
+| [ISS-237](./issues/ISS-237_personalidad-tactil-whatsapp-verde.md) | Personalidad visual, WhatsApp verde y táctil en el buscador de casos | En curso (2026-12-24) |
+
+_Sin otras issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
 
 ---
 

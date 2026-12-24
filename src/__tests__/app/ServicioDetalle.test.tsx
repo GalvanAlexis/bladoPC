@@ -65,8 +65,9 @@ describe('/servicios/[slug] (ISS-231)', () => {
     expect(screen.getByText(svc!.problem)).toBeInTheDocument();
     expect(screen.getByText(svc!.measure)).toBeInTheDocument();
 
-    const whatsapp = screen.getByRole('link', { name: /hablar por whatsapp/i });
-    expect(whatsapp).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
+    expect(
+      screen.queryByRole('link', { name: /hablar por whatsapp/i })
+    ).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /ver catálogo completo/i })).toHaveAttribute(
       'href',
       '/servicios'

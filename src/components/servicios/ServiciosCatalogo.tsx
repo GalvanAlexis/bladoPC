@@ -11,7 +11,6 @@ import {
   type ServiceCategoryId,
   type ServiceItem,
 } from '@/lib/services';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 type FilterId = 'todas' | ServiceCategoryId;
 
@@ -20,10 +19,6 @@ const FILTERS: Array<{ id: FilterId; label: string }> = [
   { id: 'soluciones', label: 'Soluciones' },
   { id: 'sistemas', label: 'Sistemas web' },
 ];
-
-function whatsappLink(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
 
 function ServiceCard({ svc }: { svc: ServiceItem }) {
   const detailHref = `/servicios/${svc.id}`;
@@ -97,17 +92,7 @@ export default function ServiciosCatalogo() {
         description="Ocho soluciones por caso para ordenar tus datos, entender tus números y automatizar lo repetitivo. Cuando hace falta una interfaz propia, los sistemas web aparecen como vehículo para usarla todos los días. Cada ficha explica qué problema resuelve, qué incluye, cómo se mide, para quién es y qué necesito de tu negocio, sin porcentajes prometidos de antemano."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href={whatsappLink(
-              'Hola Blado, tengo un problema en mi negocio y quiero ordenar mis datos. Te cuento qué me pasa:'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp w-full sm:w-auto"
-          >
-            Contame tu problema por WhatsApp
-          </a>
-          <Link href="/problemas" className="btn-secondary w-full sm:w-auto">
+          <Link href="/problemas" className="btn-primary w-full sm:w-auto">
             Buscar por problema
           </Link>
         </div>
@@ -198,15 +183,7 @@ export default function ServiciosCatalogo() {
         title="¿No sabés por dónde empezar?"
         description="Escribime y en una charla corta vemos qué conviene resolver primero en tu negocio, sin compromiso."
         actions={[
-          {
-            label: 'Escribime por WhatsApp',
-            href: whatsappLink(
-              'Hola Blado, no sé bien por dónde empezar. Te cuento cómo trabajo hoy en mi negocio:'
-            ),
-            variant: 'whatsapp',
-            external: true,
-          },
-          { label: 'Buscar por problema', href: '/problemas', variant: 'secondary' },
+          { label: 'Ir a contacto', href: '/contacto', variant: 'primary' },
         ]}
       />
     </>

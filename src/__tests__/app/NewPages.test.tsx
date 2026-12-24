@@ -77,8 +77,11 @@ describe('/problemas', () => {
       '/servicios'
     );
     expect(
-      screen.getByRole('link', { name: /contame tu caso por whatsapp/i })
-    ).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
+      screen.queryByRole('link', { name: /contame tu caso por whatsapp/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /ir a contacto/i })
+    ).toHaveAttribute('href', '/contacto');
   });
 });
 
@@ -105,8 +108,8 @@ describe('/como-trabajo', () => {
       screen.getByRole('heading', { level: 2, name: /qué no hace falta/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /escribir por whatsapp/i })
-    ).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
+      screen.queryByRole('link', { name: /escribir por whatsapp/i })
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /ver problemas frecuentes/i })
     ).toHaveAttribute('href', '/problemas');
@@ -150,8 +153,11 @@ describe('/preguntas-frecuentes', () => {
       screen.getByRole('region', { name: /preguntas frecuentes/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /preguntar por whatsapp/i })
-    ).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
+      screen.queryByRole('link', { name: /preguntar por whatsapp/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /ir a contacto/i })
+    ).toHaveAttribute('href', '/contacto');
   });
 });
 
