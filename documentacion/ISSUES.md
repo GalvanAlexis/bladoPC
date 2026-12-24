@@ -8,7 +8,11 @@
 
 ### FASE 11 - Mejoras de Conversión: Carrusel de Casos y WhatsApp Circular
 
-_Sin issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
+| ID | Título | Estado |
+|---|---|---|
+| [ISS-240](./issues/ISS-240_titulo-explorar-profesional.md) | Título profesional en el bloque Explorar y tarjetas reducidas a Servicios y Preguntas frecuentes | En curso (2026-12-24) |
+
+_Sin otras issues abiertas pendientes (`ISS-233` permanece opcional en el roadmap de Fase 10)._
 
 ---
 

@@ -23,7 +23,10 @@ describe('HomeLayout — home corto con teasers (ISS-229)', () => {
       screen.getByRole('heading', { level: 2, name: /problemas frecuentes/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /cada tema tiene su propia página/i })
+      screen.getByRole('heading', { level: 2, name: /servicios y respuestas frecuentes/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/el catálogo de soluciones y las dudas frecuentes para decidir por dónde seguir/i)
     ).toBeInTheDocument();
     expect(container.querySelectorAll('.section-lazy')).toHaveLength(0);
   });
@@ -35,13 +38,13 @@ describe('HomeLayout — home corto con teasers (ISS-229)', () => {
     expect(teaserLinks).toEqual(
       expect.arrayContaining([
         '/servicios',
-        '/problemas',
-        '/como-trabajo',
-        '/sobre-mi',
         '/preguntas-frecuentes',
-        '/tecnologias',
       ])
     );
+    expect(teaserLinks).not.toContain('/problemas');
+    expect(teaserLinks).not.toContain('/como-trabajo');
+    expect(teaserLinks).not.toContain('/sobre-mi');
+    expect(teaserLinks).not.toContain('/tecnologias');
 
     const teaserSection = container.querySelector('#explorar') as HTMLElement;
     expect(teaserSection).not.toBeNull();
@@ -52,6 +55,8 @@ describe('HomeLayout — home corto con teasers (ISS-229)', () => {
       expect(link).toBeDefined();
       expect(link).toHaveTextContent(teaser.title);
     }
+    expect(screen.getByText('¿Qué necesito tener para empezar?')).toBeInTheDocument();
+    expect(screen.getByText('¿Cuánto tarda?')).toBeInTheDocument();
   });
 
   it('la sección de problemas del home muestra las tarjetas en carrusel sin buscador', () => {
