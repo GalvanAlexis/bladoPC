@@ -24,8 +24,8 @@ Quitar el verde de todos los elementos excepto el logo circular flotante de What
 - [x] Quitar `--wa-text` y pasar `.link-whatsapp` a rojo.
 - [x] Actualizar tests de identidad visual.
 - [x] `npm run lint && npm test && npm run build`.
-- [ ] Commit, PR, merge a `master` y `git pull`.
-- [ ] Registrar aprendizaje en ECC Memory Vault.
+- [x] Commit, PR, merge a `master` y `git pull`.
+- [x] Registrar aprendizaje en ECC Memory Vault.
 
 ## Restricciones
 - No usar Playwright hasta que Blado lo indique.
