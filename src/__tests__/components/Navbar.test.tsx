@@ -46,10 +46,10 @@ describe('Navbar — ISS-230', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('ofrece "Iniciar sesión" en escritorio con destino /login', () => {
+  it('no ofrece "Iniciar sesión" porque el sitio no tiene autenticación', () => {
     renderNavbar();
-    const link = screen.getByRole('link', { name: 'Iniciar sesión' });
-    expect(link).toHaveAttribute('href', '/login');
+    expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="/login"]')).toBeNull();
   });
 
   it('usa un enlace real a / para volver al inicio en subpáginas', () => {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
-import { allStructuredData } from "@/lib/structured-data";
+import { allStructuredData, serializeJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -95,11 +95,9 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="light dark" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         <script dangerouslySetInnerHTML={{
           __html: `(function(){try{var t=localStorage.getItem('blado-theme');if(t==='dark'){document.documentElement.classList.add('blado-dark')}else{document.documentElement.classList.add('blado-light')}}catch(e){}})()`

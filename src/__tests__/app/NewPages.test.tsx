@@ -220,8 +220,8 @@ describe('/tecnologias', () => {
       ).toBeInTheDocument();
     }
 
-    expect(screen.getByText(/Next\.js 16\.2\.6/)).toBeInTheDocument();
-    expect(screen.getByText(/Prisma 7\.8/)).toBeInTheDocument();
+    expect(screen.getByText(/Next\.js 16\.5\.3/)).toBeInTheDocument();
+    expect(screen.getByText(/Sitio 100 % estático/)).toBeInTheDocument();
     expect(screen.getByText(/Python con Pandas/)).toBeInTheDocument();
     const linkedinLinks = screen.getAllByRole('link', { name: /ver linkedin/i });
     expect(linkedinLinks.length).toBeGreaterThan(0);

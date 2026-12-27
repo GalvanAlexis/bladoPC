@@ -244,31 +244,6 @@ export default function Sidebar() {
           })}
         </section>
 
-        {/* Cuenta */}
-        <section
-          aria-labelledby="mobile-menu-account"
-          style={{ padding: '12px 0', borderBottom: '1px solid var(--border-subtle)' }}
-        >
-          <p id="mobile-menu-account" style={sectionTitleStyle}>
-            Tu cuenta
-          </p>
-          <Link
-            href="/login"
-            aria-current={isActive('/login') ? 'page' : undefined}
-            onClick={closeDialog}
-            style={{
-              ...rowStyle,
-              gap: '10px',
-              color: isActive('/login') ? 'var(--accent)' : 'var(--foreground)',
-              fontWeight: isActive('/login') ? 600 : 500,
-              borderLeft: isActive('/login') ? '3px solid var(--accent)' : '3px solid transparent',
-              textDecoration: 'none',
-            }}
-          >
-            Iniciar sesión
-          </Link>
-        </section>
-
         {/* Preferencias */}
         <section
           aria-labelledby="mobile-menu-preferences"

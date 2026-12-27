@@ -13,7 +13,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Tecnologías y stack técnico',
   description:
-    'Stack completo de BladoPC: Next.js 16, React 19, TypeScript, Tailwind 4, Prisma 7, PostgreSQL/Supabase, Sentry, Jest y GitHub Actions. Experiencia previa en Python, datos e IA, NestJS, FastAPI, Go y Laravel.',
+    'Stack de BladoPC: Next.js 16, React 19, TypeScript, Tailwind 4, Sentry, Jest y GitHub Actions sobre una landing estática sin backend. Experiencia previa en Python, datos e IA, NestJS, FastAPI, Go y Laravel.',
   path: '/tecnologias',
 });
 

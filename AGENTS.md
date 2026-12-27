@@ -18,7 +18,6 @@ src/
   components/   → componentes reutilizables
   lib/          → utilidades y clientes de servicios
 content/        → contenido Markdown (filosofías, CVs)
-prisma/         → schema y migraciones (si aplica)
 documentacion/
   issues/       → specs ISS-XXX_nombre.md
 .agents/

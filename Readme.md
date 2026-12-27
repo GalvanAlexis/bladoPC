@@ -49,40 +49,38 @@ repartida entre planillas, el sistema de facturación, cuadernos o mensajes:
 
 | Área | Tecnología |
 |---|---|
-| Framework | Next.js 16.2.6 (App Router, Turbopack, Proxy) |
+| Framework | Next.js 16.5.3 (App Router, Turbopack, salida estática) |
 | UI | React 19.2.4, TypeScript 5 |
 | Estilos | Tailwind CSS 4 con design tokens propios |
-| Base de datos | PostgreSQL en Supabase, Prisma 7 con `@prisma/adapter-pg` |
-| Autenticación | Supabase Auth SSR (`@supabase/ssr` + `@supabase/supabase-js`) |
+| Observabilidad | Sentry (`@sentry/nextjs`) para errores y trazas |
+| Seguridad | CSP y cabeceras de seguridad en `next.config.ts` |
 | Tests | Jest 30, Testing Library, jsdom |
 
 ### Arquitectura en una línea
 
-App Router de Next.js con landing y catálogo estáticos/SSG, proxy de sesión Supabase en `src/proxy.ts`,
-un shell cliente que registra analítica anónima en `POST /api/analytics/track`, y un panel
-personal protegido en `/mi-panel`. El detalle completo está en [`documentacion/arquitectura.md`](documentacion/arquitectura.md).
+App Router de Next.js con landing y catálogo estáticos/SSG, sin backend, cookies ni base de datos:
+un shell cliente solo para preferencias visuales y cabeceras de seguridad aplicadas a todas las
+rutas. El detalle completo está en [`documentacion/arquitectura.md`](documentacion/arquitectura.md).
 
 ### Rutas principales
 
 - `/` — home orientado a problemáticas frecuentes PyME (`P1`–`P8`), soluciones (`S1`–`S8`), método de trabajo, perfil, FAQ y contacto.
 - `/servicios` y `/servicios/[slug]` — catálogo completo con eje principal en Ciencia de Datos e IA y bloque secundario de sistemas web.
-- `/login` — inicio de sesión con Supabase Auth.
-- `/mi-panel` — dashboard personal protegido por sesión (estado vacío en construcción).
-- `/api/analytics/track` — tracking anónimo de visitas.
+- `/tecnologias` — tecnologías y stack técnico del sitio y de otros proyectos.
+- `/login` y `/mi-panel` redirigen de forma permanente a `/`.
 
 ### Cómo correrlo
 
-Requisitos: Node.js 20 o superior y una base PostgreSQL (Supabase o local).
+Requisitos: Node.js 20 o superior. No hace falta base de datos ni backend.
 
 ```bash
 npm install
-cp .env.local.example .env.local   # completar variables
-npx prisma generate                # generar cliente Prisma
+cp .env.local.example .env.local   # opcional: solo Sentry
 npm run dev                        # http://localhost:3000
 ```
 
-Variables de entorno necesarias: `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SUPABASE_URL` y
-`NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+Variables de entorno (todas opcionales): `NEXT_PUBLIC_SENTRY_DSN` para enviar errores y trazas, y
+`SENTRY_AUTH_TOKEN` solo en build para subir source maps a Sentry.
 
 ### Calidad
 

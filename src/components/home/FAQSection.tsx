@@ -1,5 +1,6 @@
 import React from 'react';
 import { FAQ_DATA } from '@/data/faq-data';
+import { serializeJsonLd } from '@/lib/structured-data';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -28,7 +29,7 @@ export default function FAQSection({ showHeading = true }: FAQSectionProps) {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
 
       <div className="section-container">

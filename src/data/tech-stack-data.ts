@@ -18,7 +18,7 @@ export const SITE_STACK: TechGroup[] = [
     area: 'Frontend',
     note: 'Lo que corre en el navegador de este sitio.',
     items: [
-      'Next.js 16.2.6 (App Router, Turbopack y Proxy)',
+      'Next.js 16.5.3 (App Router, Turbopack y salida estática)',
       'React 19.2.4',
       'TypeScript 5 en modo estricto',
       'Tailwind CSS v4 con tokens propios',
@@ -29,17 +29,14 @@ export const SITE_STACK: TechGroup[] = [
     ],
   },
   {
-    id: 'backend',
-    area: 'Backend, datos y autenticación',
-    note: 'La capa de servidor y persistencia del proyecto.',
+    id: 'seguridad',
+    area: 'Sitio estático y seguridad',
+    note: 'Sin backend ni base de datos: todo se prerenderiza y sirve desde CDN.',
     items: [
-      'API Routes de Next.js y Server Components',
-      'Node.js 22 en integración continua',
-      'Prisma 7.8 con @prisma/adapter-pg y pg',
-      'PostgreSQL en Supabase',
-      'Supabase Auth SSR (@supabase/ssr y @supabase/supabase-js)',
-      'Sesión en cookies HTTP con proxy de Next.js 16',
-      'Analítica propia anónima en Postgres (modelos Visitor y PageView)',
+      'Sitio 100 % estático: sin API Routes, sin cookies ni sesión',
+      'Cabeceras de seguridad: CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy y Permissions-Policy',
+      'Datos estructurados JSON-LD escapados y metadata de Next.js',
+      'Fuentes autoalojadas con next/font, sin peticiones a Google Fonts en ejecución',
     ],
   },
   {
@@ -50,9 +47,8 @@ export const SITE_STACK: TechGroup[] = [
       'Jest 30 + Testing Library + jsdom',
       'ESLint 9 con eslint-config-next',
       'GitHub Actions: lint, type check y tests con cobertura en cada pull request',
-      'Sentry (@sentry/nextjs) para errores en producción',
-      'Vercel como plataforma de despliegue',
-      'Datos estructurados JSON-LD (schema.org) y metadata de Next.js',
+      'Sentry (@sentry/nextjs) para errores en producción, sin captura de consola',
+      'Vercel como plataforma de despliegue y caché en el borde',
     ],
   },
 ];
@@ -89,20 +85,20 @@ export const OTHER_EXPERIENCE: TechGroup[] = [
 
 export const TECH_PROJECTS: TechProject[] = [
   {
-    name: 'BladoPC — plataforma de servicios y contenido',
+    name: 'BladoPC - plataforma de servicios y contenido',
     summary:
-      'Producto propio en producción: sesión SSR, panel privado, catálogo de soluciones, analítica anónima y accesibilidad AA.',
-    stack: 'Next.js 16 · React 19 · TypeScript · Tailwind 4 · Prisma 7 · Supabase · Sentry · Jest · GitHub Actions · Vercel',
+      'Producto propio en producción: landing y catálogo estático de servicios, sin backend ni cookies, con accesibilidad AA y cabeceras de seguridad.',
+    stack: 'Next.js 16 · React 19 · TypeScript · Tailwind 4 · Sentry · Jest · GitHub Actions · Vercel',
     href: 'https://github.com/GalvanAlexis/bladoPC',
   },
   {
-    name: 'Línea CRM — tienda online y panel multi-cliente',
+    name: 'Línea CRM - tienda online y panel multi-cliente',
     summary:
       'Un solo código para varios clientes: catálogo, carrito, checkout, cobros y panel de gestión definidos por configuración.',
     stack: 'Next.js 16 · React 19 · TypeScript · Tailwind 4 · Supabase · MercadoPago · Vitest',
   },
   {
-    name: 'Observatorio de Seguridad Vial — 209.306 hechos viales',
+    name: 'Observatorio de Seguridad Vial - 209.306 hechos viales',
     summary:
       'De registros crudos a un tablero público que sostiene decisiones de inversión en seguridad vial.',
     stack: 'Python · Pandas · SQL · Streamlit · Orange · Vercel',
@@ -111,7 +107,7 @@ export const TECH_PROJECTS: TechProject[] = [
 ];
 
 export const TECH_EDUCATION: string[] = [
-  'Tecnicatura Superior en Ciencia de Datos e IA — ISFDyT N.º 57 (en curso, egreso previsto en 2027)',
-  'Técnico en Reparación de PC — Instituto San Juan Bautista (2008–2009)',
+  'Tecnicatura Superior en Ciencia de Datos e IA - ISFDyT N.º 57 (en curso, egreso previsto en 2027)',
+  'Técnico en Reparación de PC - Instituto San Juan Bautista (2008-2009)',
   'Idiomas: español nativo; inglés de lectura técnica y conversación básica',
 ];

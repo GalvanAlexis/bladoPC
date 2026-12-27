@@ -118,18 +118,6 @@ export default function Navbar() {
             </Link>
           )}
 
-          <Link
-            href="/login"
-            aria-current={isActive('/login') ? 'page' : undefined}
-            className="nav-link hidden md:inline-flex items-center px-3 rounded-lg text-sm font-medium no-underline transition-colors hover:bg-[var(--surface-2)]"
-            style={{
-              minHeight: '44px',
-              color: isActive('/login') ? 'var(--accent)' : 'var(--foreground-2)',
-            }}
-          >
-            Iniciar sesión
-          </Link>
-
           <button
             type="button"
             onClick={toggleTheme}

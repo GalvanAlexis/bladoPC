@@ -111,16 +111,15 @@ describe('Sidebar — <dialog> nativo', () => {
 });
 
 describe('Sidebar — navegación por rutas reales', () => {
-  it('no muestra Chat Assistant ni Panel Admin y ofrece enlaces reales', async () => {
+  it('no muestra Chat Assistant, Panel Admin ni Iniciar sesión y ofrece enlaces reales', async () => {
     await openSidebar();
     expect(screen.queryByText('Chat Assistant')).not.toBeInTheDocument();
     expect(screen.queryByText(/panel admin/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Iniciar sesión' })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="/login"]')).toBeNull();
 
     const catalog = screen.getByRole('link', { name: 'Catálogo de Servicios' });
     expect(catalog).toHaveAttribute('href', '/servicios');
-
-    const login = screen.getByRole('link', { name: 'Iniciar sesión' });
-    expect(login).toHaveAttribute('href', '/login');
   });
 
   it('enlaza las páginas propias desde "Explorar"', async () => {
