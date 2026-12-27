@@ -54,8 +54,8 @@ Retirar del sitio toda la superficie sin uso (autenticación con Supabase, panel
 - [x] Actualizar documentación técnica.
 - [x] Ejecutar `npm run lint && npm test && npm run build`.
 - [x] Verificar cabeceras y rutas retiradas con el build local.
-- [ ] Commit, PR, merge a `master` y `git pull`.
-- [ ] Registrar aprendizaje en ECC Memory Vault.
+- [x] Commit, PR #256, merge a `master` y `git pull`.
+- [x] Registrar aprendizaje en ECC Memory Vault (`mem_20261227_17a5976cad5b419eb75f`).
 - [ ] Deploy a Vercel: no realizado (no solicitado).
 
 ## Quality Gate Determinista
