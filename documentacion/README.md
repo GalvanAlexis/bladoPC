@@ -44,7 +44,6 @@ git checkout -b feature/ISS-XXX-nombre-corto
 ### Paso 3 — Consultar Skills (si aplica)
 
 - **Tarea frontend (HTML/CSS/JS de cliente):** ejecutar `npx -y modern-web-guidance@latest search "<descripción>"` ANTES de escribir código y recuperar las guías aplicables con `retrieve`.
-- **Tarea de DB/Supabase:** leer `.agents/skills/supabase/SKILL.md`.
 
 ### Paso 4 — Implementar
 
@@ -124,13 +123,13 @@ documentacion/
 
 | Tecnología | Uso |
 |---|---|
-| **Next.js 16.2.6** (App Router + Turbopack) | Framework principal y Proxy |
+| **Next.js 16.5.3** (App Router + Turbopack) | Framework principal y salida estática |
 | **React 19** | UI Components |
 | **TypeScript 5** | Tipado estricto |
 | **Tailwind CSS v4** | Estilado con design tokens propios (Cuaderno Científico) |
-| **Prisma 7 + PostgreSQL (Supabase)** | Persistencia de analítica (`Visitor`, `PageView`) |
-| **@supabase/ssr + @supabase/supabase-js** | Autenticación y sesión SSR para `/login` y `/mi-panel` |
+| **Sentry (@sentry/nextjs)** | Errores y trazas en producción |
 | **Jest + Testing Library** | Tests unitarios y de componentes |
+| **Vercel** | CDN, caché en el borde y despliegue |
 
 ---
 

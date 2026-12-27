@@ -46,14 +46,9 @@ next-env.d.ts
 # ODD task tracking (local)
 odd/
 
-/src/generated/prisma
-
 # build artifacts
 /output.html
 .env*
-
-# Supabase CLI local dev (solo la carpeta raíz, no src/lib/supabase/)
-/supabase/
 
 # build caches
 .swc/

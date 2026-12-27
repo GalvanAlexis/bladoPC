@@ -4,6 +4,7 @@ import {
   allStructuredData,
   localBusinessSchema,
   personSchema,
+  serializeJsonLd,
   websiteSchema,
 } from '@/lib/structured-data';
 import { CATALOGO, getCatalogPages } from '@/lib/services';
@@ -36,13 +37,23 @@ describe('SEO, sitemap, robots y datos estructurados (ISS-222)', () => {
     expect(priorityZeroEight).toHaveLength(coreSolutionsCount);
   });
 
-  it('robots bloquea /api/ y /mi-panel/ y expone el sitemap', () => {
+  it('robots permite el sitio y expone el sitemap', () => {
     const config = robots();
     const rules = Array.isArray(config.rules) ? config.rules[0] : config.rules;
 
     expect(rules.allow).toBe('/');
-    expect(rules.disallow).toEqual(expect.arrayContaining(['/api/', '/mi-panel/']));
+    expect(rules.disallow).toBeUndefined();
     expect(config.sitemap).toBe('https://bladopc.vercel.app/sitemap.xml');
+  });
+
+  it('serializeJsonLd escapa "<" para no cerrar la etiqueta script', () => {
+    const serialized = serializeJsonLd({
+      name: '</script><script>alert(1)</script>',
+    });
+
+    expect(serialized).not.toContain('</script>');
+    expect(serialized).toContain('\\u003c/script>');
+    expect(JSON.parse(serialized).name).toBe('</script><script>alert(1)</script>');
   });
 
   it('structured-data refleja el perfil de Técnico Superior en Ciencia de Datos e IA y las soluciones S1–S8', () => {

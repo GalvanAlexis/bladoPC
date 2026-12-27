@@ -1,12 +1,11 @@
-import type { Config } from 'jest';
 import nextJest from 'next/jest.js';
 
+// Apunta al directorio raíz de la app Next.js (carga next.config.ts y .env)
 const createJestConfig = nextJest({
-  // Apunta al directorio raíz de la app Next.js (carga next.config.ts y .env)
   dir: './',
 });
 
-const config: Config = {
+const config = {
   coverageProvider: 'v8',
   testEnvironment: 'jsdom',
   moduleNameMapper: {

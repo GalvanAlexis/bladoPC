@@ -10,5 +10,5 @@ export async function register() {
   }
 }
 
-// Captura errores de Server Components, proxy y server actions.
+// Captura errores de Server Components y rutas.
 export const onRequestError = Sentry.captureRequestError;

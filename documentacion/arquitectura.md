@@ -1,138 +1,116 @@
 # Arquitectura técnica — BladoPC
 
-Documento de referencia del estado real del repositorio. Última actualización: 2026-12-16.
+Documento de referencia del estado real del repositorio. Última actualización: 2026-12-26.
 
 ## Vista general
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│                        NEXT.JS 16 — APP ROUTER                       │
+│                     NEXT.JS 16.5.3 — APP ROUTER                       │
 │                                                                      │
-│  src/proxy.ts              Refresco de sesión y guardas de ruta      │
-│  src/app/layout.tsx        Root layout, metadata y JSON-LD           │
+│  src/app/layout.tsx        Root layout, metadata, JSON-LD y fuentes  │
 │    └── src/components/AppShell.tsx (cliente)                         │
 │          ├── AppProvider          Preferencias visuales              │
-│          ├── tracking             POST /api/analytics/track          │
+│          ├── MobileMenuProvider   Estado del menú móvil              │
 │          └── {children}                                              │
 │                                                                      │
-│  Páginas estáticas y SSG                                             │
-│    /                              Home (problemas P1–P8, S1–S8)      │
-│    /servicios, /servicios/[slug]  Catálogo de soluciones y vehículo  │
-│    /login                         Inicio de sesión Supabase          │
+│  Páginas estáticas y SSG (sin backend ni cookies)                    │
+│    /                              Home y bloques de solución        │
+│    /servicios                     Catálogo de soluciones             │
+│    /servicios/[slug]              Detalle por servicio (SSG)        │
+│    /tecnologias, /problemas, /como-trabajo, /sobre-mi, /contacto    │
+│    /preguntas-frecuentes                                             │
+│    robots.txt, sitemap.xml                                           │
 │                                                                      │
-│  Rutas dinámicas                                                     │
-│    /mi-panel                      Panel personal protegido (vacío)   │
-│    /api/analytics/track           Analítica anónima de visitas       │
-└──────────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌──────────────────────────────────────────────────────────────────────┐
-│                    POSTGRESQL (SUPABASE) + PRISMA                    │
-│                                                                      │
-│  Supabase Auth (@supabase/ssr)                                       │
-│    └── Sesión en cookies HTTP gestionada por proxy y Server Comp.    │
-│                                                                      │
-│  Prisma 7 + @prisma/adapter-pg                                       │
-│    ├── Pool pg (max 1 si pgbouncer=true, max 5 si directo)           │
-│    └── Modelos: Visitor, PageView                                    │
+│  /login y /mi-panel ──► redirección permanente a /                   │
 └──────────────────────────────────────────────────────────────────────┘
 ```
+
+No hay API Routes, middleware, base de datos, autenticación ni analítica propia. Todo el
+contenido se prerenderiza al compilar y se sirve desde la CDN de Vercel.
 
 ## Renderizado por ruta
 
 | Modo | Rutas |
 |---|---|
-| Estático | `/`, `/login`, `/servicios`, `robots.txt`, `sitemap.xml` |
-| SSG | `/servicios/[slug]` (generadas desde `CATALOGO` en `src/lib/services.tsx`) |
-| Dinámico | `/mi-panel` (`force-dynamic` con verificación de sesión), `/api/analytics/track` |
+| Estático | `/`, `/servicios`, `/tecnologias`, `/problemas`, `/como-trabajo`, `/sobre-mi`, `/contacto`, `/preguntas-frecuentes`, `robots.txt`, `sitemap.xml` |
+| SSG | `/servicios/[slug]` con `generateStaticParams` y `dynamicParams = false` |
+| Redirecciones | `/login` y `/mi-panel` → `/` (308, definidas en `next.config.ts`) |
 
-El home y el catálogo no consultan la base de datos en el render: los contenidos estructurados viven en `src/lib/services.tsx`, `src/data/faq-data.ts` y los componentes de `src/components/home/`. La base se usa para analítica de visitas y autenticación de usuarios en Supabase.
+Los contenidos viven en `src/lib/services.tsx`, `src/data/faq-data.ts`,
+`src/data/tech-stack-data.ts` y los componentes de `src/components/home/`. El render no hace
+peticiones de red ni consultas a bases de datos.
 
-## Flujo de analítica
+## Seguridad
 
-1. `AppShell` genera un identificador de visitante en `localStorage` (`blado_visitor_id`).
-2. En cada cambio de ruta hace `POST /api/analytics/track` con `page`, `title` y `sessionId`.
-3. `src/app/api/analytics/track/route.ts` deriva país y ciudad de los headers de Vercel, y dispositivo, navegador y referrer del `User-Agent`.
-4. Con Prisma consulta/actualiza `Visitor` e inserta un `PageView`.
-5. Si `DATABASE_URL` no está configurada, el endpoint responde `{ ok: false }` sin romper la página.
+`next.config.ts` aplica estas cabeceras a todas las rutas:
 
-## Autenticación y panel personal (`/login` y `/mi-panel`)
+- `Content-Security-Policy`: `default-src 'self'`; scripts propios e inline de hidratación de
+  Next.js (`'unsafe-inline'`; `'unsafe-eval'` solo en desarrollo), `object-src 'none'`,
+  `base-uri 'none'`, `form-action 'self'`, `frame-ancestors 'none'`, `frame-src 'none'`.
+  `connect-src` permite únicamente el propio origen y los dominios de ingesta de Sentry.
+- `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictiva,
+  `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` y
+  `X-DNS-Prefetch-Control: off`.
+- `poweredByHeader: false` y `images.unoptimized: true` (el sitio no usa `next/image` ni
+  optimizador de imágenes).
+- Las fuentes se autoalojan con `next/font`; no se hacen preconnect a Google Fonts.
+- El JSON-LD se serializa con `serializeJsonLd()` (`src/lib/structured-data.ts`), que escapa
+  `<` como `\u003c` para no cerrar la etiqueta `script`.
 
-```
-GET /mi-panel
-  │
-  ├── 1. src/proxy.ts -> updateSession() valida usuario con supabase.auth.getUser()
-  ├── 2. Si no hay sesión -> redirect('/login')
-  └── 3. src/app/mi-panel/page.tsx vuelve a validar en servidor con getUser()
-         └── Renderiza MiPanelEmptyState + LogoutButton (supabase.auth.signOut())
-```
+## Observabilidad
 
-- `src/proxy.ts` es el middleware de Next.js 16 y delega en `src/lib/supabase/middleware.ts`, que refresca la sesión de Supabase leyendo y reescribiendo cookies.
-- Si un usuario autenticado visita `/login`, `updateSession()` lo redirige a `/mi-panel`.
-- `src/lib/supabase/client.ts` y `src/lib/supabase/server.ts` exponen los clientes browser y server con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-
-## Modelo de datos (Prisma)
-
-| Modelo | Uso | Campos principales |
-|---|---|---|
-| `Visitor` | Visitante único | `id`, `createdAt`, `lastSeenAt`, `country`, `city`, `region`, `userAgent`, `device`, `browser`, `referrer` |
-| `PageView` | Vista de página | `id`, `path`, `title`, `duration`, `visitorId`, `createdAt` |
-
-Los modelos legacy `ChatSession` y `Message` (del asistente retirado en ISS-202) se eliminaron del esquema en `ISS-221`. `prisma/migration_add_pageview.sql` conserva la referencia idempotente de creación de `PageView` con RLS habilitado sobre `"Visitor"` y `"PageView"` en el esquema `public`.
+Sentry (`@sentry/nextjs`) se inicializa en cliente (`src/instrumentation-client.ts`), servidor
+(`src/sentry.server.config.ts`) y edge (`src/sentry.edge.config.ts`) con `dataCollection`
+restringida (sin datos de usuario, cookies ni query params) y `tracesSampleRate` de 1.0 en
+desarrollo y 0.1 en producción. No se registra consola ni se capturan logs. `withSentryConfig` sube source maps solo durante el build con
+`SENTRY_AUTH_TOKEN`.
 
 ## Estructura de carpetas
 
 ```
 src/
-  proxy.ts             Proxy de Next 16 (sesión Supabase y redirecciones)
-  app/                 Rutas y layouts (App Router)
-    api/analytics/     Endpoint de tracking de visitas
-    login/             Inicio de sesión Supabase
-    mi-panel/          Dashboard personal protegido (estado vacío)
+  app/                 Rutas y layouts (App Router), robots.ts y sitemap.ts
+    layout.tsx         Root layout, metadata, JSON-LD y fuentes next/font
     servicios/         Catálogo de soluciones y detalle por slug
+    tecnologias/       Stack técnico
+    ...                Resto de páginas estáticas
   components/
     home/              Hero, HeroHeadlineRotator, Problems, Services, Process, About, FAQ, Contact, RevealObserver
-    mi-panel/          MiPanelEmptyState, LogoutButton
     servicios/         ServiciosCatalogo
-    AppShell.tsx       Shell cliente con analítica y preferencias
+    AppShell.tsx       Shell cliente con preferencias y menú móvil
     Navbar.tsx         Navegación principal (desktop + trigger móvil)
     Sidebar.tsx        Panel lateral móvil (Popover API)
     WhatsAppStickyCTA.tsx  CTA fijo de contacto
-  data/                Contenido estático (FAQ)
-  lib/                 Clientes (Prisma, Supabase), catálogo, constantes y datos estructurados
+  data/                Contenido estático (FAQ, casos, stack)
+  lib/                 Contextos cliente, catálogo, constantes, SEO y datos estructurados
   __tests__/           Tests unitarios y de componentes (Jest)
-prisma/                Esquema Prisma y referencia SQL de PageView
-supabase/              Configuración local y migraciones SQL históricas
 public/                Assets estáticos
 documentacion/         Workflow, arquitectura, plan maestro e issues
-.agents/skills/        Skills del agente (Supabase, Postgres, guías web)
+.agents/skills/        Skills del agente (guías web)
 ```
 
 ## Dependencias clave
 
 | Paquete | Versión | Para qué |
 |---|---|---|
-| `next` | 16.2.6 | Framework, App Router y Proxy |
+| `next` | 16.5.3 | Framework, App Router y salida estática |
 | `react` / `react-dom` | 19.2.4 | UI |
 | `typescript` | 5 | Tipado estricto |
 | `tailwindcss` | 4 | Estilos y design tokens |
-| `prisma` / `@prisma/client` | 7.8.0 | ORM para analítica |
-| `@prisma/adapter-pg` / `pg` | 7.8.0 / 8.20.0 | Adaptador y pool PostgreSQL |
-| `@supabase/ssr` / `@supabase/supabase-js` | 0.12.4 / 2.112.3 | Autenticación y sesión SSR |
+| `@sentry/nextjs` | 11.28.0 | Errores y trazas en producción |
+| `eslint` / `eslint-config-next` | 9 / 16.5.3 | Lint |
 | `jest` / `@testing-library/react` | 30 / 16 | Tests unitarios y de componentes |
 
 ## Variables de entorno
 
 ```env
-# PostgreSQL — conexión con pooler (Vercel/Serverless)
-DATABASE_URL="postgresql://postgres.[REF]:[PASSWORD]@aws-0-sa-east-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+# Sentry (opcional): DSN público para errores y trazas en el cliente.
+NEXT_PUBLIC_SENTRY_DSN=https://[PUBLIC_KEY]@o[ORG_ID].ingest.us.sentry.io/[PROJECT_ID]
 
-# PostgreSQL — conexión directa (solo migraciones/CLI Prisma)
-DIRECT_URL="postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres"
-
-# Supabase SSR (proxy, /login, /mi-panel)
-NEXT_PUBLIC_SUPABASE_URL=https://[REF].supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+# Token de subida de source maps: solo build, nunca se expone al cliente.
+SENTRY_AUTH_TOKEN=
 ```
 
-El pool de Prisma detecta `pgbouncer=true` y baja `max` a `1` para no agotar conexiones en entornos serverless.
+No se requieren variables de base de datos, autenticación ni analítica.
